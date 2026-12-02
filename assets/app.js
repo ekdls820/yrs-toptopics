@@ -462,5 +462,5 @@
     });
   }
 
-  window.YRS = { init };
+  window.YRS = { init, COUNTRY_KO };
 })();
