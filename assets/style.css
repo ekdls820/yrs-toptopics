@@ -164,3 +164,8 @@ td .bar { display: block; height: 4px; border-radius: 2px; background: var(--ser
 footer.site { background: var(--navy); color: #dfe3f0; font-size: 14px; }
 footer.site .in { max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
 footer.site a { color: #fff; }
+
+/* 분석 대상과 방법: 포스터 이미지 */
+.poster { margin: 20px 0 0; }
+.poster img { display: block; width: 100%; max-width: 800px; height: auto; border: 1px solid var(--hair, #ddd); border-radius: 8px; }
+

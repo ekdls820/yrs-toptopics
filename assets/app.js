@@ -221,7 +221,10 @@
               <li>최근 5년간(${d.period.from}-${d.period.to}) Scopus에 등재된 논문을 대상으로 SciVal DB를 활용하여 분석 진행 (SciVal 자료 추출일: ${dot(d.extracted)}.)</li>
               <li>'Top 1% of world wide Topic Clusters by Prominence'에 해당하는 최상위 유망 토픽클러스터를 선정하여 심층분석 수행</li>
             </ul></li>
-        </ol>`],
+        </ol>
+        <figure class="poster">
+          <a href="posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.jpg" target="_blank" rel="noopener"><img src="posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.jpg" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+        </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
         <p>전체 인용 네트워크(1996년 이후 Scopus에 색인된 5,500만 개 이상의 출판물과 적어도 두 번 이상 인용된 색인화되지 않은 추가 문서 2,000만 개 이상 문서 사이의 10억 개 이상의 인용 링크)를 가져와 해당 네트워크를 대략 96,000개의 토픽으로 나눕니다.</p>
