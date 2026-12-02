@@ -28,6 +28,16 @@ tools/serve.ps1           로컬 미리보기 서버
 3. 미리보기: `powershell -ExecutionPolicy Bypass -File tools\serve.ps1` 실행 후 http://localhost:8765/
 4. GitHub 저장소에 `data/issue-05.json`, `data/issues.json`을 업로드(커밋)하면 몇 분 뒤 사이트에 반영됩니다.
 
+### 홍보 포스터 이미지 (800×1132 JPG)
+
+`poster.html?no=5`가 같은 JSON으로 포스터를 그립니다. 미리보기 서버를 켠 상태에서:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\render-poster.ps1 -Issue 5
+```
+
+→ `posters/YRS_TopTopics_05_800x1132.jpg` (Chrome 헤드리스로 렌더링)
+
 ### 엑셀에 필요한 SciVal export
 
 | 페이지 항목 | SciVal Data set |
