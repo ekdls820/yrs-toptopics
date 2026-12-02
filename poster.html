@@ -5,216 +5,266 @@
 <title>YRS Top Topics 포스터</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  /* 포스터: 정확히 800 × 1132 px (A4 비율) */
+  @font-face { font-family: "GmarketSans"; font-weight: 300; src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff") format("woff"); }
+  @font-face { font-family: "GmarketSans"; font-weight: 500; src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff"); }
+  @font-face { font-family: "GmarketSans"; font-weight: 700; src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff"); }
+  /* 기존 포스터(800×1455) 디자인을 800×1132(A4 비율)에 맞춘 버전 */
   :root {
-    --navy: #1f274d; --green: #c5db91; --pink: #e8538f; --pinkbg: #fcd6e4;
-    --head: #dde8f5; --line: #9aa3b5; --hl: #fbe5d6; --text: #1a1a1a; --sub: #555;
-    --q1: #257de0; --q2: #f47230; --q3: #9a9a9a; --q4: #f2a600;
+    --navy: #1f274d; --green: #c5db91; --pill: #daeefa; --pink: #e8508a;
+    --head: #deebf7; --bd: #6b6b6b; --hl: #fbe5d6; --hatch: #4181a1;
+    --gm: "GmarketSans", "Pretendard", sans-serif;
+    --xl: "Malgun Gothic", "맑은 고딕", "Pretendard", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 800px; height: 1132px; overflow: hidden; background: #fff; }
-  body { font-family: "Pretendard", "Malgun Gothic", sans-serif; color: var(--text); word-break: keep-all; position: relative; }
-  .num { font-variant-numeric: tabular-nums; }
+  body { font-family: var(--gm); color: #111; word-break: keep-all; position: relative; }
 
-  .top { height: 44px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 22px; }
-  .top b { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
-  .top .pills { display: flex; gap: 8px; }
-  .top .pills span { background: #fff; color: var(--navy); border-radius: 14px; padding: 3px 14px; font-size: 11.5px; font-weight: 700; line-height: 1.25; text-align: center; }
+  /* 상단 바 */
+  .top { position: absolute; top: 0; left: 0; right: 0; height: 47px; background: var(--navy); display: flex; align-items: center; padding: 0 0 0 20px; }
+  .top b { color: #fff; font-family: "Pretendard", sans-serif; font-size: 17.5px; font-weight: 700; letter-spacing: -0.03em; flex: 1; }
+  .top span { width: 172px; height: 37px; margin-right: 9px; border-radius: 13px; background: var(--pill); color: #1e1e1e; font-family: "Pretendard", sans-serif; font-size: 12.5px; font-weight: 500; line-height: 1.25; display: flex; align-items: center; justify-content: center; text-align: center; letter-spacing: -0.02em; }
+  .top span:last-child { margin-right: 10px; }
 
-  .banner { height: 160px; background: var(--green); position: relative; padding: 16px 22px 0 198px; }
-  .banner img.il { position: absolute; left: 20px; top: 4px; width: 160px; }
-  .banner img.logo { position: absolute; right: 14px; top: 12px; width: 120px; border-radius: 4px; }
-  .banner .k { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
-  .banner h1 { font-size: 34px; line-height: 1.08; font-weight: 900; letter-spacing: -0.035em; margin-top: 4px; max-width: 470px; }
-  .banner h1.long { font-size: 29px; }
-  .banner .tc { font-size: 17px; font-weight: 800; margin-top: 6px; }
+  /* 배너 */
+  .banner { position: absolute; top: 51px; left: 0; right: 0; height: 153px; background: var(--green); }
+  .banner .il { position: absolute; left: 36px; top: 6px; height: 146px; }
+  .banner .logo { position: absolute; right: 12px; top: 9px; width: 112px; }
+  .banner .txt { position: absolute; left: 204px; top: 18px; right: 20px; }
+  .banner .k { font-size: 17px; font-weight: 700; letter-spacing: -0.03em; }
+  .banner h1 { font-size: 33px; line-height: 1.12; font-weight: 700; letter-spacing: -0.035em; margin-top: 5px; max-width: 520px; text-wrap: balance; }
+  .banner .tc { font-size: 17px; font-weight: 700; margin-top: 5px; letter-spacing: -0.02em; }
 
-  .intro { padding: 12px 30px 8px 34px; font-size: 13px; font-weight: 600; line-height: 1.5; }
-  .intro li { list-style: none; position: relative; padding-left: 14px; }
+  /* 소개 */
+  .intro { position: absolute; top: 213px; left: 34px; right: 40px; font-size: 13.4px; font-weight: 500; line-height: 1.55; letter-spacing: -0.035em; }
+  .intro li { list-style: none; position: relative; padding-left: 16px; margin-bottom: 4px; }
   .intro li::before { content: "•"; position: absolute; left: 0; }
-  .dash { margin: 4px 26px 0; height: 8px; background: repeating-linear-gradient(115deg, #78a5bc 0 2px, transparent 2px 7px); }
+  .hatch { position: absolute; top: 286px; left: 30px; right: 30px; height: 9px; background: repeating-linear-gradient(118deg, transparent 0 4px, var(--hatch) 4px 5.4px, transparent 5.4px 8px); }
 
-  h2 { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  h2 small { font-size: 9.5px; font-weight: 500; color: var(--sub); margin-left: 2px; }
-  .chk { width: 20px; height: 20px; border-radius: 4px; background: var(--pinkbg); border: 1.5px solid var(--pink); display: inline-grid; place-items: center; flex: none; }
-  .chk::after { content: ""; width: 9px; height: 5px; border-left: 2.5px solid var(--pink); border-bottom: 2.5px solid var(--pink); transform: translateY(-1px) rotate(-45deg); }
-  .sec { padding: 0 28px; }
+  /* 섹션 제목 */
+  h2 { display: flex; align-items: center; gap: 9px; font-size: 17.5px; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; }
+  h2 svg { width: 22px; height: 22px; flex: none; }
+  h2 small { font-size: 9px; font-weight: 300; color: #333; margin-left: 2px; letter-spacing: -0.02em; }
+  .abs { position: absolute; }
 
-  .topic { margin-top: 10px; }
-  .topic .t { margin: 3px 0 0 30px; font-size: 14.5px; font-weight: 700; }
-  .topic .t span { font-weight: 500; font-size: 13px; }
-  .topic .d { margin: 1px 0 0 30px; font-size: 11.5px; color: #333; }
+  .topic { top: 305px; left: 34px; right: 30px; }
+  .topic .t { margin: 5px 0 0 26px; font-size: 14.5px; font-weight: 500; letter-spacing: -0.03em; }
+  .topic .t span { font-family: var(--xl); font-size: 12.5px; font-weight: 400; }
+  .topic .d { margin: 3px 0 0 30px; font-family: var(--xl); font-size: 10.6px; letter-spacing: -0.04em; }
 
-  table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid var(--line); text-align: center; font-size: 12.5px; padding: 3px 6px; }
-  th { background: var(--head); font-weight: 800; }
-  td { font-variant-numeric: tabular-nums; }
-  .sum { margin-top: 10px; }
-  .sum table { margin: 6px 0 0 0; }
-  .sum td { font-size: 14px; padding: 4px; }
-  .note { font-size: 9.5px; color: var(--sub); margin-top: 3px; }
-  .note b { color: #c0392b; }
+  table { border-collapse: collapse; width: 100%; font-family: var(--xl); }
+  th, td { border: 1px solid var(--bd); text-align: center; }
+  th { background: var(--head); font-weight: 700; }
 
-  .grid2 { display: grid; grid-template-columns: 438px 1fr; gap: 14px; padding: 0 28px; margin-top: 10px; }
-  .donut { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
-  .legend { font-size: 11px; line-height: 1.5; }
-  .legend div { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-  .legend i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
-  .legend b { font-weight: 700; margin-left: 2px; font-variant-numeric: tabular-nums; }
-  .jq { margin-top: 8px; }
-  .country table th, .country table td { font-size: 12.5px; padding: 4.4px 4px; }
-  .country td:first-child { text-align: center; }
-  .country tr.hl td { background: var(--hl); font-weight: 700; }
+  .sum { top: 380px; left: 34px; right: 30px; }
+  .sum table { margin-top: 7px; }
+  .sum th { font-size: 12.5px; height: 23px; }
+  .sum td { font-size: 13px; height: 23px; }
+  .note { font-family: var(--gm); font-weight: 300; font-size: 8.6px; color: #222; margin-top: 4px; letter-spacing: -0.02em; }
+  .note i { color: #e33; font-style: normal; }
 
-  .top5 { margin-top: 6px; }
-  .top5 table { margin-top: 6px; }
-  .top5 td { font-size: 12.5px; padding: 3px 6px; }
-  .top5 td.l { text-align: left; }
-  .more { padding: 6px 30px 0; font-size: 12px; font-weight: 700; }
-  .more span { font-weight: 500; }
+  .subj { top: 473px; left: 34px; width: 430px; }
+  .jq { top: 700px; left: 34px; width: 430px; }
+  .ctry { top: 473px; left: 486px; width: 286px; }
+  .ctry table { margin-top: 12px; }
+  .ctry th { font-size: 12px; height: 28px; }
+  .ctry td { font-size: 12.5px; height: 30.5px; }
+  .ctry tr.kr td { background: var(--hl); }
 
-  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; font-size: 14px; font-weight: 600; }
-  .foot span { display: flex; align-items: center; gap: 8px; }
-  .foot svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.6; }
-  svg text { font-family: "Pretendard", "Malgun Gothic", sans-serif; }
+  .t5 { top: 892px; left: 34px; right: 30px; }
+  .t5 table { margin-top: 7px; }
+  .t5 th { font-size: 12px; height: 23px; }
+  .t5 td { font-size: 12.5px; height: 21px; }
+  .t5 td.l { text-align: left; padding-left: 6px; }
+
+  .more { top: 1069px; left: 34px; font-size: 12px; font-weight: 700; letter-spacing: -0.03em; }
+  .more span { font-weight: 500; margin-left: 6px; }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 37px; background: var(--navy); color: #fff; font-size: 13.4px; font-weight: 500; }
+  .foot div { position: absolute; top: 0; height: 37px; display: flex; align-items: center; gap: 9px; }
+  .foot svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.5; }
+
+  svg text { font-family: var(--xl); }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="chk" viewBox="0 0 24 24">
+      <rect x="2.5" y="3.5" width="17" height="17" rx="4" fill="#fff" stroke="#b9c7dc" stroke-width="1.6"/>
+      <path d="M6.3 11.6 L10.4 16 L20.5 4.5" fill="none" stroke="#e8508a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
 <div class="top">
   <b>연구자를 위한 도서관의 맞춤형 연구지원 서비스</b>
-  <div class="pills"><span>연구동향분석서비스<br>(전임교원 대상)</span><span>Research 911<br>(박사과정생 대상)</span></div>
+  <span>연구동향분석서비스<br>(전임교원 대상)</span><span>Research 911<br>(박사과정생 대상)</span>
 </div>
+
 <div class="banner">
   <img class="il" src="assets/poster-illust.png" alt="">
-  <img class="logo" src="assets/library-logo.jpg" alt="연세대학교 학술문화처 도서관">
-  <div class="k" id="kicker"></div>
-  <h1 id="title"></h1>
-  <div class="tc" id="tc"></div>
+  <img class="logo" src="assets/library-logo.png" alt="연세대학교 학술문화처 도서관">
+  <div class="txt">
+    <div class="k" id="kicker"></div>
+    <h1 id="title"></h1>
+    <div class="tc" id="tc"></div>
+  </div>
 </div>
+
 <ul class="intro">
   <li>Scopus 논문 데이터를 기반으로 연구분석플랫폼 SciVal에서 제공하는 전 세계 최상위 연구 토픽클러스터를 소개합니다. 연구토픽으로 최신 연구동향도 살펴보고 미래 연구가능성도 발견해보세요!</li>
   <li id="crit"></li>
 </ul>
-<div class="dash"></div>
+<div class="hatch"></div>
 
-<div class="sec topic">
-  <h2><i class="chk"></i>연구 토픽</h2>
+<div class="abs topic">
+  <h2><svg><use href="#chk"/></svg>연구 토픽</h2>
   <p class="t" id="topicLine"></p>
   <p class="d" id="topicDesc"></p>
 </div>
 
-<div class="sec sum">
-  <h2><i class="chk"></i><span id="sumTitle"></span><small id="extr"></small></h2>
-  <table><thead><tr><th>논문 수</th><th>FWCI</th><th>인용수</th><th>국제협력건수</th><th>TOPIC PP<b style="color:#c0392b">*</b></th></tr></thead>
+<div class="abs sum">
+  <h2><svg><use href="#chk"/></svg><span id="sumTitle"></span><small id="extr"></small></h2>
+  <table><thead><tr><th>논문 수</th><th>FWCI</th><th>인용수</th><th>국제협력건수</th><th>TOPIC PP<span style="color:#e33">*</span></th></tr></thead>
     <tbody><tr id="sumRow"></tr></tbody></table>
-  <p class="note"><b>*</b> Topic Prominence Percentile: 각 Topic에 대한 영향력 지수를 나타내는 지표이며, 100%에 가까울수록 지속적으로 발전 가능한 분야로 판단함.</p>
+  <p class="note"><i>*</i> Topic Prominence Percentile: 각 Topic에 대한 영향력 지수를 나타내는 지표이며, 100%에 가까울수록 지속적으로 발전 가능한 분야로 판단함.</p>
 </div>
 
-<div class="grid2">
-  <div>
-    <h2><i class="chk"></i>학문분야별 논문비율</h2>
-    <div class="donut"><svg id="donut" width="176" height="176" viewBox="0 0 176 176"></svg><div class="legend" id="legend"></div></div>
-    <p class="note">논문 1편이 여러 분야에 속할 수 있어 비율의 합계는 100%를 넘습니다.</p>
-    <div class="jq">
-      <h2><i class="chk"></i>학술지 등급(Q1–Q4)</h2>
-      <svg id="jq" width="438" height="170" viewBox="0 0 438 170"></svg>
-    </div>
-  </div>
-  <div class="country">
-    <h2><i class="chk"></i>주요 국가 (Top 10)</h2>
-    <table style="margin-top:6px"><thead><tr><th>국가명</th><th>논문 수</th><th>FWCI</th><th>인용 수</th></tr></thead><tbody id="ctry"></tbody></table>
-  </div>
+<div class="abs subj">
+  <h2><svg><use href="#chk"/></svg>학문분야별 논문비율</h2>
+  <svg id="donut" width="448" height="200" viewBox="0 0 448 200" style="overflow:visible"></svg>
 </div>
 
-<div class="sec top5">
-  <h2><i class="chk"></i>토픽클러스터 내 주요 토픽(Top 5)</h2>
-  <table><thead><tr><th style="width:44px">순위</th><th>토픽명</th><th style="width:72px">논문 수</th><th style="width:56px">FWCI</th><th style="width:64px">PP</th></tr></thead><tbody id="top5"></tbody></table>
+<div class="abs jq">
+  <h2><svg><use href="#chk"/></svg>학술지 등급(Q1-Q4)</h2>
+  <svg id="jq" width="430" height="160" viewBox="0 0 430 160"></svg>
+</div>
+
+<div class="abs ctry">
+  <h2><svg><use href="#chk"/></svg>주요 국가 (Top 10)</h2>
+  <table><colgroup><col style="width:34%"><col style="width:23%"><col style="width:16%"><col style="width:27%"></colgroup>
+    <thead><tr><th>국가명</th><th>논문 수</th><th>FWCI</th><th>인용 수</th></tr></thead><tbody id="ctry"></tbody></table>
+</div>
+
+<div class="abs t5">
+  <h2><svg><use href="#chk"/></svg>토픽클러스터 내 주요 토픽(Top 5)</h2>
+  <table><colgroup><col style="width:54px"><col><col style="width:68px"><col style="width:50px"><col style="width:58px"></colgroup>
+    <thead><tr><th>순위</th><th>토픽명</th><th>논문 수</th><th>FWCI</th><th>PP</th></tr></thead><tbody id="top5"></tbody></table>
   <p class="note" id="top5note"></p>
 </div>
-<p class="more">* 자세한 사항은 리서치 가이드를 참고해 주세요! <span>(접속방법: 홈페이지 &gt; Research &gt; Research Guide &gt; 연구동향가이드)</span></p>
+
+<p class="abs more">* 자세한 사항은 리서치 가이드를 참고해 주세요!<span>(접속방법: 홈페이지 &gt; Research &gt; Research Guide &gt; 연구동향가이드)</span></p>
 
 <div class="foot">
-  <span><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>학술정보서비스팀</span>
-  <span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>02-2123-6350</span>
-  <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>research1@yonsei.ac.kr</span>
+  <div style="left:42px"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h4.5v-6h4v6h4.5V10"/></svg>학술정보서비스팀</div>
+  <div style="left:334px"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.5-2 1.3a11 11 0 0 0 5.7 5.7l1.3-2 4.5 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/><path d="M14.5 3.5a6 6 0 0 1 6 6M14.5 6.8a2.8 2.8 0 0 1 2.8 2.8"/></svg>02-2123-6350</div>
+  <div style="right:30px"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14"/><path d="M2.5 5.5 12 13l9.5-7.5"/></svg>research1@yonsei.ac.kr</div>
 </div>
 
 <script src="assets/app.js"></script>
 <script>
 (async function () {
   const KO = (window.YRS && YRS.COUNTRY_KO) || {};
-  const n0 = v => Number(v).toLocaleString('ko-KR');
-  const n2 = v => { const s = Number(v).toFixed(2); return s.replace(/0$/, '').replace(/\.$/, ''); };   // 포스터 표기: 1.80→1.8, 2.10→2.1
-  const pct = v => Number(v).toFixed(1) + '%';
+  const n0 = v => Number(v).toLocaleString('en-US');
+  const ex = v => String(Number(Number(v).toFixed(2)));      // 엑셀 일반 서식처럼: 1.80→1.8, 2.10→2.1
   const no = Number(new URLSearchParams(location.search).get('no')) || 4;
   const d = await (await fetch(`data/issue-${String(no).padStart(2, '0')}.json`, { cache: 'no-cache' })).json();
   const w = d.world, P = `${d.period.from}-${d.period.to}`;
-  const set = (id, html) => document.getElementById(id).innerHTML = html;
-
-  set('kicker', `SciVal을 활용한 최신 연구토픽서비스(${d.issue})`);
-  set('title', d.title);
-  if (d.title.length > 48) document.getElementById('title').classList.add('long');
-  set('tc', `(Topic Cluster ${d.tc})`);
-  set('crit', `선정기준: 최근 5년간(${P}) Scopus 등재 논문 중 상위 1% Topic Cluster를 선정하여 분석`);
-  set('topicLine', `: ${d.title} <span>(Topic Cluster ${d.tc})</span>`);
-  set('topicDesc', d.description ? `(${d.description})` : '');
-  set('sumTitle', `최근 5년간(${P}) 전세계 연구현황 Summary`);
-  set('extr', `(SciVal 자료 추출일: ${d.extracted.replace(/-/g, '.')}.)`);
-  set('sumRow', [n0(w.output), w.fwci.toFixed(2), n0(w.citations), n0(w.intlCollab), Number(w.pp).toFixed(3)].map(v => `<td data-k>${v}</td>`).join(''));
-
-  // 학문분야: 상위 7개 + 기타 (색 8개 이내)
+  const $ = id => document.getElementById(id);
   const NS = 'http://www.w3.org/2000/svg';
-  const cols = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2'];
-  const top = w.subjects.slice(0, 7);
-  const restOut = w.subjects.slice(7).reduce((a, s) => a + s.output, 0);
-  const slices = top.map((s, i) => ({ name: s.name, v: s.output, label: pct(s.share), c: cols[i] }))
-    .concat([{ name: `기타 ${w.subjects.length - 7}개 분야`, v: restOut, label: '', c: '#b9bec7' }]);
-  const tot = slices.reduce((a, s) => a + s.v, 0);
-  const svg = document.getElementById('donut');
-  let a0 = -Math.PI / 2; const R = 84, r = 50, cx = 88, cy = 88;
-  slices.forEach(s => {
-    const a1 = a0 + 2 * Math.PI * s.v / tot, big = a1 - a0 > Math.PI ? 1 : 0;
-    const p = (rad, ang) => `${cx + rad * Math.cos(ang)},${cy + rad * Math.sin(ang)}`;
-    const path = document.createElementNS(NS, 'path');
-    path.setAttribute('d', `M${p(R, a0)} A${R},${R} 0 ${big} 1 ${p(R, a1)} L${p(r, a1)} A${r},${r} 0 ${big} 0 ${p(r, a0)} Z`);
-    path.setAttribute('fill', s.c); path.setAttribute('stroke', '#fff'); path.setAttribute('stroke-width', '2');
-    svg.appendChild(path); a0 = a1;
-  });
-  const mid = document.createElementNS(NS, 'text');
-  mid.setAttribute('x', cx); mid.setAttribute('y', cy + 5); mid.setAttribute('text-anchor', 'middle');
-  mid.setAttribute('font-size', '12'); mid.setAttribute('font-weight', '700'); mid.textContent = `${w.subjects.length}개 분야`;
-  svg.appendChild(mid);
-  set('legend', slices.map(s => `<div><i style="background:${s.c}"></i>${s.name}${s.label ? `<b data-k>${s.label}</b>` : ''}</div>`).join(''));
+  const mk = (parent, tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; parent.appendChild(e); return e; };
 
-  // 학술지 등급 Q1–Q4 선그래프
+  $('kicker').textContent = `SciVal을 활용한 최신 연구토픽서비스(${d.issue})`;
+  $('title').textContent = d.title;
+  $('tc').textContent = `(Topic Cluster ${d.tc})`;
+  $('crit').textContent = `선정기준: 최근 5년간(${P}) Scopus 등재 논문 중 상위 1% Topic Cluster를 선정하여 분석`;
+  $('topicLine').innerHTML = `: ${d.title} <span>(Topic Cluster ${d.tc})</span>`;
+  $('topicDesc').textContent = d.description ? `(${d.description})` : '';
+  $('sumTitle').textContent = `최근 5년간(${P}) 전세계 연구현황 Summary`;
+  $('extr').textContent = `(SciVal 자료 추출일: ${d.extracted.replace(/-/g, '.')}.)`;
+  $('sumRow').innerHTML = [n0(w.output), w.fwci.toFixed(2), n0(w.citations), n0(w.intlCollab), Number(w.pp).toFixed(3)].map(v => `<td>${v}</td>`).join('');
+
+  /* ---- 학문분야 도넛 (엑셀 기본 색, 바깥 라벨 + 지시선) ---- */
+  const XL = ['#4472c4', '#ed7d31', '#a5a5a5', '#ffc000', '#5b9bd5', '#70ad47', '#264478', '#9e480e', '#636363', '#997300', '#255e91', '#43682b'];
+  const N = 12;
+  const top = w.subjects.slice(0, N);
+  const other = w.subjects.slice(N).reduce((a, s) => a + s.output, 0);
+  const sl = top.map((s, i) => ({ text: `${s.name} (${s.share.toFixed(1)}%)`, v: s.output, c: XL[i] }));
+  if (other > 0) sl.push({ text: 'Other', v: other, c: '#698ed0', other: true });
+  const tot = sl.reduce((a, s) => a + s.v, 0);
+  const g = $('donut'), cx = 270, cy = 106, R = 80, r = 62;
+  let a = -Math.PI / 2;
+  sl.forEach(s => { s.a0 = a; a += 2 * Math.PI * s.v / tot; s.a1 = a; s.mid = (s.a0 + s.a1) / 2; });
+  const pt = (rad, ang) => [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
+  sl.forEach(s => {
+    const big = s.a1 - s.a0 > Math.PI ? 1 : 0, [x0, y0] = pt(R, s.a0), [x1, y1] = pt(R, s.a1), [x2, y2] = pt(r, s.a1), [x3, y3] = pt(r, s.a0);
+    mk(g, 'path', { d: `M${x0},${y0}A${R},${R} 0 ${big} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${big} 0 ${x3},${y3}Z`, fill: s.c, stroke: '#fff', 'stroke-width': 1.5 });
+  });
+  // 라벨 배치: 오른쪽/왼쪽으로 나눠 세로 충돌 방지
+  const FS = 10.2, LH = 12.5;
+  const wrap = t => t.length > 30 ? (() => { const i = t.lastIndexOf(' ', 26); return [t.slice(0, i), t.slice(i + 1)]; })() : [t];
+  sl.forEach(s => {
+    [s.ex, s.ey] = pt(R, s.mid); s.right = Math.cos(s.mid) >= 0; s.y = cy + (R + 16) * Math.sin(s.mid);
+    // 오른쪽은 공간이 좁아 "분야명 / (비율)" 두 줄로
+    s.lines = s.right && s.text.length > 18 ? [s.text.replace(/ \([\d.]+%\)$/, ''), s.text.match(/\([\d.]+%\)$/)[0]] : wrap(s.text);
+  });
+  for (const side of [true, false]) {
+    const L = sl.filter(s => s.right === side && !s.other).sort((p, q) => p.y - q.y);
+    for (let i = 1; i < L.length; i++) { const need = L[i - 1].y + LH * (L[i - 1].lines.length - 1) / 2 + LH * (L[i].lines.length + 1) / 2 + 1; if (L[i].y < need) L[i].y = need; }
+    const over = L.length ? L[L.length - 1].y + LH * L[L.length - 1].lines.length / 2 - 196 : 0;
+    if (over > 0) L.forEach(s => s.y -= over);
+  }
+  sl.forEach(s => {
+    if (s.other) {   // 엑셀처럼 맨 위에 "Other"
+      const [ox, oy] = pt(R, s.mid);
+      mk(g, 'text', { x: ox + 2, y: oy - 8, 'font-size': FS, 'text-anchor': 'middle', fill: '#404040' }, 'Other');
+      return;
+    }
+    const lx = s.right ? cx + R + 18 : cx - R - 18;
+    const tx = s.right ? lx + 3 : lx - 3;
+    const near = Math.abs(s.y - (cy + (R + 16) * Math.sin(s.mid))) > 5;
+    if (near || s.a1 - s.a0 < 0.25) {
+      const [kx, ky] = pt(R + 6, s.mid);
+      mk(g, 'polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: '#a6a6a6', 'stroke-width': 0.8 });
+    }
+    const t = mk(g, 'text', { x: tx, y: s.y - LH * (s.lines.length - 1) / 2 + 3.5, 'font-size': FS, 'text-anchor': s.right ? 'start' : 'end', fill: '#404040' });
+    s.lines.forEach((ln, i) => mk(t, 'tspan', { x: tx, dy: i ? LH : 0 }, ln));
+  });
+
+  /* ---- 학술지 등급 선그래프 (엑셀 스타일) ---- */
   const jq = w.journalQuartiles, Ls = d.years, qs = ['Q1', 'Q2', 'Q3', 'Q4'];
-  const qc = { Q1: '#257de0', Q2: '#f47230', Q3: '#9a9a9a', Q4: '#f2a600' };
-  const g = document.getElementById('jq'), W = 438, H = 170, m = { t: 14, r: 46, b: 22, l: 58 };
-  const max = (() => { const v = Math.max(...qs.flatMap(q => jq[q])); const st = v > 4000 ? 2000 : 1000; return Math.ceil(v * 1.08 / st) * st; })();
-  const X = i => m.l + (W - m.l - m.r) * i / (Ls.length - 1), Y = v => m.t + (H - m.t - m.b) * (1 - v / max);
-  const el = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; g.appendChild(e); return e; };
-  const step = max / 4;
-  for (let v = 0; v <= max; v += step) { el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v ? '#e3e3e3' : '#bbb' }); el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#666' }, n0(v)); }
-  Ls.forEach((l, i) => el('text', { x: X(i), y: H - 5, 'text-anchor': 'middle', 'font-size': 11, fill: '#444' }, l));
-  el('text', { x: 9, y: (H - m.b + m.t) / 2, 'font-size': 10.5, fill: '#666', transform: `rotate(-90 9 ${(H - m.b + m.t) / 2})`, 'text-anchor': 'middle' }, '논문 수');
+  const qc = { Q1: '#4472c4', Q2: '#ed7d31', Q3: '#a5a5a5', Q4: '#ffc000' };
+  const G = $('jq'), m = { l: 62, r: 78, t: 12, b: 24 }, W = 430, H = 160;
+  const vmax = Math.max(...qs.flatMap(q => jq[q])), step = vmax > 8000 ? 4000 : 2000, max = Math.ceil(vmax * 1.25 / step) * step;
+  const X = i => m.l + 18 + (W - m.l - m.r - 36) * i / (Ls.length - 1), Y = v => m.t + (H - m.t - m.b) * (1 - v / max);
+  for (let v = 0; v <= max; v += step) {
+    mk(G, 'line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: '#d9d9d9', 'stroke-width': 0.8 });
+    mk(G, 'text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#595959' }, v);
+  }
+  const ay = (m.t + H - m.b) / 2;
+  mk(G, 'text', { x: 14, y: ay, 'font-size': 11, fill: '#595959', 'text-anchor': 'middle', transform: `rotate(-90 14 ${ay})` }, '논문 수');
+  Ls.forEach((l, i) => mk(G, 'text', { x: X(i), y: H - 5, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#595959' }, l));
   qs.forEach(q => {
-    el('polyline', { points: jq[q].map((v, i) => `${X(i)},${Y(v)}`).join(' '), fill: 'none', stroke: qc[q], 'stroke-width': 2.2, 'stroke-linejoin': 'round' });
-    jq[q].forEach((v, i) => el('circle', { cx: X(i), cy: Y(v), r: 3.6, fill: qc[q], stroke: '#fff', 'stroke-width': 1.5 }));
+    mk(G, 'polyline', { points: jq[q].map((v, i) => `${X(i)},${Y(v)}`).join(' '), fill: 'none', stroke: qc[q], 'stroke-width': 2.8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+    jq[q].forEach((v, i) => mk(G, 'circle', { cx: X(i), cy: Y(v), r: 3.6, fill: qc[q] }));
   });
-  jq.Q1.forEach((v, i) => el('text', { x: X(i), y: Y(v) - 8, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#222', 'data-k': '' }, n0(v)));
-  const ends = qs.map(q => ({ q, y: Y(jq[q][Ls.length - 1]) })).sort((a, b) => a.y - b.y);
-  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
-  ends.forEach(e => el('text', { x: W - m.r + 8, y: e.y + 4, 'font-size': 11.5, 'font-weight': 700, fill: '#222' }, e.q));
+  jq.Q1.forEach((v, i) => mk(G, 'text', { x: X(i), y: Y(v) - 8, 'text-anchor': 'middle', 'font-size': 12, fill: '#404040' }, n0(v)));
+  qs.forEach((q, i) => {   // 오른쪽 범례
+    const y = m.t + 14 + i * 30, x = W - m.r + 12;
+    mk(G, 'line', { x1: x, x2: x + 24, y1: y, y2: y, stroke: qc[q], 'stroke-width': 2.8 });
+    mk(G, 'circle', { cx: x + 12, cy: y, r: 3.6, fill: qc[q] });
+    mk(G, 'text', { x: x + 30, y: y + 4.5, 'font-size': 12, fill: '#595959' }, q);
+  });
 
-  // 국가 Top 10 + 한국
+  /* ---- 국가 ---- */
   const kr = w.koreaRow;
   const rows = w.countries.slice(0, 10).concat(kr && kr.rank > 10 ? [kr] : []);
-  set('ctry', rows.map(c => `<tr class="${c.name === 'South Korea' ? 'hl' : ''}"><td>${KO[c.name] || c.name}</td><td data-k>${n0(c.output)}</td><td data-k>${n2(c.fwci)}</td><td data-k>${n0(c.citations)}</td></tr>`).join(''));
+  $('ctry').innerHTML = rows.map(c => `<tr class="${c.name === 'South Korea' ? 'kr' : ''}"><td>${KO[c.name] || c.name}</td><td>${n0(c.output)}</td><td>${ex(c.fwci)}</td><td>${n0(c.citations)}</td></tr>`).join('');
 
-  // 주요 토픽 Top 5
-  set('top5', w.topics.slice(0, 5).map((t, i) => `<tr><td>${i + 1}</td><td class="l">${t.name}</td><td data-k>${n0(t.output)}</td><td data-k>${n2(t.fwci)}</td><td data-k>${Number(t.pp).toFixed(3)}</td></tr>`).join(''));
+  /* ---- Top 5 토픽 ---- */
+  $('top5').innerHTML = w.topics.slice(0, 5).map((t, i) => `<tr><td>${i + 1}</td><td class="l">${t.name}</td><td>${n0(t.output)}</td><td>${ex(t.fwci)}</td><td>${Number(t.pp).toFixed(3)}</td></tr>`).join('');
   const eun = /[0136-8]$/.test(d.tc) ? '은' : '는';
-  set('top5note', `* Topic Cluster ${d.tc}${eun} 총 ${w.topicCount}개의 토픽으로 구성되어 있으며, 위 토픽은 ${d.tc}에 포함된 상위 5개 토픽 리스트(논문 수 기준).`);
+  $('top5note').innerHTML = `<i>*</i> Topic Cluster ${d.tc}${eun} 총 ${w.topicCount}개의 토픽으로 구성되어 있으며, 위 토픽은 ${d.tc}에 포함된 상위 5개 토픽 리스트(논문 수 기준).`;
 
   await document.fonts.ready;
   document.body.dataset.ready = '1';
