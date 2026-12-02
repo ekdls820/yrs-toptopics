@@ -1,0 +1,1213 @@
+{
+    "issue":  4,
+    "tc":  "TC.431",
+    "title":  "Blockchain Applications in Energy and Security Systems",
+    "description":  "블록체인 기술을 에너지 거래 및 보안·추적 시스템에 응용하는 연구를 중심으로, 사용자 인증과 암호화폐 시장 분석까지 포괄하는 주제",
+    "period":  {
+                   "from":  2021,
+                   "to":  2025
+               },
+    "extracted":  "2026-11-09",
+    "years":  [
+                  2021,
+                  2022,
+                  2023,
+                  2024,
+                  2025
+              ],
+    "world":  {
+                  "output":  63837,
+                  "fwci":  1.38,
+                  "citations":  786075,
+                  "top10Pct":  14.1,
+                  "topJournal25Pct":  48.5,
+                  "intlCollabPct":  24.9,
+                  "intlCollab":  15694,
+                  "pp":  99.084,
+                  "outputByYear":  [
+                                       9108,
+                                       11101,
+                                       13326,
+                                       14522,
+                                       15780
+                                   ],
+                  "fwciByYear":  [
+                                     1.81,
+                                     1.5,
+                                     1.36,
+                                     1.27,
+                                     1.16
+                                 ],
+                  "subjects":  [
+                                   {
+                                       "name":  "Computer Science",
+                                       "output":  44801,
+                                       "share":  70.2,
+                                       "citations":  477309,
+                                       "fwci":  1.23
+                                   },
+                                   {
+                                       "name":  "Engineering",
+                                       "output":  26799,
+                                       "share":  42,
+                                       "citations":  314522,
+                                       "fwci":  1.37
+                                   },
+                                   {
+                                       "name":  "Mathematics",
+                                       "output":  11861,
+                                       "share":  18.6,
+                                       "citations":  84113,
+                                       "fwci":  1.13
+                                   },
+                                   {
+                                       "name":  "Decision Sciences",
+                                       "output":  11408,
+                                       "share":  17.9,
+                                       "citations":  97228,
+                                       "fwci":  1.27
+                                   },
+                                   {
+                                       "name":  "Business, Management and Accounting",
+                                       "output":  9183,
+                                       "share":  14.4,
+                                       "citations":  139571,
+                                       "fwci":  1.73
+                                   },
+                                   {
+                                       "name":  "Economics, Econometrics and Finance",
+                                       "output":  7182,
+                                       "share":  11.3,
+                                       "citations":  107381,
+                                       "fwci":  1.8
+                                   },
+                                   {
+                                       "name":  "Social Sciences",
+                                       "output":  6917,
+                                       "share":  10.8,
+                                       "citations":  86535,
+                                       "fwci":  1.71
+                                   },
+                                   {
+                                       "name":  "Energy",
+                                       "output":  6617,
+                                       "share":  10.4,
+                                       "citations":  88518,
+                                       "fwci":  1.35
+                                   },
+                                   {
+                                       "name":  "Physics and Astronomy",
+                                       "output":  3874,
+                                       "share":  6.1,
+                                       "citations":  36444,
+                                       "fwci":  1.28
+                                   },
+                                   {
+                                       "name":  "Medicine",
+                                       "output":  3204,
+                                       "share":  5,
+                                       "citations":  20895,
+                                       "fwci":  1.53
+                                   },
+                                   {
+                                       "name":  "Materials Science",
+                                       "output":  2524,
+                                       "share":  4,
+                                       "citations":  51750,
+                                       "fwci":  1.43
+                                   },
+                                   {
+                                       "name":  "Environmental Science",
+                                       "output":  2445,
+                                       "share":  3.8,
+                                       "citations":  51103,
+                                       "fwci":  1.93
+                                   },
+                                   {
+                                       "name":  "Biochemistry, Genetics and Molecular Biology",
+                                       "output":  904,
+                                       "share":  1.4,
+                                       "citations":  16217,
+                                       "fwci":  1.89
+                                   },
+                                   {
+                                       "name":  "Multidisciplinary",
+                                       "output":  756,
+                                       "share":  1.2,
+                                       "citations":  13521,
+                                       "fwci":  1.33
+                                   },
+                                   {
+                                       "name":  "Agricultural and Biological Sciences",
+                                       "output":  697,
+                                       "share":  1.1,
+                                       "citations":  10703,
+                                       "fwci":  1.69
+                                   },
+                                   {
+                                       "name":  "Arts and Humanities",
+                                       "output":  692,
+                                       "share":  1.1,
+                                       "citations":  5501,
+                                       "fwci":  2.35
+                                   },
+                                   {
+                                       "name":  "Chemical Engineering",
+                                       "output":  680,
+                                       "share":  1.1,
+                                       "citations":  11278,
+                                       "fwci":  1.28
+                                   },
+                                   {
+                                       "name":  "Chemistry",
+                                       "output":  550,
+                                       "share":  0.9,
+                                       "citations":  14177,
+                                       "fwci":  1.79
+                                   },
+                                   {
+                                       "name":  "Psychology",
+                                       "output":  484,
+                                       "share":  0.8,
+                                       "citations":  12562,
+                                       "fwci":  2.6
+                                   },
+                                   {
+                                       "name":  "Earth and Planetary Sciences",
+                                       "output":  416,
+                                       "share":  0.7,
+                                       "citations":  2366,
+                                       "fwci":  1.25
+                                   },
+                                   {
+                                       "name":  "Health Professions",
+                                       "output":  363,
+                                       "share":  0.6,
+                                       "citations":  5716,
+                                       "fwci":  2.5
+                                   },
+                                   {
+                                       "name":  "Neuroscience",
+                                       "output":  209,
+                                       "share":  0.3,
+                                       "citations":  1734,
+                                       "fwci":  1.37
+                                   },
+                                   {
+                                       "name":  "Immunology and Microbiology",
+                                       "output":  87,
+                                       "share":  0.1,
+                                       "citations":  2432,
+                                       "fwci":  2.63
+                                   },
+                                   {
+                                       "name":  "Pharmacology, Toxicology and Pharmaceutics",
+                                       "output":  65,
+                                       "share":  0.1,
+                                       "citations":  940,
+                                       "fwci":  2.1
+                                   },
+                                   {
+                                       "name":  "Nursing",
+                                       "output":  49,
+                                       "share":  0.1,
+                                       "citations":  1731,
+                                       "fwci":  2.19
+                                   },
+                                   {
+                                       "name":  "Dentistry",
+                                       "output":  8,
+                                       "share":  0,
+                                       "citations":  41,
+                                       "fwci":  1.41
+                                   },
+                                   {
+                                       "name":  "Veterinary",
+                                       "output":  8,
+                                       "share":  0,
+                                       "citations":  24,
+                                       "fwci":  0.57
+                                   }
+                               ],
+                  "journalQuartiles":  {
+                                           "Q1":  [
+                                                      2276,
+                                                      3111,
+                                                      3644,
+                                                      4473,
+                                                      4724
+                                                  ],
+                                           "Q2":  [
+                                                      1306,
+                                                      1024,
+                                                      1105,
+                                                      1185,
+                                                      1647
+                                                  ],
+                                           "Q3":  [
+                                                      835,
+                                                      1442,
+                                                      1260,
+                                                      1538,
+                                                      1797
+                                                  ],
+                                           "Q4":  [
+                                                      797,
+                                                      1093,
+                                                      1647,
+                                                      1462,
+                                                      1206
+                                                  ]
+                                       },
+                  "sources":  [
+                                  {
+                                      "name":  "Lecture Notes in Networks and Systems",
+                                      "type":  "Book Series",
+                                      "output":  1532,
+                                      "fwci":  0.69,
+                                      "citations":  3425
+                                  },
+                                  {
+                                      "name":  "Lecture Notes in Computer Science",
+                                      "type":  "Conference Proceedings",
+                                      "output":  1385,
+                                      "fwci":  0.83,
+                                      "citations":  5906
+                                  },
+                                  {
+                                      "name":  "IEEE Access",
+                                      "type":  "Journal",
+                                      "output":  1092,
+                                      "fwci":  1.96,
+                                      "citations":  35750
+                                  },
+                                  {
+                                      "name":  "Communications in Computer and Information Science",
+                                      "type":  "Book Series",
+                                      "output":  717,
+                                      "fwci":  0.86,
+                                      "citations":  1637
+                                  },
+                                  {
+                                      "name":  "IEEE Internet of Things Journal",
+                                      "type":  "Journal",
+                                      "output":  474,
+                                      "fwci":  2.32,
+                                      "citations":  18512
+                                  },
+                                  {
+                                      "name":  "Lecture Notes in Electrical Engineering",
+                                      "type":  "Book Series",
+                                      "output":  464,
+                                      "fwci":  1.39,
+                                      "citations":  917
+                                  },
+                                  {
+                                      "name":  "ACM International Conference Proceeding Series",
+                                      "type":  "Conference Proceedings",
+                                      "output":  445,
+                                      "fwci":  0.52,
+                                      "citations":  2562
+                                  },
+                                  {
+                                      "name":  "Finance Research Letters",
+                                      "type":  "Journal",
+                                      "output":  406,
+                                      "fwci":  2.4,
+                                      "citations":  14774
+                                  },
+                                  {
+                                      "name":  "AIP Conference Proceedings",
+                                      "type":  "Conference Proceedings",
+                                      "output":  399,
+                                      "fwci":  1.35,
+                                      "citations":  482
+                                  },
+                                  {
+                                      "name":  "Applied Sciences (Switzerland)",
+                                      "type":  "Journal",
+                                      "output":  378,
+                                      "fwci":  1.35,
+                                      "citations":  8934
+                                  },
+                                  {
+                                      "name":  "Electronics (Switzerland)",
+                                      "type":  "Journal",
+                                      "output":  374,
+                                      "fwci":  1.24,
+                                      "citations":  7634
+                                  },
+                                  {
+                                      "name":  "Sustainability (Switzerland)",
+                                      "type":  "Journal",
+                                      "output":  369,
+                                      "fwci":  1.93,
+                                      "citations":  13540
+                                  },
+                                  {
+                                      "name":  "Sensors",
+                                      "type":  "Journal",
+                                      "output":  361,
+                                      "fwci":  1.81,
+                                      "citations":  11208
+                                  },
+                                  {
+                                      "name":  "CEUR Workshop Proceedings",
+                                      "type":  "Conference Proceedings",
+                                      "output":  289,
+                                      "fwci":  0.31,
+                                      "citations":  359
+                                  },
+                                  {
+                                      "name":  "Proceedings of SPIE - The International Society for Optical Engineering",
+                                      "type":  "Conference Proceedings",
+                                      "output":  283,
+                                      "fwci":  0.39,
+                                      "citations":  175
+                                  },
+                                  {
+                                      "name":  "Procedia Computer Science",
+                                      "type":  "Conference Proceedings",
+                                      "output":  261,
+                                      "fwci":  2.67,
+                                      "citations":  2957
+                                  },
+                                  {
+                                      "name":  "Applied Energy",
+                                      "type":  "Journal",
+                                      "output":  255,
+                                      "fwci":  2.86,
+                                      "citations":  12102
+                                  },
+                                  {
+                                      "name":  "Energies",
+                                      "type":  "Journal",
+                                      "output":  254,
+                                      "fwci":  1.03,
+                                      "citations":  4806
+                                  },
+                                  {
+                                      "name":  "Lecture Notes on Data Engineering and Communications Technologies",
+                                      "type":  "Book Series",
+                                      "output":  251,
+                                      "fwci":  1.05,
+                                      "citations":  652
+                                  },
+                                  {
+                                      "name":  "Peer-to-Peer Networking and Applications",
+                                      "type":  "Journal",
+                                      "output":  210,
+                                      "fwci":  1.09,
+                                      "citations":  3818
+                                  }
+                              ],
+                  "countries":  [
+                                    {
+                                        "rank":  1,
+                                        "name":  "China",
+                                        "output":  14943,
+                                        "fwci":  1.22,
+                                        "citations":  207420
+                                    },
+                                    {
+                                        "rank":  2,
+                                        "name":  "India",
+                                        "output":  14785,
+                                        "fwci":  1.49,
+                                        "citations":  132907
+                                    },
+                                    {
+                                        "rank":  3,
+                                        "name":  "United States",
+                                        "output":  6707,
+                                        "fwci":  1.88,
+                                        "citations":  120212
+                                    },
+                                    {
+                                        "rank":  4,
+                                        "name":  "United Kingdom",
+                                        "output":  3629,
+                                        "fwci":  2.09,
+                                        "citations":  84419
+                                    },
+                                    {
+                                        "rank":  5,
+                                        "name":  "Germany",
+                                        "output":  2165,
+                                        "fwci":  1.66,
+                                        "citations":  30459
+                                    },
+                                    {
+                                        "rank":  6,
+                                        "name":  "Australia",
+                                        "output":  2104,
+                                        "fwci":  2.1,
+                                        "citations":  55126
+                                    },
+                                    {
+                                        "rank":  7,
+                                        "name":  "Italy",
+                                        "output":  2066,
+                                        "fwci":  1.72,
+                                        "citations":  35535
+                                    },
+                                    {
+                                        "rank":  8,
+                                        "name":  "Saudi Arabia",
+                                        "output":  1965,
+                                        "fwci":  2.03,
+                                        "citations":  45731
+                                    },
+                                    {
+                                        "rank":  9,
+                                        "name":  "Canada",
+                                        "output":  1717,
+                                        "fwci":  1.9,
+                                        "citations":  36706
+                                    },
+                                    {
+                                        "rank":  10,
+                                        "name":  "Indonesia",
+                                        "output":  1609,
+                                        "fwci":  1.1,
+                                        "citations":  10501
+                                    },
+                                    {
+                                        "rank":  11,
+                                        "name":  "Malaysia",
+                                        "output":  1580,
+                                        "fwci":  1.95,
+                                        "citations":  28856
+                                    },
+                                    {
+                                        "rank":  12,
+                                        "name":  "South Korea",
+                                        "output":  1557,
+                                        "fwci":  1.55,
+                                        "citations":  31256
+                                    },
+                                    {
+                                        "rank":  13,
+                                        "name":  "France",
+                                        "output":  1449,
+                                        "fwci":  1.76,
+                                        "citations":  29243
+                                    },
+                                    {
+                                        "rank":  14,
+                                        "name":  "Spain",
+                                        "output":  1243,
+                                        "fwci":  1.71,
+                                        "citations":  21496
+                                    },
+                                    {
+                                        "rank":  15,
+                                        "name":  "Pakistan",
+                                        "output":  1135,
+                                        "fwci":  2.45,
+                                        "citations":  30777
+                                    },
+                                    {
+                                        "rank":  16,
+                                        "name":  "Turkey",
+                                        "output":  1078,
+                                        "fwci":  1.61,
+                                        "citations":  17707
+                                    },
+                                    {
+                                        "rank":  17,
+                                        "name":  "United Arab Emirates",
+                                        "output":  1050,
+                                        "fwci":  2.31,
+                                        "citations":  27774
+                                    },
+                                    {
+                                        "rank":  18,
+                                        "name":  "Japan",
+                                        "output":  978,
+                                        "fwci":  1.55,
+                                        "citations":  18199
+                                    },
+                                    {
+                                        "rank":  19,
+                                        "name":  "Hong Kong",
+                                        "output":  855,
+                                        "fwci":  2.41,
+                                        "citations":  23476
+                                    },
+                                    {
+                                        "rank":  20,
+                                        "name":  "Portugal",
+                                        "output":  838,
+                                        "fwci":  1.7,
+                                        "citations":  14118
+                                    }
+                                ],
+                  "topicCount":  68,
+                  "topics":  [
+                                 {
+                                     "name":  "Blockchain Innovations in Healthcare Data Security",
+                                     "id":  "T.106",
+                                     "output":  14768,
+                                     "fwci":  1.42,
+                                     "pp":  99.932
+                                 },
+                                 {
+                                     "name":  "Blockchain Technology in Sustainable Supply Chains",
+                                     "id":  "T.5102",
+                                     "output":  6798,
+                                     "fwci":  1.8,
+                                     "pp":  99.936
+                                 },
+                                 {
+                                     "name":  "Decentralized Energy Trading and Blockchain Integration",
+                                     "id":  "T.3491",
+                                     "output":  5230,
+                                     "fwci":  1.32,
+                                     "pp":  99.808
+                                 },
+                                 {
+                                     "name":  "Volatility and Prediction in Cryptocurrency Markets",
+                                     "id":  "T.2763",
+                                     "output":  5143,
+                                     "fwci":  1.49,
+                                     "pp":  99.792
+                                 },
+                                 {
+                                     "name":  "Blockchain Consensus Mechanisms and Security Innovations",
+                                     "id":  "T.2917",
+                                     "output":  4489,
+                                     "fwci":  1.09,
+                                     "pp":  99.238
+                                 },
+                                 {
+                                     "name":  "Smart Contracts and Blockchain Vulnerability Management",
+                                     "id":  "T.8159",
+                                     "output":  3231,
+                                     "fwci":  1.34,
+                                     "pp":  99.028
+                                 },
+                                 {
+                                     "name":  "Blockchain Privacy and Transaction Dynamics in Cryptocurrency",
+                                     "id":  "T.14639",
+                                     "output":  1648,
+                                     "fwci":  1.31,
+                                     "pp":  98.094
+                                 },
+                                 {
+                                     "name":  "Blockchain and Big Data in Accounting Innovation",
+                                     "id":  "T.12496",
+                                     "output":  1519,
+                                     "fwci":  1.55,
+                                     "pp":  99.568
+                                 },
+                                 {
+                                     "name":  "Password Security and Usability in Authentication Systems",
+                                     "id":  "T.4980",
+                                     "output":  1092,
+                                     "fwci":  1.03,
+                                     "pp":  95.65
+                                 },
+                                 {
+                                     "name":  "Blockchain Applications in Educational Credentialing",
+                                     "id":  "T.37656",
+                                     "output":  1030,
+                                     "fwci":  1.17,
+                                     "pp":  96.025
+                                 },
+                                 {
+                                     "name":  "Decentralized Identity Management Using Blockchain Technology",
+                                     "id":  "T.19274",
+                                     "output":  972,
+                                     "fwci":  1.33,
+                                     "pp":  96.074
+                                 },
+                                 {
+                                     "name":  "Central Bank Digital Currency and Financial Innovation",
+                                     "id":  "T.17108",
+                                     "output":  965,
+                                     "fwci":  1.56,
+                                     "pp":  97.666
+                                 },
+                                 {
+                                     "name":  "NFTs and Blockchain in Digital Asset Management",
+                                     "id":  "T.57324",
+                                     "output":  896,
+                                     "fwci":  1.78,
+                                     "pp":  97.525
+                                 },
+                                 {
+                                     "name":  "Blockchain Solutions for Secure Electronic Voting",
+                                     "id":  "T.30069",
+                                     "output":  855,
+                                     "fwci":  1.01,
+                                     "pp":  94.379
+                                 },
+                                 {
+                                     "name":  "Biometric User Authentication in Mobile Devices",
+                                     "id":  "T.13441",
+                                     "output":  840,
+                                     "fwci":  1.04,
+                                     "pp":  94.805
+                                 },
+                                 {
+                                     "name":  "Zero Trust Security Framework for Network Protection",
+                                     "id":  "T.47958",
+                                     "output":  701,
+                                     "fwci":  1.66,
+                                     "pp":  97.479
+                                 },
+                                 {
+                                     "name":  "Interoperability Solutions in Blockchain Technology",
+                                     "id":  "T.55291",
+                                     "output":  665,
+                                     "fwci":  1.34,
+                                     "pp":  94.172
+                                 },
+                                 {
+                                     "name":  "Decentralized Finance and Blockchain Market Dynamics",
+                                     "id":  "T.43591",
+                                     "output":  606,
+                                     "fwci":  1.74,
+                                     "pp":  93.9
+                                 },
+                                 {
+                                     "name":  "Blockchain Integration in Construction Management Systems",
+                                     "id":  "T.44085",
+                                     "output":  606,
+                                     "fwci":  2.14,
+                                     "pp":  98.164
+                                 },
+                                 {
+                                     "name":  "Graphical Passwords and User Authentication Security",
+                                     "id":  "T.9936",
+                                     "output":  576,
+                                     "fwci":  1.65,
+                                     "pp":  92.371
+                                 }
+                             ],
+                  "keyphrases":  [
+                                     {
+                                         "name":  "Blockchain",
+                                         "relevance":  1,
+                                         "growth":  69.8
+                                     },
+                                     {
+                                         "name":  "Smart Contract",
+                                         "relevance":  0.39,
+                                         "growth":  108
+                                     },
+                                     {
+                                         "name":  "Cryptocurrency",
+                                         "relevance":  0.24,
+                                         "growth":  73.2
+                                     },
+                                     {
+                                         "name":  "Ethereum",
+                                         "relevance":  0.19,
+                                         "growth":  71.1
+                                     },
+                                     {
+                                         "name":  "Bitcoin",
+                                         "relevance":  0.18,
+                                         "growth":  20.4
+                                     },
+                                     {
+                                         "name":  "Distributed Ledger",
+                                         "relevance":  0.18,
+                                         "growth":  -21
+                                     },
+                                     {
+                                         "name":  "Blockchain Technology",
+                                         "relevance":  0.13,
+                                         "growth":  135.4
+                                     },
+                                     {
+                                         "name":  "Internet-Of-Things",
+                                         "relevance":  0.12,
+                                         "growth":  58.2
+                                     },
+                                     {
+                                         "name":  "Supply Chain",
+                                         "relevance":  0.09,
+                                         "growth":  151.3
+                                     },
+                                     {
+                                         "name":  "Cryptography",
+                                         "relevance":  0.08,
+                                         "growth":  134
+                                     },
+                                     {
+                                         "name":  "Network Security",
+                                         "relevance":  0.07,
+                                         "growth":  354.8
+                                     },
+                                     {
+                                         "name":  "Data Privacy",
+                                         "relevance":  0.07,
+                                         "growth":  265.4
+                                     },
+                                     {
+                                         "name":  "Proof",
+                                         "relevance":  0.07,
+                                         "growth":  100.4
+                                     },
+                                     {
+                                         "name":  "Artificial Intelligence",
+                                         "relevance":  0.07,
+                                         "growth":  441.2
+                                     },
+                                     {
+                                         "name":  "Access Control",
+                                         "relevance":  0.07,
+                                         "growth":  121.5
+                                     },
+                                     {
+                                         "name":  "Distributed Ledger Technology",
+                                         "relevance":  0.06,
+                                         "growth":  12.4
+                                     },
+                                     {
+                                         "name":  "Data Sharing",
+                                         "relevance":  0.06,
+                                         "growth":  119.8
+                                     },
+                                     {
+                                         "name":  "Consensus Algorithm",
+                                         "relevance":  0.06,
+                                         "growth":  52.8
+                                     },
+                                     {
+                                         "name":  "Peer to Peer Networks",
+                                         "relevance":  0.06,
+                                         "growth":  -38.1
+                                     },
+                                     {
+                                         "name":  "Cybersecurity",
+                                         "relevance":  0.06,
+                                         "growth":  297.7
+                                     },
+                                     {
+                                         "name":  "Decentralized Finance",
+                                         "relevance":  0.05,
+                                         "growth":  912.2
+                                     },
+                                     {
+                                         "name":  "Password",
+                                         "relevance":  0.05,
+                                         "growth":  22.7
+                                     },
+                                     {
+                                         "name":  "Market Power",
+                                         "relevance":  0.05,
+                                         "growth":  19.2
+                                     },
+                                     {
+                                         "name":  "Consensus Mechanism",
+                                         "relevance":  0.05,
+                                         "growth":  118.6
+                                     },
+                                     {
+                                         "name":  "Data Security",
+                                         "relevance":  0.05,
+                                         "growth":  239.9
+                                     },
+                                     {
+                                         "name":  "Non-Fungible Tokens",
+                                         "relevance":  0.04,
+                                         "growth":  703.3
+                                     },
+                                     {
+                                         "name":  "Cryptocurrency Markets",
+                                         "relevance":  0.04,
+                                         "growth":  143.2
+                                     },
+                                     {
+                                         "name":  "Privacy-Preserving Technique",
+                                         "relevance":  0.04,
+                                         "growth":  577.1
+                                     },
+                                     {
+                                         "name":  "Biometrics",
+                                         "relevance":  0.04,
+                                         "growth":  100.6
+                                     },
+                                     {
+                                         "name":  "Prosumer",
+                                         "relevance":  0.04,
+                                         "growth":  25.7
+                                     },
+                                     {
+                                         "name":  "Privacy Preserving",
+                                         "relevance":  0.04,
+                                         "growth":  178.9
+                                     },
+                                     {
+                                         "name":  "Filesystems",
+                                         "relevance":  0.04,
+                                         "growth":  226.1
+                                     },
+                                     {
+                                         "name":  "Energy Trading",
+                                         "relevance":  0.04,
+                                         "growth":  45
+                                     },
+                                     {
+                                         "name":  "Information Management",
+                                         "relevance":  0.04,
+                                         "growth":  230.1
+                                     },
+                                     {
+                                         "name":  "Traceability",
+                                         "relevance":  0.04,
+                                         "growth":  150
+                                     },
+                                     {
+                                         "name":  "Machine Learning",
+                                         "relevance":  0.04,
+                                         "growth":  203.5
+                                     },
+                                     {
+                                         "name":  "Investors",
+                                         "relevance":  0.03,
+                                         "growth":  164
+                                     },
+                                     {
+                                         "name":  "Volatility",
+                                         "relevance":  0.03,
+                                         "growth":  139.6
+                                     },
+                                     {
+                                         "name":  "Security and Privacy",
+                                         "relevance":  0.03,
+                                         "growth":  54.2
+                                     },
+                                     {
+                                         "name":  "Sharding",
+                                         "relevance":  0.03,
+                                         "growth":  223.3
+                                     },
+                                     {
+                                         "name":  "Central Bank Digital Currency",
+                                         "relevance":  0.03,
+                                         "growth":  213.1
+                                     },
+                                     {
+                                         "name":  "Data Integrity",
+                                         "relevance":  0.03,
+                                         "growth":  487.4
+                                     },
+                                     {
+                                         "name":  "Electronic Document",
+                                         "relevance":  0.03,
+                                         "growth":  234.7
+                                     },
+                                     {
+                                         "name":  "Vulnerability Detection",
+                                         "relevance":  0.03,
+                                         "growth":  750
+                                     },
+                                     {
+                                         "name":  "Electronic Money",
+                                         "relevance":  0.03,
+                                         "growth":  148.6
+                                     },
+                                     {
+                                         "name":  "Smart City",
+                                         "relevance":  0.03,
+                                         "growth":  55.4
+                                     },
+                                     {
+                                         "name":  "Information Systems",
+                                         "relevance":  0.03,
+                                         "growth":  233
+                                     },
+                                     {
+                                         "name":  "Self-Sovereign Identity",
+                                         "relevance":  0.03,
+                                         "growth":  164.3
+                                     },
+                                     {
+                                         "name":  "byzantine fault tolerance",
+                                         "relevance":  0.03,
+                                         "growth":  78.2
+                                     },
+                                     {
+                                         "name":  "Privacy Protection",
+                                         "relevance":  0.03,
+                                         "growth":  77.5
+                                     }
+                                 ],
+                  "koreaRow":  {
+                                   "rank":  12,
+                                   "name":  "South Korea",
+                                   "output":  1557,
+                                   "fwci":  1.55,
+                                   "citations":  31256
+                               }
+              },
+    "korea":  {
+                  "output":  1557,
+                  "fwci":  1.55,
+                  "citations":  31256,
+                  "top10Pct":  23.6,
+                  "topJournal25Pct":  66.4,
+                  "intlCollabPct":  43.6,
+                  "rank":  12,
+                  "outputByYear":  [
+                                       294,
+                                       332,
+                                       277,
+                                       326,
+                                       328
+                                   ],
+                  "fwciByYear":  [
+                                     1.98,
+                                     1.67,
+                                     1.29,
+                                     1.28,
+                                     1.54
+                                 ],
+                  "topics":  [
+                                 {
+                                     "name":  "Blockchain Innovations in Healthcare Data Security",
+                                     "id":  "T.106",
+                                     "output":  408,
+                                     "fwci":  1.94,
+                                     "pp":  99.932
+                                 },
+                                 {
+                                     "name":  "Volatility and Prediction in Cryptocurrency Markets",
+                                     "id":  "T.2763",
+                                     "output":  185,
+                                     "fwci":  1.63,
+                                     "pp":  99.792
+                                 },
+                                 {
+                                     "name":  "Blockchain Consensus Mechanisms and Security Innovations",
+                                     "id":  "T.2917",
+                                     "output":  127,
+                                     "fwci":  2.05,
+                                     "pp":  99.238
+                                 },
+                                 {
+                                     "name":  "Decentralized Energy Trading and Blockchain Integration",
+                                     "id":  "T.3491",
+                                     "output":  122,
+                                     "fwci":  1.14,
+                                     "pp":  99.808
+                                 },
+                                 {
+                                     "name":  "Blockchain Technology in Sustainable Supply Chains",
+                                     "id":  "T.5102",
+                                     "output":  106,
+                                     "fwci":  2.2,
+                                     "pp":  99.936
+                                 },
+                                 {
+                                     "name":  "Smart Contracts and Blockchain Vulnerability Management",
+                                     "id":  "T.8159",
+                                     "output":  74,
+                                     "fwci":  1.32,
+                                     "pp":  99.028
+                                 },
+                                 {
+                                     "name":  "Blockchain Privacy and Transaction Dynamics in Cryptocurrency",
+                                     "id":  "T.14639",
+                                     "output":  41,
+                                     "fwci":  0.83,
+                                     "pp":  98.094
+                                 },
+                                 {
+                                     "name":  "Biometric User Authentication in Mobile Devices",
+                                     "id":  "T.13441",
+                                     "output":  33,
+                                     "fwci":  0.86,
+                                     "pp":  94.805
+                                 },
+                                 {
+                                     "name":  "Decentralized Identity Management Using Blockchain Technology",
+                                     "id":  "T.19274",
+                                     "output":  33,
+                                     "fwci":  1.04,
+                                     "pp":  96.074
+                                 },
+                                 {
+                                     "name":  "Zero Trust Security Framework for Network Protection",
+                                     "id":  "T.47958",
+                                     "output":  28,
+                                     "fwci":  1.77,
+                                     "pp":  97.479
+                                 },
+                                 {
+                                     "name":  "NFTs and Blockchain in Digital Asset Management",
+                                     "id":  "T.57324",
+                                     "output":  28,
+                                     "fwci":  1.64,
+                                     "pp":  97.525
+                                 },
+                                 {
+                                     "name":  "Blockchain Solutions for Secure Electronic Voting",
+                                     "id":  "T.30069",
+                                     "output":  27,
+                                     "fwci":  1.27,
+                                     "pp":  94.379
+                                 },
+                                 {
+                                     "name":  "Blockchain Innovations in Data Management Systems",
+                                     "id":  "T.48439",
+                                     "output":  27,
+                                     "fwci":  0.85,
+                                     "pp":  88.439
+                                 },
+                                 {
+                                     "name":  "Central Bank Digital Currency and Financial Innovation",
+                                     "id":  "T.17108",
+                                     "output":  25,
+                                     "fwci":  1.56,
+                                     "pp":  97.666
+                                 },
+                                 {
+                                     "name":  "Blockchain Integration in Construction Management Systems",
+                                     "id":  "T.44085",
+                                     "output":  24,
+                                     "fwci":  1.41,
+                                     "pp":  98.164
+                                 },
+                                 {
+                                     "name":  "Password Security and Usability in Authentication Systems",
+                                     "id":  "T.4980",
+                                     "output":  22,
+                                     "fwci":  1.51,
+                                     "pp":  95.65
+                                 },
+                                 {
+                                     "name":  "Graphical Passwords and User Authentication Security",
+                                     "id":  "T.9936",
+                                     "output":  15,
+                                     "fwci":  0.59,
+                                     "pp":  92.371
+                                 },
+                                 {
+                                     "name":  "Trust and Security in Public Key Infrastructure",
+                                     "id":  "T.25684",
+                                     "output":  15,
+                                     "fwci":  0.98,
+                                     "pp":  75.998
+                                 },
+                                 {
+                                     "name":  "Decentralized Finance and Blockchain Market Dynamics",
+                                     "id":  "T.43591",
+                                     "output":  14,
+                                     "fwci":  0.93,
+                                     "pp":  93.9
+                                 },
+                                 {
+                                     "name":  "Transport Layer Security and Network Vulnerabilities",
+                                     "id":  "T.22853",
+                                     "output":  13,
+                                     "fwci":  1.18,
+                                     "pp":  76.135
+                                 }
+                             ]
+              },
+    "yonsei":  {
+                   "output":  56,
+                   "fwci":  1.99,
+                   "citations":  1290,
+                   "top10Pct":  32.1,
+                   "topJournal25Pct":  89.4,
+                   "intlCollabPct":  51.8,
+                   "outputByYear":  [
+                                        9,
+                                        13,
+                                        14,
+                                        7,
+                                        13
+                                    ],
+                   "fwciByYear":  [
+                                      2.28,
+                                      2.25,
+                                      1.16,
+                                      2.37,
+                                      2.23
+                                  ],
+                   "topics":  [
+                                  {
+                                      "name":  "Volatility and Prediction in Cryptocurrency Markets",
+                                      "id":  "T.2763",
+                                      "output":  10,
+                                      "fwci":  1.8,
+                                      "pp":  99.792
+                                  },
+                                  {
+                                      "name":  "Biometric User Authentication in Mobile Devices",
+                                      "id":  "T.13441",
+                                      "output":  7,
+                                      "fwci":  0.57,
+                                      "pp":  94.805
+                                  },
+                                  {
+                                      "name":  "Blockchain Consensus Mechanisms and Security Innovations",
+                                      "id":  "T.2917",
+                                      "output":  6,
+                                      "fwci":  3.02,
+                                      "pp":  99.238
+                                  },
+                                  {
+                                      "name":  "Decentralized Energy Trading and Blockchain Integration",
+                                      "id":  "T.3491",
+                                      "output":  6,
+                                      "fwci":  1.3,
+                                      "pp":  99.808
+                                  },
+                                  {
+                                      "name":  "Blockchain Technology in Sustainable Supply Chains",
+                                      "id":  "T.5102",
+                                      "output":  4,
+                                      "fwci":  3.28,
+                                      "pp":  99.936
+                                  },
+                                  {
+                                      "name":  "Blockchain Innovations in Healthcare Data Security",
+                                      "id":  "T.106",
+                                      "output":  3,
+                                      "fwci":  1.83,
+                                      "pp":  99.932
+                                  },
+                                  {
+                                      "name":  "Blockchain Innovations in Data Management Systems",
+                                      "id":  "T.48439",
+                                      "output":  3,
+                                      "fwci":  0.78,
+                                      "pp":  88.439
+                                  },
+                                  {
+                                      "name":  "Smart Contracts and Blockchain Vulnerability Management",
+                                      "id":  "T.8159",
+                                      "output":  2,
+                                      "fwci":  2.58,
+                                      "pp":  99.028
+                                  },
+                                  {
+                                      "name":  "Blockchain Integration in Construction Management Systems",
+                                      "id":  "T.44085",
+                                      "output":  2,
+                                      "fwci":  1.18,
+                                      "pp":  98.164
+                                  },
+                                  {
+                                      "name":  "NFTs and Blockchain in Digital Asset Management",
+                                      "id":  "T.57324",
+                                      "output":  2,
+                                      "fwci":  3.59,
+                                      "pp":  97.525
+                                  }
+                              ],
+                   "docTypes":  {
+                                    "Article \u0026 Review":  42,
+                                    "Conference paper":  12,
+                                    "Books \u0026 book chapters":  2
+                                }
+               }
+}
