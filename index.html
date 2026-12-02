@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yonsei Research Snapshot: 최신 연구토픽서비스 | 연세대학교 도서관</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="topbar"><div class="in">
+    <b>연구자를 위한 도서관의 맞춤형 연구지원 서비스</b>
+    <nav><span>연구동향분석서비스 (전임교원 대상)</span><span>Research 911 (박사과정생 대상)</span></nav>
+  </div></div>
+  <div class="banner"><div class="in">
+    <div>
+      <p class="kicker">Yonsei Research Snapshot · Top Topics</p>
+      <h1>SciVal을 활용한<br>최신 연구토픽서비스</h1>
+      <p class="tc" style="font-weight:500;font-size:16px;max-width:720px">Scopus 논문 데이터를 기반으로 연구분석플랫폼 SciVal에서 제공하는 전 세계 최상위 연구 토픽클러스터를 소개합니다. 연구토픽으로 최신 연구동향도 살펴보고 미래 연구가능성도 발견해보세요!</p>
+    </div>
+    <img class="logo" src="assets/library-logo.jpg" alt="연세대학교 학술문화처 도서관">
+  </div></div>
+</header>
+<main>
+  <section class="box">
+    <h2>발행 목록</h2>
+    <p class="note" style="margin:0 0 16px">선정기준: 최근 5년간 Scopus 등재 논문 중 상위 1% Topic Cluster (Top 1% of World Wide Topic Clusters by Prominence)</p>
+    <div class="cards" id="list"><p class="muted">불러오는 중…</p></div>
+  </section>
+</main>
+<footer class="site"><div class="in">
+  <span>연세대학교 학술문화처 도서관 학술정보서비스팀 · ☎ 02-2123-6350 · <a href="mailto:research1@yonsei.ac.kr">research1@yonsei.ac.kr</a></span>
+  <span>Data: SciVal (Scopus), © Elsevier B.V.</span>
+</div></footer>
+<script>
+(async function () {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const el = document.getElementById('list');
+  try {
+    let list = await (await fetch('data/issues.json', { cache: 'no-cache' })).json();
+    if (!Array.isArray(list)) list = [list];
+    list.sort((a, b) => b.issue - a.issue);
+    el.innerHTML = list.map(i => `
+      <a class="card" href="issue.html?no=${i.issue}">
+        <div class="no">Top Topics #${i.issue} · ${esc(i.tc)}</div>
+        <h3>${esc(i.title)}</h3>
+        ${i.description ? `<p>${esc(i.description)}</p>` : ''}
+        <div class="meta"><span>논문 <b>${Number(i.output).toLocaleString('ko-KR')}</b></span><span>FWCI <b>${Number(i.fwci).toFixed(2)}</b></span><span>PP <b>${Number(i.pp).toFixed(3)}</b></span></div>
+        <div class="meta"><span>분석기간 ${esc(i.period)}</span><span>추출일 ${esc((i.extracted || '').replace(/-/g, '.'))}</span></div>
+      </a>`).join('');
+  } catch (e) {
+    el.innerHTML = '<p class="muted">목록을 불러오지 못했습니다.</p>';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# SciVal 원본 export는 저장소에 올리지 않음
+*.xlsx
+*.xls
+*.csv
+~$*
