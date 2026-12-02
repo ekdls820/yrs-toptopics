@@ -147,10 +147,9 @@
       if (over > 0) ends.forEach(e => e.y -= over);
       ends.forEach(e => { const t = svgEl('text', { x: X(last) + 10, y: e.y + 4, class: 'val' }, svg); t.textContent = e.name; });
     }
-    // labels on the single-series line: first and last only
+    // labels on the single-series line: every year
     if (series.length === 1) {
-      const s = series[0], li = s.values.length - 1;
-      [0, li].forEach(i => { const t = svgEl('text', { x: X(i) + (i === 0 ? 8 : 0), y: Y(s.values[i]) - 10, 'text-anchor': i === 0 ? 'start' : 'middle', class: 'val' }, svg); t.textContent = fmt(s.values[i]); });
+      series[0].values.forEach((v, i) => { const t = svgEl('text', { x: X(i), y: Y(v) - 10, 'text-anchor': 'middle', class: 'val' }, svg); t.textContent = fmt(v); });
     }
     const cross = svgEl('line', { y1: m.t, y2: m.t + ih, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' }, svg);
     const hit = svgEl('rect', { class: 'hit', x: m.l, y: m.t, width: iw, height: ih }, svg);
@@ -181,6 +180,53 @@
       const hit = svgEl('rect', { class: 'hit', x: 0, y, width: W, height: rowH }, svg);
       hit.addEventListener('mousemove', e => showTip(e, d.tip));
       hit.addEventListener('mouseleave', hideTip);
+    });
+    host.appendChild(svg);
+  }
+
+  // donut with outside labels + leader lines (same look as the LibGuide / poster subject chart)
+  function donutChart(host, { subjects, total, name, N = 12 }) {
+    const XL = ['#4472c4', '#ed7d31', '#a5a5a5', '#ffc000', '#5b9bd5', '#70ad47', '#264478', '#9e480e', '#636363', '#997300', '#255e91', '#43682b'];
+    const top = subjects.slice(0, N), rest = subjects.slice(N);
+    const sl = top.map((s, i) => ({ s, text: `${s.name} (${n1(s.share)}%)`, v: s.output, c: XL[i] }));
+    const other = rest.reduce((a, s) => a + s.output, 0);
+    if (other > 0) sl.push({ text: 'Other', v: other, c: '#698ed0', other: true, n: rest.length });
+    const tot = sl.reduce((a, s) => a + s.v, 0);
+    const W = 760, H = 400, cx = 380, cy = 200, R = 136, r = 100, FS = 15.5, LH = 18.5, TOP = 14, BOTTOM = H - 8;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': name, class: 'donut' });
+    const pt = (rad, ang) => [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
+    let a = -Math.PI / 2;
+    sl.forEach(s => { s.a0 = a; a += 2 * Math.PI * s.v / tot; s.a1 = a; s.mid = (s.a0 + s.a1) / 2; });
+    sl.forEach(s => {
+      const big = s.a1 - s.a0 > Math.PI ? 1 : 0, [x0, y0] = pt(R, s.a0), [x1, y1] = pt(R, s.a1), [x2, y2] = pt(r, s.a1), [x3, y3] = pt(r, s.a0);
+      const path = svgEl('path', { class: 'mark', d: `M${x0},${y0}A${R},${R} 0 ${big} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${big} 0 ${x3},${y3}Z`, fill: s.c, stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+      const tipHtml = s.other
+        ? `<b>Other</b><div class="row"><span>그 외 ${s.n}개 분야 논문 수 합계</span><span>${n0(s.v)}</span></div>`
+        : `<b>${esc(s.s.name)}</b><div class="row"><span>논문 수</span><span>${n0(s.s.output)}</span></div><div class="row"><span>비율</span><span>${n1(s.s.share)}%</span></div><div class="row"><span>FWCI</span><span>${n2(s.s.fwci)}</span></div>`;
+      path.addEventListener('mousemove', e => showTip(e, tipHtml));
+      path.addEventListener('mouseleave', hideTip);
+    });
+    const wrap = t => { if (t.length <= 30) return [t]; const i = t.lastIndexOf(' ', 28); return [t.slice(0, i), t.slice(i + 1)]; };
+    sl.forEach(s => {
+      [s.ex, s.ey] = pt(R, s.mid); s.right = Math.cos(s.mid) >= 0; s.y0 = s.y = cy + (R + 22) * Math.sin(s.mid);
+      s.lines = wrap(s.text);
+    });
+    for (const side of [true, false]) {
+      const L = sl.filter(s => s.right === side && !s.other).sort((p, q) => p.y - q.y);
+      for (let i = 1; i < L.length; i++) { const need = L[i - 1].y + LH * (L[i - 1].lines.length + L[i].lines.length) / 2 + 2; if (L[i].y < need) L[i].y = need; }
+      const over = L.length ? L[L.length - 1].y + LH * L[L.length - 1].lines.length / 2 - BOTTOM : 0;
+      if (over > 0) L.forEach(s => s.y -= over);
+      if (L.length && L[0].y - LH * L[0].lines.length / 2 < TOP) { const d = TOP - (L[0].y - LH * L[0].lines.length / 2); L.forEach(s => s.y += d); }
+    }
+    sl.forEach(s => {
+      if (s.other) { const [ox, oy] = pt(R + 14, s.mid); const t = svgEl('text', { x: ox, y: oy - 4, 'text-anchor': 'middle' }, svg); t.textContent = 'Other'; return; }
+      const lx = s.right ? cx + R + 26 : cx - R - 26, tx = s.right ? lx + 4 : lx - 4;
+      if (Math.abs(s.y - s.y0) > 4 || s.a1 - s.a0 < 0.3) {
+        const [kx, ky] = pt(R + 8, s.mid);
+        svgEl('polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1 }, svg);
+      }
+      const t = svgEl('text', { x: tx, y: s.y - LH * (s.lines.length - 1) / 2 + 4, 'text-anchor': s.right ? 'start' : 'end', 'font-size': FS }, svg);
+      s.lines.forEach((ln, i) => { const sp = svgEl('tspan', { x: tx, dy: i ? LH : 0 }, t); sp.textContent = ln; });
     });
     host.appendChild(svg);
   }
@@ -223,7 +269,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.jpg?v=20261202b" target="_blank" rel="noopener"><img src="posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.jpg?v=20261202b" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261202c" target="_blank" rel="noopener"><img src="posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261202c" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -276,7 +322,7 @@
       ['subjects', '학문분야별 발행현황', `
         <p>Topic Cluster "${esc(d.title)}"(${d.tc}) 관련 논문의 주요 주제 분야는 <b>${esc(top.name)}</b> 분야가 전체 논문의 ${n1(top.share)}%를 차지하여 가장 높은 것으로 나타났으며, 논문 수는 ${n0(top.output)}편이고, 인용 수는 ${n0(top.citations)}건, FWCI는 ${n2(top.fwci)}${pp(n2(top.fwci), '으로', '로')} ${vsWorld(top.fwci)} 나타났습니다.
         그다음으로 높게 나타난 주제 분야는 ${next.map(s => `${esc(s.name)}(${n1(s.share)}%)`).join(', ')} 등의 순으로 확인되었으며, 자세한 사항은 아래 표를 참고해주시기 바랍니다.</p>
-        <figure class="chart" id="w-subj"><figcaption>학문분야별 논문 비율 (상위 12개 분야)</figcaption><div class="sub">전체 논문 수 대비 비율, 한 논문이 여러 분야에 속할 수 있어 합계는 100%를 넘음</div></figure>
+        <figure class="chart" id="w-subj"><figcaption>학문분야별 논문 비율 (상위 12개 분야)</figcaption><div class="sub">괄호 안 = 전체 논문 수 대비 비율 (한 논문이 여러 분야에 속할 수 있어 합계는 100%를 넘음) · 조각에 마우스를 올리면 상세 수치</div></figure>
         <h3>주제분야별 논문 수, 인용 수, FWCI</h3>
         ${table([
           { h: '순위', cls: 'c', v: r => r._i }, { h: '주제분야', v: r => r.name },
@@ -318,11 +364,7 @@
     const w = d.world, L = d.years.map(String);
     columnChart($('#w-out'), { labels: L, values: w.outputByYear, name: '논문 수' });
     lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI' });
-    hbarChart($('#w-subj'), {
-      name: '학문분야별 논문 비율',
-      items: w.subjects.slice(0, 12).map(s => ({ label: s.name, value: s.share, text: n1(s.share) + '%',
-        tip: `<b>${esc(s.name)}</b><div class="row"><span>논문 수</span><span>${n0(s.output)}</span></div><div class="row"><span>비율</span><span>${n1(s.share)}%</span></div><div class="row"><span>FWCI</span><span>${n2(s.fwci)}</span></div>` }))
-    });
+    donutChart($('#w-subj'), { subjects: w.subjects, name: '학문분야별 논문 비율' });
     const jq = w.journalQuartiles || {};
     const qs = ['Q1', 'Q2', 'Q3', 'Q4'].filter(q => jq[q]);
     const qColors = { Q1: 'var(--series-1)', Q2: 'var(--series-2)', Q3: 'var(--series-3)', Q4: 'var(--series-4)' };
@@ -363,7 +405,7 @@
         <p class="note">PP는 해당 토픽의 전세계 Prominence Percentile입니다.</p>`]);
     }
     if (y) {
-      const t = y.topics || [];
+      const t = (y.topics || []).filter(x => x.output >= 4);   // 3건 이하 토픽은 제외
       const dt = y.docTypes ? Object.entries(y.docTypes) : [];
       // group ties at 3rd place for the sentence
       const lead = t.slice(0, 4);
@@ -384,7 +426,8 @@
         연세대학교의 FWCI는 ${n2(y.fwci)}${pp(n2(y.fwci), '으로', '로')} ${vsWorld(y.fwci)} 나타나고 있습니다.</p>`]);
       out.push(['y-topics', 'Topics at Home Institution', `
         <p>최근 5년간(${P}) 연세대학교의 논문을 분석한 결과, ${tcq}에 속한 토픽 중 "<b>${esc(t[0].name)}(${esc(t[0].id)})</b>" 관련 연구가 총 ${n0(t[0].output)}건으로 가장 많았으며, 이어서 ${lead.slice(1).map(x => `"${esc(x.name)}(${esc(x.id)})"`).join(', ')} 순으로 활발한 연구가 이루어지고 있음을 확인하였습니다.</p>
-        ${table(topicCols, idx(t))}`]);
+        ${table(topicCols, idx(t))}
+        <p class="note">논문 수 4건 이상인 토픽만 표시했습니다.</p>`]);
     }
     return out;
   }
@@ -430,7 +473,7 @@
     });
     const secs = tab.build(d);
     $('#content').innerHTML = `<div class="layout">
-      <aside class="toc"><p>${esc(tab.label)}</p>${secs.map(s => `<a href="#${tab.id}/${s[0]}">${esc(s[1])}</a>`).join('')}${contactHtml()}</aside>
+      <aside class="toc"><p>${esc(tab.label)}</p>${secs.map(s => `<a href="#${tab.id}/${s[0]}">${esc(s[1])}</a>`).join('')}</aside>
       <div>${secs.map(s => box(s[0], s[1], s[2])).join('')}</div></div>`;
     if (tab.mount) tab.mount(d);
     const sub = (location.hash.split('/')[1]) || '';
