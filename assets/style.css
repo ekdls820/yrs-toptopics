@@ -140,6 +140,7 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--hair); text-align: le
 thead th { background: var(--surface-2); font-weight: 700; font-size: 13px; white-space: nowrap; }
 td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td.c, th.c { text-align: center; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 thead th, thead th.r, thead th.c { text-align: center; vertical-align: middle; }   /* 표 머리글은 모두 가운데 */
 tr.hl td { background: var(--highlight); font-weight: 700; }
 td .bar { display: block; height: 4px; border-radius: 2px; background: var(--series-1); margin-top: 4px; opacity: .85; }

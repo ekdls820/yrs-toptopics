@@ -245,9 +245,9 @@
   const topicCols = [
     { h: '순위', cls: 'c', v: r => r._i },
     { h: '토픽명', html: r => `${esc(r.name)} <span class="muted">(${esc(r.id)})</span>` },
-    { h: '논문 수', cls: 'r', v: r => n0(r.output) },
-    { h: 'FWCI', cls: 'r', v: r => n2(r.fwci) },
-    { h: 'PP', cls: 'r', v: r => r.pp == null ? '–' : Number(r.pp).toFixed(3) }
+    { h: '논문 수', cls: 'c num', v: r => n0(r.output) },
+    { h: 'FWCI', cls: 'c num', v: r => n2(r.fwci) },
+    { h: 'PP', cls: 'c num', v: r => r.pp == null ? '–' : Number(r.pp).toFixed(3) }
   ];
   const idx = arr => (arr || []).map((r, i) => Object.assign({ _i: i + 1 }, r));
 
