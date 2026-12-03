@@ -261,6 +261,7 @@
                                        },
                   "sources":  [
                                   {
+                                      "id":  "21100901469",
                                       "name":  "Lecture Notes in Networks and Systems",
                                       "type":  "Book Series",
                                       "output":  1532,
@@ -268,6 +269,7 @@
                                       "citations":  3425
                                   },
                                   {
+                                      "id":  "25674",
                                       "name":  "Lecture Notes in Computer Science",
                                       "type":  "Conference Proceedings",
                                       "output":  1385,
@@ -275,6 +277,7 @@
                                       "citations":  5906
                                   },
                                   {
+                                      "id":  "21100374601",
                                       "name":  "IEEE Access",
                                       "type":  "Journal",
                                       "output":  1092,
@@ -282,6 +285,7 @@
                                       "citations":  35750
                                   },
                                   {
+                                      "id":  "17700155007",
                                       "name":  "Communications in Computer and Information Science",
                                       "type":  "Book Series",
                                       "output":  717,
@@ -289,6 +293,7 @@
                                       "citations":  1637
                                   },
                                   {
+                                      "id":  "21100338350",
                                       "name":  "IEEE Internet of Things Journal",
                                       "type":  "Journal",
                                       "output":  474,
@@ -296,6 +301,7 @@
                                       "citations":  18512
                                   },
                                   {
+                                      "id":  "19700186822",
                                       "name":  "Lecture Notes in Electrical Engineering",
                                       "type":  "Book Series",
                                       "output":  464,
@@ -303,6 +309,7 @@
                                       "citations":  917
                                   },
                                   {
+                                      "id":  "11600154611",
                                       "name":  "ACM International Conference Proceeding Series",
                                       "type":  "Conference Proceedings",
                                       "output":  445,
@@ -310,6 +317,7 @@
                                       "citations":  2562
                                   },
                                   {
+                                      "id":  "15519",
                                       "name":  "Finance Research Letters",
                                       "type":  "Journal",
                                       "output":  406,
@@ -317,6 +325,7 @@
                                       "citations":  14774
                                   },
                                   {
+                                      "id":  "26916",
                                       "name":  "AIP Conference Proceedings",
                                       "type":  "Conference Proceedings",
                                       "output":  399,
@@ -324,6 +333,7 @@
                                       "citations":  482
                                   },
                                   {
+                                      "id":  "21100829268",
                                       "name":  "Applied Sciences (Switzerland)",
                                       "type":  "Journal",
                                       "output":  378,
@@ -331,6 +341,7 @@
                                       "citations":  8934
                                   },
                                   {
+                                      "id":  "21100829272",
                                       "name":  "Electronics (Switzerland)",
                                       "type":  "Journal",
                                       "output":  374,
@@ -338,6 +349,7 @@
                                       "citations":  7634
                                   },
                                   {
+                                      "id":  "21100240100",
                                       "name":  "Sustainability (Switzerland)",
                                       "type":  "Journal",
                                       "output":  369,
@@ -345,6 +357,7 @@
                                       "citations":  13540
                                   },
                                   {
+                                      "id":  "130124",
                                       "name":  "Sensors",
                                       "type":  "Journal",
                                       "output":  361,
@@ -352,6 +365,7 @@
                                       "citations":  11208
                                   },
                                   {
+                                      "id":  "21100218356",
                                       "name":  "CEUR Workshop Proceedings",
                                       "type":  "Conference Proceedings",
                                       "output":  289,
@@ -359,6 +373,7 @@
                                       "citations":  359
                                   },
                                   {
+                                      "id":  "40067",
                                       "name":  "Proceedings of SPIE - The International Society for Optical Engineering",
                                       "type":  "Conference Proceedings",
                                       "output":  283,
@@ -366,6 +381,7 @@
                                       "citations":  175
                                   },
                                   {
+                                      "id":  "19700182801",
                                       "name":  "Procedia Computer Science",
                                       "type":  "Conference Proceedings",
                                       "output":  261,
@@ -373,6 +389,7 @@
                                       "citations":  2957
                                   },
                                   {
+                                      "id":  "28801",
                                       "name":  "Applied Energy",
                                       "type":  "Journal",
                                       "output":  255,
@@ -380,6 +397,7 @@
                                       "citations":  12102
                                   },
                                   {
+                                      "id":  "62932",
                                       "name":  "Energies",
                                       "type":  "Journal",
                                       "output":  254,
@@ -387,6 +405,7 @@
                                       "citations":  4806
                                   },
                                   {
+                                      "id":  "21100975545",
                                       "name":  "Lecture Notes on Data Engineering and Communications Technologies",
                                       "type":  "Book Series",
                                       "output":  251,
@@ -394,6 +413,7 @@
                                       "citations":  652
                                   },
                                   {
+                                      "id":  "14300154706",
                                       "name":  "Peer-to-Peer Networking and Applications",
                                       "type":  "Journal",
                                       "output":  210,
