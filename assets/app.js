@@ -391,7 +391,9 @@
       dlg.innerHTML = `<div class="head"><div><h3>${esc(name)}</h3><p>전체 ${n0(total)}편 중 FWCI 상위 ${f.papers.length}편 · ${d.period.from}–${d.period.to}</p></div><button type="button" class="x" aria-label="닫기">×</button></div>
         <ol>${f.papers.map(x => `<li><a href="https://www.scopus.com/record/display.uri?eid=${encodeURIComponent(x.e)}&origin=resultslist" target="_blank" rel="noopener">${esc(x.t)}</a>
           <div class="meta">${esc(x.a)} · <i>${esc(x.s)}</i> · ${x.y} · ${esc(x.k)} · <b>FWCI ${n2(x.f)}</b></div></li>`).join('')}</ol>
-        <p class="note">제목을 누르면 Scopus 상세 페이지가 새 창으로 열립니다(학교 네트워크 또는 Scopus 로그인 필요). 한 논문이 여러 분야에 속할 수 있습니다.</p>`;
+        <p class="note">제목을 누르면 Scopus 상세 페이지가 새 창으로 열립니다(학교 네트워크 또는 Scopus 로그인 필요). 한 논문이 여러 분야에 속할 수 있습니다.</p>
+        <p class="all"><a href="https://library.yonsei.ac.kr/outlink?moduleId=folio&targetUrl=${encodeURIComponent(d.scivalUrl || 'https://www.scival.com/home')}" target="_blank" rel="noopener">전체 목록은 SciVal에서 보기 ↗</a>
+          <span>${d.scivalUrl ? `SciVal에서 ${esc(d.tc)} 논문 목록을 열고 주제분야(Subject Area)를 ${esc(name)}${pp(name, '으로', '로')} 선택하세요.` : `SciVal에서 ${esc(d.tc)}${pp(d.tc, '을', '를')} 검색한 뒤 주제분야를 ${esc(name)}${pp(name, '으로', '로')} 선택하세요.`} (학교 계정 로그인 필요)</span></p>`;
       dlg.showModal();
       dlg.scrollTop = 0;
     });
