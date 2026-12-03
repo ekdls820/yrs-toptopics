@@ -110,7 +110,7 @@ ul.plain { padding-left: 20px; margin: 8px 0; }
 .tile .s { font-size: 12px; color: var(--text-2); }
 
 /* ---------- charts ---------- */
-.charts2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.charts2 { display: grid; grid-template-columns: 1fr; gap: 28px; max-width: 760px; }
 @media (max-width: 720px) { .charts2 { grid-template-columns: 1fr; } }
 figure.chart { margin: 8px 0 0; }
 figure.chart figcaption { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
@@ -173,3 +173,6 @@ footer.site a { color: #fff; }
 .topbar nav a { text-decoration: none; }
 .topbar nav a:hover { background: #fff; text-decoration: underline; }
 .donut-legend-note { font-size: 12px; color: var(--text-2); }
+
+td a[href*="scopus.com"] { color: inherit; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+td a[href*="scopus.com"]:hover { color: var(--series-1); text-decoration-color: currentColor; }

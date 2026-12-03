@@ -118,7 +118,7 @@
   }
 
   // multi-series lines with crosshair (FWCI, journal quartiles)
-  function lineChart(host, { labels, series, fmt = n2, ref = null, refLabel = '', yMin = 0, name, W = 400, H = 240 }) {
+  function lineChart(host, { labels, series, fmt = n2, ref = null, refLabel = '', yMin = 0, name, W = 400, H = 240, labelSeries = null }) {
     const m = { t: 20, r: 54, b: 28, l: 52 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     const all = series.flatMap(s => s.values).concat(ref != null ? [ref] : []);
@@ -149,6 +149,10 @@
       ends.forEach(e => { const t = svgEl('text', { x: X(last) + 10, y: e.y + 4, class: 'val' }, svg); t.textContent = e.name; });
     }
     // labels on the single-series line: every year
+    if (labelSeries) {   // value labels above one named series (e.g. Q1)
+      const s = series.find(x => x.name === labelSeries);
+      if (s) s.values.forEach((v, i) => { const t = svgEl('text', { x: X(i), y: Y(v) - 10, 'text-anchor': 'middle', class: 'val' }, svg); t.textContent = fmt(v); });
+    }
     if (series.length === 1) {
       series[0].values.forEach((v, i) => { const t = svgEl('text', { x: X(i), y: Y(v) - 10, 'text-anchor': 'middle', class: 'val' }, svg); t.textContent = fmt(v); });
     }
@@ -221,8 +225,8 @@
     }
     sl.forEach(s => {
       if (s.other) { const [ox, oy] = pt(R + 14, s.mid); const t = svgEl('text', { x: ox, y: oy - 4, 'text-anchor': 'middle' }, svg); t.textContent = 'Other'; return; }
-      const lx = s.right ? cx + R + 26 : cx - R - 26, tx = s.right ? lx + 4 : lx - 4;
-      if (Math.abs(s.y - s.y0) > 4 || s.a1 - s.a0 < 0.3) {
+      const lx = s.right ? cx + R + 44 : cx - R - 44, tx = s.right ? lx + 4 : lx - 4;
+      {   // every label gets a leader line to its slice
         const [kx, ky] = pt(R + 8, s.mid);
         svgEl('polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1 }, svg);
       }
@@ -270,7 +274,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261202d" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261202d" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261203b" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261203b" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -338,7 +342,7 @@
         <p>${tcq}에 해당하는 저널들 중, 논문 수 기준으로 가장 많은 논문이 출판된 상위 ${w.sources.length}개 저널입니다.
         ${d.tc}의 논문이 가장 많이 포함된 저널은 "<b>${esc(w.sources[0].name)}</b>"이며 논문 수가 ${n0(w.sources[0].output)}건으로 가장 많고, 그 다음으로는 "${esc(w.sources[1].name)}", "${esc(w.sources[2].name)}" 순으로 확인되었습니다.</p>
         ${table([
-          { h: '순위', cls: 'c', v: r => r._i }, { h: '저널명', v: r => r.name }, { h: '유형', v: r => SOURCE_TYPE_KO[r.type] || r.type },
+          { h: '순위', cls: 'c', v: r => r._i }, { h: '저널명', html: r => r.id ? `<a href="https://www.scopus.com/sourceid/${encodeURIComponent(r.id)}" target="_blank" rel="noopener" title="Scopus에서 저널 정보 보기">${esc(r.name)}</a>` : esc(r.name) }, { h: '유형', v: r => r.type },
           { h: '논문 수', cls: 'r', v: r => n0(r.output) }, { h: '인용 수', cls: 'r', v: r => n0(r.citations) }, { h: 'FWCI', cls: 'r', v: r => n2(r.fwci) }
         ], idx(w.sources))}`],
       ['countries', '국가별 연구성과', `
@@ -363,13 +367,13 @@
   }
   function mountWorld(d) {
     const w = d.world, L = d.years.map(String);
-    columnChart($('#w-out'), { labels: L, values: w.outputByYear, name: '논문 수' });
-    lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI' });
+    columnChart($('#w-out'), { labels: L, values: w.outputByYear, name: '논문 수', W: 640, H: 280 });
+    lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280 });
     donutChart($('#w-subj'), { subjects: w.subjects, name: '학문분야별 논문 비율' });
     const jq = w.journalQuartiles || {};
     const qs = ['Q1', 'Q2', 'Q3', 'Q4'].filter(q => jq[q]);
     const qColors = { Q1: 'var(--series-1)', Q2: 'var(--series-2)', Q3: 'var(--series-3)', Q4: 'var(--series-4)' };
-    if (qs.length) lineChart($('#w-jq'), { labels: L, series: qs.map(q => ({ name: q, values: jq[q], color: qColors[q] })), fmt: n0, name: '학술지 등급별 논문 수', W: 640, H: 260 });
+    if (qs.length) lineChart($('#w-jq'), { labels: L, series: qs.map(q => ({ name: q, values: jq[q], color: qColors[q] })), fmt: n0, name: '학술지 등급별 논문 수', W: 640, H: 260, labelSeries: 'Q1' });
     const maxR = Math.max(...w.keyphrases.map(k => k.relevance));
     $('#w-keys').innerHTML = w.keyphrases.map(k => {
       const size = 13 + Math.round(Math.sqrt(k.relevance / maxR) * 17);
@@ -436,8 +440,8 @@
     const L = d.years.map(String);
     for (const [p, e] of [['k', d.korea], ['y', d.yonsei]]) {
       if (!e) continue;
-      columnChart($(`#${p}-out`), { labels: L, values: e.outputByYear, name: '논문 수' });
-      lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI' });
+      columnChart($(`#${p}-out`), { labels: L, values: e.outputByYear, name: '논문 수', W: 640, H: 280 });
+      lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280 });
     }
   }
 
