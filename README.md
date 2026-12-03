@@ -7,7 +7,7 @@
 
 ```
 index.html              발행 목록 (data/issues.json)
-issue.html?no=4         호별 페이지 (data/issue-04.json)
+no.4/                   호별 페이지 (data/issue-04.json) — 예전 주소 issue.html?no=4 도 자동 이동
 assets/                 style.css, app.js, 로고
 data/                   호별 요약 데이터(JSON) — 원본 엑셀은 올리지 않음
 tools/extract-scival.ps1  SciVal 엑셀 → JSON 추출
@@ -26,7 +26,7 @@ tools/serve.ps1           로컬 미리보기 서버
    - `data/issue-05.json`이 생기고 `data/issues.json` 목록이 갱신됩니다.
    - 표는 시트 이름이 아니라 SciVal의 **Data set 이름**으로 찾습니다. 빠진 자료가 있으면 마지막에 "확인 필요"로 표시됩니다.
 3. 미리보기: `powershell -ExecutionPolicy Bypass -File tools\serve.ps1` 실행 후 http://localhost:8765/
-4. GitHub 저장소에 `data/issue-05.json`, `data/issues.json`을 업로드(커밋)하면 몇 분 뒤 사이트에 반영됩니다.
+4. GitHub 저장소에 `data/issue-05.json`, `data/issues.json`, 그리고 스크립트가 만든 `no.5/index.html`(저장소의 `no.5` 폴더)을 업로드하면 몇 분 뒤 `…/yrs-toptopics/no.5/` 주소로 열립니다.
 
 ### 홍보 포스터 이미지 (800×1455 PNG)
 

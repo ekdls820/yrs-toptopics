@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yonsei Research Snapshot: 최신 연구토픽서비스 | 연세대학교 도서관</title>
-<link rel="stylesheet" href="assets/style.css?v=20261202c">
+<link rel="stylesheet" href="assets/style.css?v=20261202d">
 </head>
 <body>
 <header>
@@ -41,7 +41,7 @@
     if (!Array.isArray(list)) list = [list];
     list.sort((a, b) => b.issue - a.issue);
     el.innerHTML = list.map(i => `
-      <a class="card" href="issue.html?no=${i.issue}">
+      <a class="card" href="no.${i.issue}/">
         <div class="no">Top Topics #${i.issue} · ${esc(i.tc)}</div>
         <h3>${esc(i.title)}</h3>
         ${i.description ? `<p>${esc(i.description)}</p>` : ''}
