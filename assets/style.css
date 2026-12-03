@@ -176,3 +176,19 @@ footer.site a { color: #fff; }
 
 td a[href*="scopus.com"] { color: inherit; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
 td a[href*="scopus.com"]:hover { color: var(--series-1); text-decoration-color: currentColor; }
+
+/* 학문분야 논문 수 → 논문 목록 창 */
+.plink { font: inherit; color: var(--series-1); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-variant-numeric: tabular-nums; }
+.plink:hover { text-decoration-thickness: 2px; }
+dialog.papers { width: min(860px, 94vw); max-height: 86vh; padding: 0; border: 1px solid var(--hair); border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: 0 12px 40px rgba(0,0,0,.25); overflow: auto; }
+dialog.papers::backdrop { background: rgba(10,20,40,.45); }
+dialog.papers .head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 22px 12px; background: var(--surface); border-bottom: 1px solid var(--hair); }
+dialog.papers h3 { margin: 0; font-size: 19px; }
+dialog.papers .head p { margin: 4px 0 0; color: var(--text-2); font-size: 13px; }
+dialog.papers .x { font-size: 26px; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--text-2); padding: 0 4px; }
+dialog.papers ol { margin: 0; padding: 12px 22px 4px 46px; }
+dialog.papers li { padding: 9px 0; border-bottom: 1px solid var(--hair); line-height: 1.45; }
+dialog.papers li a { color: var(--text); font-weight: 600; text-decoration: none; }
+dialog.papers li a:hover { color: var(--series-1); text-decoration: underline; }
+dialog.papers .meta { color: var(--text-2); font-size: 13px; margin-top: 3px; }
+dialog.papers > .note { padding: 6px 22px 18px; }

@@ -331,9 +331,10 @@
         <h3>주제분야별 논문 수, 인용 수, FWCI</h3>
         ${table([
           { h: '순위', cls: 'c', v: r => r._i }, { h: '주제분야', v: r => r.name },
-          { h: '논문 수', cls: 'r', v: r => n0(r.output) }, { h: '비율', cls: 'r', v: r => n1(r.share) + '%' },
+          { h: '논문 수', cls: 'r', html: r => `<button type="button" class="plink" data-field="${esc(r.name)}" title="${esc(r.name)} 주요 논문 보기">${n0(r.output)}</button>` }, { h: '비율', cls: 'r', v: r => n1(r.share) + '%' },
           { h: '인용 수', cls: 'r', v: r => n0(r.citations) }, { h: 'FWCI', cls: 'r', v: r => n2(r.fwci) }
         ], idx(w.subjects))}
+        <p class="note">논문 수를 누르면 해당 분야의 FWCI 상위 논문 목록이 열리며, 논문 제목을 누르면 Scopus 상세 페이지로 이동합니다.</p>
         <p class="note">학문 분류는 논문이 게재된 학술지가 속한 주제분야(ASJC)에 따른 것으로, 하나의 학술지는 다수의 주제분야에 동시에 소속될 수 있음.</p>`],
       ['quartile', '학술지 등급별 논문 수 (Q1–Q4)', `
         <p>CiteScore 백분위 기준으로 학술지를 4등급(Q1 상위 25% ~ Q4 하위 25%)으로 나누어 연도별 게재 논문 수를 비교하였습니다. ${jq.Q1 ? `${d.period.to}년 Q1 학술지 게재 논문은 ${n0(jq.Q1[jq.Q1.length - 1])}편으로, ${d.period.from}년(${n0(jq.Q1[0])}편) 대비 ${n1((jq.Q1[jq.Q1.length - 1] / jq.Q1[0] - 1) * 100)}% 증가하였습니다.` : ''}</p>
@@ -365,11 +366,43 @@
         <p class="note">수치: ${P} 기간 해당 키워드 논문 수 증가율(%)</p>`]
     ];
   }
+  // 학문분야 표의 논문 수 → 해당 분야 FWCI 상위 논문 목록(data/issue-NN-papers.json, tools/extract-papers.ps1로 생성)
+  function setupPaperList(d) {
+    const btns = document.querySelectorAll('.plink');
+    if (!btns.length) return;
+    const url = `${ROOT}data/issue-${String(d.issue).padStart(2, '0')}-papers.json`;
+    let data = null;
+    const load = () => data || (data = fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null));
+    load().then(p => { if (!p) btns.forEach(b => b.replaceWith(document.createTextNode(b.textContent))); });   // 목록 파일이 없으면 숫자만
+    if (setupPaperList.done) return;
+    setupPaperList.done = true;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'papers';
+    document.body.appendChild(dlg);
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.x')) dlg.close(); });
+    const subj = Object.fromEntries(d.world.subjects.map(s => [s.name, s]));
+    document.addEventListener('click', async e => {
+      const b = e.target.closest('.plink');
+      if (!b) return;
+      const p = await load();
+      const f = p && p.fields[b.dataset.field];
+      if (!f) return;
+      const name = b.dataset.field, total = (subj[name] || {}).output || f.output;
+      dlg.innerHTML = `<div class="head"><div><h3>${esc(name)}</h3><p>전체 ${n0(total)}편 중 FWCI 상위 ${f.papers.length}편 · ${d.period.from}–${d.period.to}</p></div><button type="button" class="x" aria-label="닫기">×</button></div>
+        <ol>${f.papers.map(x => `<li><a href="https://www.scopus.com/record/display.uri?eid=${encodeURIComponent(x.e)}&origin=resultslist" target="_blank" rel="noopener">${esc(x.t)}</a>
+          <div class="meta">${esc(x.a)} · <i>${esc(x.s)}</i> · ${x.y} · ${esc(x.k)} · <b>FWCI ${n2(x.f)}</b></div></li>`).join('')}</ol>
+        <p class="note">제목을 누르면 Scopus 상세 페이지가 새 창으로 열립니다(학교 네트워크 또는 Scopus 로그인 필요). 한 논문이 여러 분야에 속할 수 있습니다.</p>`;
+      dlg.showModal();
+      dlg.scrollTop = 0;
+    });
+  }
+
   function mountWorld(d) {
     const w = d.world, L = d.years.map(String);
     columnChart($('#w-out'), { labels: L, values: w.outputByYear, name: '논문 수', W: 640, H: 280 });
     lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280 });
     donutChart($('#w-subj'), { subjects: w.subjects, name: '학문분야별 논문 비율' });
+    setupPaperList(d);
     const jq = w.journalQuartiles || {};
     const qs = ['Q1', 'Q2', 'Q3', 'Q4'].filter(q => jq[q]);
     const qColors = { Q1: 'var(--series-1)', Q2: 'var(--series-2)', Q3: 'var(--series-3)', Q4: 'var(--series-4)' };
