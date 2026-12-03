@@ -26,7 +26,7 @@ tools/serve.ps1           로컬 미리보기 서버
    - `data/issue-05.json`이 생기고 `data/issues.json` 목록이 갱신됩니다.
    - 표는 시트 이름이 아니라 SciVal의 **Data set 이름**으로 찾습니다. 빠진 자료가 있으면 마지막에 "확인 필요"로 표시됩니다.
 3. 미리보기: `powershell -ExecutionPolicy Bypass -File tools\serve.ps1` 실행 후 http://localhost:8765/
-   - (선택) 학문분야별 논문 목록: SciVal Topic Cluster의 Publications 목록을 CSV로 내려받아 실행 → `data/issue-05-papers.json` (분야별 FWCI 상위 20편, Scopus 링크). 이 파일이 있으면 전세계 > 학문분야별 표의 논문 수를 눌러 목록을 볼 수 있습니다.
+   - (선택) 학문분야별 논문 목록: SciVal Topic Cluster의 Publications 목록을 CSV로 내려받아 실행 → `data/issue-05-papers.json` (분야별 FWCI 상위 50편, Scopus 링크). 이 파일이 있으면 전세계 > 학문분야별 표의 논문 수를 눌러 목록을 볼 수 있습니다.
 
      ```powershell
      powershell -ExecutionPolicy Bypass -File tools\extract-papers.ps1 -Csv "C:\...\Publications_in_..._TC.xxx_....csv" -Issue 5
