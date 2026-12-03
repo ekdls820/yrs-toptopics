@@ -281,7 +281,8 @@
         <p>전체 인용 네트워크(1996년 이후 Scopus에 색인된 5,500만 개 이상의 출판물과 적어도 두 번 이상 인용된 색인화되지 않은 추가 문서 2,000만 개 이상 문서 사이의 10억 개 이상의 인용 링크)를 가져와 해당 네트워크를 대략 96,000개의 토픽으로 나눕니다.</p>
         <p>토픽 클러스터는 토픽을 생성하는 알고리즘과 동일한 직접 인용 알고리즘을 사용하여 형성됩니다. 토픽 간 인용 링크의 강도가 임계값에 도달하면 토픽 클러스터가 형성됩니다. 토픽 클러스터는 유사한 연구 관심을 가진 토픽을 더 광범위한 상위 수준의 연구 영역으로 집계한 것입니다. 이러한 토픽 클러스터는 더 구체적이거나 틈새 기저 토픽을 파고들기 전에 국가, 기관(또는 그룹) 또는 연구자(또는 그룹)이 수행하는 연구에 대해 더 폭넓게 이해하는 데 사용할 수 있습니다.</p>
         <p>94,000개의 각 토픽은 1,500개의 토픽 클러스터 중 하나에 매치되었습니다. 토픽과 마찬가지로 연구자 또는 기관은 여러 토픽 클러스터에 기여할 수 있지만 토픽은 하나의 토픽 클러스터에만 속할 수 있고 출판은 하나의 토픽(및 따라서 하나의 토픽 클러스터)에만 속할 수 있습니다.</p>
-        <p>더 자세한 사항은 <a href="https://www.elsevier.com/ko-kr/products/scival/overview/topics" target="_blank" rel="noopener">Elsevier SciVal Topics 안내</a>를 참고해주시기 바랍니다.</p>`],
+        <p>더 자세한 사항은 <a href="https://www.elsevier.com/ko-kr/products/scival/overview/topics" target="_blank" rel="noopener">Elsevier SciVal Topics 안내</a>를 참고해주시기 바랍니다.</p>
+        <figure class="wheel"><img src="${ROOT}assets/scival-topics-wheel.jpg" alt="SciVal Topics wheel: 주제 분야별 색으로 나눈 토픽 클러스터 원형 지도" loading="lazy"><figcaption>출처: <a href="https://www.elsevier.com/ko-kr/products/scival/overview/topics" target="_blank" rel="noopener">Elsevier SciVal Topics</a></figcaption></figure>`],
       ['metrics', '주요 지표 소개', `
         <h3>FWCI</h3>
         <p>동일한 출판연도, 주제 분야, 논문 유형에 따라 인용 수를 정규화한 인용 영향력 지수. 개별 논문의 영향력 평가 지수로 해당 논문이 속한 주제 분야, 논문 타입, 발표 연도에 따른 전 세계 평균 대비 피인용 비율을 산출한 값을 의미합니다. FWCI의 전 세계 평균은 1이며, FWCI가 1보다 크면 평균보다 높은 인용을, 1보다 작으면 평균 이하의 인용을 받은 것으로 해석됩니다. 예를 들어 FWCI가 1.20이면, 전 세계 평균보다 20% 더 많이 인용된 것을 의미합니다.</p>

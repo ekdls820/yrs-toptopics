@@ -194,3 +194,8 @@ dialog.papers li a { color: var(--text); font-weight: 600; text-decoration: none
 dialog.papers li a:hover { color: var(--series-1); text-decoration: underline; }
 dialog.papers .meta { color: var(--text-2); font-size: 13px; margin-top: 3px; }
 dialog.papers > .note { padding: 6px 22px 18px; }
+
+/* SciVal Topic Cluster 원형 그림 */
+.wheel { margin: 18px auto 4px; text-align: center; }
+.wheel img { width: 100%; max-width: 420px; height: auto; border-radius: 50%; }
+.wheel figcaption { margin-top: 6px; font-size: 12px; color: var(--text-2); }
