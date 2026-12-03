@@ -1,6 +1,7 @@
 /* YRS Top Topics – renders one issue from data/issue-NN.json */
 (function () {
   'use strict';
+  const ROOT = document.documentElement.dataset.root || '';   // no.N/ 폴더 페이지는 '../'
 
   const CONTACT = { team: '학술정보서비스팀', tel: '02-2123-6350', email: 'research1@yonsei.ac.kr' };
   const COUNTRY_KO = {
@@ -269,7 +270,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261202c" target="_blank" rel="noopener"><img src="posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261202c" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261202d" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261202d" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -483,14 +484,14 @@
   }
 
   async function init() {
-    const no = Number(new URLSearchParams(location.search).get('no'));
+    const no = Number(new URLSearchParams(location.search).get('no')) || Number((location.pathname.match(/\/no\.(\d+)\/?(index\.html)?$/) || [])[1]);
     let d;
     try {
-      const r = await fetch(`data/issue-${String(no).padStart(2, '0')}.json`, { cache: 'no-cache' });
+      const r = await fetch(`${ROOT}data/issue-${String(no).padStart(2, '0')}.json`, { cache: 'no-cache' });
       if (!r.ok) throw new Error(r.status);
       d = await r.json();
     } catch (e) {
-      $('#content').innerHTML = `<section class="box"><h2>해당 호를 찾을 수 없습니다</h2><p><a href="./">전체 목록으로 돌아가기</a></p></section>`;
+      $('#content').innerHTML = `<section class="box"><h2>해당 호를 찾을 수 없습니다</h2><p><a href="${ROOT}./">전체 목록으로 돌아가기</a></p></section>`;
       return;
     }
     const full = `[YRS: Top Topics #${d.issue}] 최신 연구토픽서비스: ${d.title}`;
