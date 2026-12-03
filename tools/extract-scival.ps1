@@ -192,7 +192,7 @@ foreach ($c in (Get-Table (Find-Block 'Top 100 countries') 'Country/Region')) {
 }
 $sources = @()
 foreach ($s in (Get-Table (Find-Block 'Top 100 Scopus sources') 'Source ID' | Select-Object -First 20)) {
-  $sources += [ordered]@{ name = $s['Scopus Source']; type = $s['Source type']; output = Num $s['Scholarly Output']; fwci = Rnd $s['Field-Weighted Citation Impact']; citations = Num $s['Citation Count'] }
+  $sources += [ordered]@{ id = $s['Source ID']; name = $s['Scopus Source']; type = $s['Source type']; output = Num $s['Scholarly Output']; fwci = Rnd $s['Field-Weighted Citation Impact']; citations = Num $s['Citation Count'] }
 }
 $topicRows = Get-Table (Find-Block 'Topics within Topic Cluster') 'Topics'
 $topics = @()
