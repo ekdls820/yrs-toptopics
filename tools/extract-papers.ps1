@@ -1,7 +1,7 @@
-﻿# SciVal 'Publications in ...' CSV → data/issue-NN-papers.json (학문분야별 FWCI 상위 논문, Scopus 링크용 EID)
+﻿# SciVal 'Publications in ...' CSV → data/issue-NN-papers.json (학문분야별 FWCI 상위 50편, Scopus 링크용 EID)
 #   powershell -ExecutionPolicy Bypass -File tools\extract-papers.ps1 -Csv "C:\...\Publications_in_..._TC.431_2021_-_2025.csv" -Issue 4 [-Top 20]
 # 원본 CSV는 저장소에 올리지 않습니다. 제목·저자(앞 3명)·연도·저널·유형·FWCI·EID만 골라 담습니다.
-param([Parameter(Mandatory)][string]$Csv, [Parameter(Mandatory)][int]$Issue, [int]$Top = 20,
+param([Parameter(Mandatory)][string]$Csv, [Parameter(Mandatory)][int]$Issue, [int]$Top = 50,
       [string]$OutDir)
 $ErrorActionPreference = 'Stop'
 if (-not $OutDir) { $OutDir = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) '..\data' }
