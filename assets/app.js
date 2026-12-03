@@ -123,7 +123,7 @@
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     const all = series.flatMap(s => s.values).concat(ref != null ? [ref] : []);
     const max = niceMax(Math.max(...all) * 1.08);
-    const X = i => m.l + (labels.length === 1 ? iw / 2 : iw * i / (labels.length - 1));
+    const X = i => m.l + iw * (i + 0.5) / labels.length;   // 연도마다 같은 폭의 칸 가운데 → 양 끝 값이 축 끝에 붙지 않음(막대 차트와 같은 위치)
     const Y = v => m.t + ih - ih * (v - yMin) / (max - yMin);
     const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': name });
     for (let i = 0; i <= 4; i++) {
@@ -161,7 +161,7 @@
     hit.addEventListener('mousemove', e => {
       const box = svg.getBoundingClientRect();
       const px = (e.clientX - box.left) * W / box.width;
-      const i = Math.max(0, Math.min(labels.length - 1, Math.round((px - m.l) / iw * (labels.length - 1))));
+      const i = Math.max(0, Math.min(labels.length - 1, Math.floor((px - m.l) / iw * labels.length)));
       cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('visibility', 'visible');
       showTip(e, `<b>${labels[i]}</b>` + series.map(s => `<div class="row"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.color};margin-right:6px"></i>${esc(s.name)}</span><span>${fmt(s.values[i])}</span></div>`).join(''));
     });
