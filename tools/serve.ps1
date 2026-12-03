@@ -8,7 +8,7 @@ Write-Host "Serving $Root at http://localhost:$Port/"
 while ($l.IsListening) {
   $ctx = $l.GetContext()
   $path = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart('/'))
-  if (-not $path) { $path = 'index.html' }
+  if (-not $path -or $path.EndsWith('/')) { $path += 'index.html' }   # 폴더 주소(no.4/) → index.html, GitHub Pages와 동일
   $file = [IO.Path]::GetFullPath((Join-Path $Root $path))
   if ($file.StartsWith([IO.Path]::GetFullPath($Root)) -and (Test-Path $file -PathType Leaf)) {
     $bytes = [IO.File]::ReadAllBytes($file)

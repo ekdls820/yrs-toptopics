@@ -279,6 +279,14 @@ $list += [pscustomobject]@{ issue = $Issue; tc = $tc; title = $title; descriptio
 $list = @($list | Sort-Object { - $_.issue })
 [System.IO.File]::WriteAllText($idxFile, (ConvertTo-Json -InputObject $list -Depth 4), $utf8)
 
+# 호별 주소 폴더(no.N/index.html): 페이지는 폴더 이름에서 호수를 읽으므로 기존 호의 index.html을 그대로 복사
+$pageDir = Join-Path $SiteRoot ('no.{0}' -f $Issue)
+$tpl = Get-ChildItem $SiteRoot -Directory -Filter 'no.*' | Where-Object { Test-Path (Join-Path $_.FullName 'index.html') } | Select-Object -First 1
+if (-not (Test-Path (Join-Path $pageDir 'index.html')) -and $tpl) {
+  New-Item -ItemType Directory -Force $pageDir | Out-Null
+  Copy-Item (Join-Path $tpl.FullName 'index.html') (Join-Path $pageDir 'index.html')
+}
+"페이지: no.$Issue/index.html (업로드 위치: 저장소의 no.$Issue 폴더)"
 "저장: $file"
 "#$Issue $tc $title | 논문 $($world.output), FWCI $($world.fwci), PP $($world.pp), 추출일 $($data.extracted)"
 "한국: $($korea.output)건 (국가순위 $($korea.rank)위) / 연세대: $($yon.output)건"
