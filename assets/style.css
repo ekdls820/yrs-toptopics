@@ -191,7 +191,4 @@ dialog.papers li { padding: 9px 0; border-bottom: 1px solid var(--hair); line-he
 dialog.papers li a { color: var(--text); font-weight: 600; text-decoration: none; }
 dialog.papers li a:hover { color: var(--series-1); text-decoration: underline; }
 dialog.papers .meta { color: var(--text-2); font-size: 13px; margin-top: 3px; }
-dialog.papers > .note { padding: 6px 22px 18px; }dialog.papers > .all { margin: 0; padding: 12px 22px 20px; border-top: 1px solid var(--hair); background: var(--surface-2, transparent); position: sticky; bottom: 0; background: var(--surface); }
-dialog.papers > .all a { display: inline-block; font-weight: 700; color: #fff; background: var(--series-1); padding: 8px 14px; border-radius: 8px; text-decoration: none; }
-dialog.papers > .all a:hover { filter: brightness(1.08); }
-dialog.papers > .all span { display: block; margin-top: 6px; color: var(--text-2); font-size: 13px; }
+dialog.papers > .note { padding: 6px 22px 18px; }
