@@ -477,7 +477,7 @@
       out.push(['k-summary', '국내 연구현황', `
         <h3 class="sub-h">Summary</h3>
         ${tiles([
-          { k: '논문 수', v: n0(k.output), s: k.rank ? `전세계 ${k.rank}위` : '' },
+          { k: '논문 수', v: `<button type="button" class="plink elink" data-ent="korea" title="대한민국 논문 ${n0(k.output)}편 목록 보기">${n0(k.output)}</button>`, s: (k.rank ? `전세계 ${k.rank}위 · ` : '') + '숫자를 누르면 논문 목록' },
           { k: 'FWCI', v: n2(k.fwci), s: '전세계 평균 = 1' },
           { k: '인용 수', v: n0(k.citations) },
           { k: '상위 10% 인용 논문', v: n1(k.top10Pct) + '%' },
@@ -504,7 +504,7 @@
       out.push(['y-summary', '연세대학교 연구현황', `
         <h3 class="sub-h">Summary</h3>
         ${tiles([
-          { k: '논문 수', v: `<button type="button" class="plink ylink" title="연세대학교 논문 ${n0(y.output)}편 목록 보기">${n0(y.output)}</button>`, s: '숫자를 누르면 논문 목록' },
+          { k: '논문 수', v: `<button type="button" class="plink elink" data-ent="yonsei" title="연세대학교 논문 ${n0(y.output)}편 목록 보기">${n0(y.output)}</button>`, s: '숫자를 누르면 논문 목록' },
           { k: 'FWCI', v: n2(y.fwci), s: '전세계 평균 = 1' },
           { k: '인용 수', v: n0(y.citations) },
           { k: '상위 10% 인용 논문', v: n1(y.top10Pct) + '%' },
@@ -531,43 +531,67 @@
       columnChart($(`#${p}-out`), { labels: L, values: e.outputByYear, name: '논문 수', W: 640, H: 280 });
       lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280 });
     }
-    setupYonseiList(d);
+    setupEntityLists(d);
   }
 
-  // 연세대 Summary의 논문 수 → 연세대 전체 논문 목록(data/issue-NN-yonsei-papers.json, tools/extract-yonsei-papers.ps1로 생성)
-  function setupYonseiList(d) {
-    const btn = document.querySelector('.ylink');
-    if (!btn) return;
-    const url = `${ROOT}data/issue-${String(d.issue).padStart(2, '0')}-yonsei-papers.json`;
-    const load = () => setupYonseiList.p || (setupYonseiList.p = fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null));
-    load().then(p => {   // 목록 파일이 없으면 숫자만
-      if (!p) { const b = document.querySelector('.ylink'); if (b) { b.closest('.tile').querySelector('.s')?.remove(); b.replaceWith(document.createTextNode(b.textContent)); } }
+  // 국내·연세대 Summary의 논문 수 → 전체 논문 목록(data/issue-NN-korea|yonsei-papers.json, tools/extract-yonsei-papers.ps1로 생성)
+  function setupEntityLists(d) {
+    const NAME = { korea: '대한민국', yonsei: '연세대학교' };
+    const nn = String(d.issue).padStart(2, '0');
+    const cache = setupEntityLists.cache || (setupEntityLists.cache = {});
+    const load = ent => cache[ent] || (cache[ent] = fetch(`${ROOT}data/issue-${nn}-${ent}-papers.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null));
+    // 목록 파일이 없으면 숫자만(파일 존재만 HEAD로 확인, 본문은 누를 때 받음)
+    document.querySelectorAll('.elink').forEach(b => {
+      fetch(`${ROOT}data/issue-${nn}-${b.dataset.ent}-papers.json`, { method: 'HEAD', cache: 'no-cache' }).then(r => r.ok).catch(() => false).then(ok => {
+        if (ok || !b.isConnected) return;
+        const s = b.closest('.tile')?.querySelector('.s');
+        if (s) s.textContent = s.textContent.replace(/(\s·\s)?숫자를 누르면 논문 목록/, '');
+        b.replaceWith(document.createTextNode(b.textContent));
+      });
     });
-    if (setupYonseiList.done) return;
-    setupYonseiList.done = true;
-    let dlg = document.querySelector('dialog.ypapers');
-    if (!dlg) {
-      dlg = document.createElement('dialog');
-      dlg.className = 'papers ypapers';
-      document.body.appendChild(dlg);
-      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.x')) dlg.close(); });
-    }
+    if (setupEntityLists.done) return;
+    setupEntityLists.done = true;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'papers epapers';
+    document.body.appendChild(dlg);
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.x')) dlg.close(); });
     const sorts = { f: ['FWCI순', (a, b) => b.f - a.f || b.c - a.c], c: ['인용순', (a, b) => b.c - a.c || b.f - a.f], y: ['최신순', (a, b) => b.y - a.y || b.f - a.f] };
-    const render = (p, key) => {
+    const PER = 50;   // 한 페이지에 50편씩
+    const pager = (page, pages) => {
+      if (pages <= 1) return '';
+      const nums = [...new Set([1, page - 2, page - 1, page, page + 1, page + 2, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
+      let html = '', prev = 0;
+      for (const n of nums) {
+        if (n - prev > 1) html += '<span class="gap">…</span>';
+        html += `<button type="button" data-page="${n}"${n === page ? ' aria-current="page"' : ''}>${n}</button>`;
+        prev = n;
+      }
+      return `<nav class="pager" aria-label="페이지"><button type="button" data-page="${page - 1}"${page === 1 ? ' disabled' : ''}>‹ 이전</button>${html}<button type="button" data-page="${page + 1}"${page === pages ? ' disabled' : ''}>다음 ›</button></nav>`;
+    };
+    const render = (ent, p, key, page = 1) => {
       const list = [...p.papers].sort(sorts[key][1]);
-      dlg.innerHTML = `<div class="head"><div><h3>연세대학교 논문</h3><p>${d.period.from}–${d.period.to} · 총 ${n0(p.papers.length)}편</p>
+      const pages = Math.max(1, Math.ceil(list.length / PER));
+      page = Math.min(Math.max(1, page), pages);
+      const from = (page - 1) * PER, shown = list.slice(from, from + PER);
+      dlg.innerHTML = `<div class="head"><div><h3>${NAME[ent] || ent} 논문</h3><p>${d.period.from}–${d.period.to} · 총 ${n0(list.length)}편${pages > 1 ? ` · ${n0(from + 1)}–${n0(from + shown.length)}번째 (${page}/${pages}쪽)` : ''}</p>
           <div class="sortbar" role="group" aria-label="정렬">${Object.entries(sorts).map(([k, [lab]]) => `<button type="button" data-sort="${k}" aria-pressed="${k === key}">${lab}</button>`).join('')}</div></div>
           <button type="button" class="x" aria-label="닫기">×</button></div>
-        <ol>${list.map(x => `<li><a href="https://www.scopus.com/record/display.uri?eid=${encodeURIComponent(x.e)}&origin=resultslist" target="_blank" rel="noopener">${esc(x.t)}</a>
+        <ol start="${from + 1}">${shown.map(x => `<li><a href="https://www.scopus.com/record/display.uri?eid=${encodeURIComponent(x.e)}&origin=resultslist" target="_blank" rel="noopener">${esc(x.t)}</a>
           <div class="meta">${esc(x.a)} · <i>${esc(x.s)}</i> · ${x.y} · ${esc(x.k)} · <b>FWCI ${n2(x.f)}</b> · 인용 ${n0(x.c)}</div></li>`).join('')}</ol>
+        ${pager(page, pages)}
         <p class="note">제목을 누르면 Scopus 상세 페이지가 새 창으로 열립니다(학교 네트워크 또는 Scopus 로그인 필요). 저자는 앞 3명까지 표시합니다.</p>`;
-      dlg.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => { render(p, b.dataset.sort); dlg.querySelector(`[data-sort="${b.dataset.sort}"]`).focus(); }));
+      dlg.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => { render(ent, p, b.dataset.sort, 1); dlg.scrollTop = 0; dlg.querySelector(`[data-sort="${b.dataset.sort}"]`).focus(); }));
+      dlg.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { render(ent, p, key, +b.dataset.page); dlg.scrollTop = 0; dlg.querySelector('.pager [aria-current]')?.focus({ preventScroll: true }); }));
     };
     document.addEventListener('click', async e => {
-      if (!e.target.closest('.ylink')) return;
-      const p = await load();
+      const b = e.target.closest('.elink');
+      if (!b) return;
+      const ent = b.dataset.ent;
+      b.setAttribute('aria-busy', 'true');
+      const p = await load(ent);
+      b.removeAttribute('aria-busy');
       if (!p) return;
-      render(p, 'f');
+      render(ent, p, 'f');
       dlg.showModal();
       dlg.scrollTop = 0;
     });

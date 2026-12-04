@@ -246,3 +246,10 @@ dialog.papers .sortbar { display: flex; gap: 6px; margin-top: 8px; }
 dialog.papers .sortbar button { font: inherit; font-size: 13px; padding: 3px 10px; border: 1px solid var(--hair); border-radius: 999px; background: var(--surface); color: var(--text-2); cursor: pointer; }
 dialog.papers .sortbar button[aria-pressed="true"] { background: var(--series-1); border-color: var(--series-1); color: #fff; font-weight: 600; }
 .tile .plink { font-weight: inherit; }
+
+/* 논문 목록 페이지 나누기 */
+dialog.papers .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; padding: 8px 22px 4px; }
+dialog.papers .pager button { font: inherit; font-size: 13px; min-width: 32px; padding: 4px 9px; border: 1px solid var(--hair); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; font-variant-numeric: tabular-nums; }
+dialog.papers .pager button[aria-current="page"] { background: var(--series-1); border-color: var(--series-1); color: #fff; font-weight: 700; }
+dialog.papers .pager button:disabled { opacity: .4; cursor: default; }
+dialog.papers .pager .gap { color: var(--text-2); padding: 0 2px; }
