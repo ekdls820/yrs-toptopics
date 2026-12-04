@@ -373,7 +373,7 @@
   }
   // 학문분야 표의 논문 수 → 해당 분야 FWCI 상위 논문 목록(data/issue-NN-papers.json, tools/extract-papers.ps1로 생성)
   function setupPaperList(d) {
-    const btns = document.querySelectorAll('.plink');
+    const btns = document.querySelectorAll('.plink[data-field]');
     if (!btns.length) return;
     const url = `${ROOT}data/issue-${String(d.issue).padStart(2, '0')}-papers.json`;
     let data = null;
@@ -387,7 +387,7 @@
     dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.x')) dlg.close(); });
     const subj = Object.fromEntries(d.world.subjects.map(s => [s.name, s]));
     document.addEventListener('click', async e => {
-      const b = e.target.closest('.plink');
+      const b = e.target.closest('.plink[data-field]');
       if (!b) return;
       const p = await load();
       const f = p && p.fields[b.dataset.field];
@@ -504,7 +504,7 @@
       out.push(['y-summary', '연세대학교 연구현황', `
         <h3 class="sub-h">Summary</h3>
         ${tiles([
-          { k: '논문 수', v: n0(y.output) },
+          { k: '논문 수', v: `<button type="button" class="plink ylink" title="연세대학교 논문 ${n0(y.output)}편 목록 보기">${n0(y.output)}</button>`, s: '숫자를 누르면 논문 목록' },
           { k: 'FWCI', v: n2(y.fwci), s: '전세계 평균 = 1' },
           { k: '인용 수', v: n0(y.citations) },
           { k: '상위 10% 인용 논문', v: n1(y.top10Pct) + '%' },
@@ -531,6 +531,46 @@
       columnChart($(`#${p}-out`), { labels: L, values: e.outputByYear, name: '논문 수', W: 640, H: 280 });
       lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280 });
     }
+    setupYonseiList(d);
+  }
+
+  // 연세대 Summary의 논문 수 → 연세대 전체 논문 목록(data/issue-NN-yonsei-papers.json, tools/extract-yonsei-papers.ps1로 생성)
+  function setupYonseiList(d) {
+    const btn = document.querySelector('.ylink');
+    if (!btn) return;
+    const url = `${ROOT}data/issue-${String(d.issue).padStart(2, '0')}-yonsei-papers.json`;
+    const load = () => setupYonseiList.p || (setupYonseiList.p = fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null));
+    load().then(p => {   // 목록 파일이 없으면 숫자만
+      if (!p) { const b = document.querySelector('.ylink'); if (b) { b.closest('.tile').querySelector('.s')?.remove(); b.replaceWith(document.createTextNode(b.textContent)); } }
+    });
+    if (setupYonseiList.done) return;
+    setupYonseiList.done = true;
+    let dlg = document.querySelector('dialog.ypapers');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'papers ypapers';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.x')) dlg.close(); });
+    }
+    const sorts = { f: ['FWCI순', (a, b) => b.f - a.f || b.c - a.c], c: ['인용순', (a, b) => b.c - a.c || b.f - a.f], y: ['최신순', (a, b) => b.y - a.y || b.f - a.f] };
+    const render = (p, key) => {
+      const list = [...p.papers].sort(sorts[key][1]);
+      dlg.innerHTML = `<div class="head"><div><h3>연세대학교 논문</h3><p>${d.period.from}–${d.period.to} · 총 ${n0(p.papers.length)}편</p>
+          <div class="sortbar" role="group" aria-label="정렬">${Object.entries(sorts).map(([k, [lab]]) => `<button type="button" data-sort="${k}" aria-pressed="${k === key}">${lab}</button>`).join('')}</div></div>
+          <button type="button" class="x" aria-label="닫기">×</button></div>
+        <ol>${list.map(x => `<li><a href="https://www.scopus.com/record/display.uri?eid=${encodeURIComponent(x.e)}&origin=resultslist" target="_blank" rel="noopener">${esc(x.t)}</a>
+          <div class="meta">${esc(x.a)} · <i>${esc(x.s)}</i> · ${x.y} · ${esc(x.k)} · <b>FWCI ${n2(x.f)}</b> · 인용 ${n0(x.c)}</div></li>`).join('')}</ol>
+        <p class="note">제목을 누르면 Scopus 상세 페이지가 새 창으로 열립니다(학교 네트워크 또는 Scopus 로그인 필요). 저자는 앞 3명까지 표시합니다.</p>`;
+      dlg.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => { render(p, b.dataset.sort); dlg.querySelector(`[data-sort="${b.dataset.sort}"]`).focus(); }));
+    };
+    document.addEventListener('click', async e => {
+      if (!e.target.closest('.ylink')) return;
+      const p = await load();
+      if (!p) return;
+      render(p, 'f');
+      dlg.showModal();
+      dlg.scrollTop = 0;
+    });
   }
 
   function pageDb() {

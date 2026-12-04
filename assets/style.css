@@ -240,3 +240,9 @@ td, th { overflow-wrap: normal; }   /* 표 안에서는 단어 중간에서 줄�
 
 /* 모든 표 값 가운데 정렬(사용자 요청) */
 tbody td, tbody td.r, tbody td.c, tbody th { text-align: center; vertical-align: middle; }
+
+/* 연세대 논문 목록 정렬 버튼 */
+dialog.papers .sortbar { display: flex; gap: 6px; margin-top: 8px; }
+dialog.papers .sortbar button { font: inherit; font-size: 13px; padding: 3px 10px; border: 1px solid var(--hair); border-radius: 999px; background: var(--surface); color: var(--text-2); cursor: pointer; }
+dialog.papers .sortbar button[aria-pressed="true"] { background: var(--series-1); border-color: var(--series-1); color: #fff; font-weight: 600; }
+.tile .plink { font-weight: inherit; }
