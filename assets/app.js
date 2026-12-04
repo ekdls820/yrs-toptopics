@@ -213,7 +213,7 @@
     });
     const wrap = t => { if (t.length <= 30) return [t]; const i = t.lastIndexOf(' ', 28); return [t.slice(0, i), t.slice(i + 1)]; };
     sl.forEach(s => {
-      [s.ex, s.ey] = pt(R, s.mid); s.right = Math.cos(s.mid) >= 0; s.y0 = s.y = cy + (R + 22) * Math.sin(s.mid);
+      [s.ex, s.ey] = pt(R + 2, s.mid); s.right = Math.cos(s.mid) >= 0; s.y0 = s.y = cy + (R + 16) * Math.sin(s.mid);
       s.lines = wrap(s.text);
     });
     for (const side of [true, false]) {
@@ -225,10 +225,12 @@
     }
     sl.forEach(s => {
       if (s.other) { const [ox, oy] = pt(R + 14, s.mid); const t = svgEl('text', { x: ox, y: oy - 4, 'text-anchor': 'middle' }, svg); t.textContent = 'Other'; return; }
-      const lx = s.right ? cx + R + 44 : cx - R - 44, tx = s.right ? lx + 4 : lx - 4;
-      {   // every label gets a leader line to its slice
-        const [kx, ky] = pt(R + 8, s.mid);
-        svgEl('polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1 }, svg);
+      // 라벨은 조각 바로 바깥(원을 따라)에 둔다; 겹침 때문에 밀려난 라벨만 짧은 선으로 잇는다
+      const RL = R + 16, dy = s.y - cy, dx = Math.max(34, Math.sqrt(Math.max(0, RL * RL - dy * dy)));
+      const lx = s.right ? cx + dx : cx - dx, tx = s.right ? lx + 3 : lx - 3;
+      const [nx, ny] = pt(RL, s.mid);
+      if (Math.hypot(lx - nx, s.y - ny) > 12) {
+        svgEl('polyline', { points: `${s.ex},${s.ey} ${lx},${s.y}`, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1 }, svg);
       }
       const t = svgEl('text', { x: tx, y: s.y - LH * (s.lines.length - 1) / 2 + 4, 'text-anchor': s.right ? 'start' : 'end', 'font-size': FS }, svg);
       s.lines.forEach((ln, i) => { const sp = svgEl('tspan', { x: tx, dy: i ? LH : 0 }, t); sp.textContent = ln; });
@@ -425,7 +427,7 @@
   // 키워드 클라우드(SciVal Keyphrase 스타일): 크기 = 관련성, 색 = 기간 중 증감. 나선형으로 겹치지 않게 배치
   function keyCloud(el, keys, d) {
     if (!el || !keys || !keys.length) return;
-    const maxR = Math.max(...keys.map(k => k.relevance));
+    const REF = [1, .39, .24, .19, .18, .18, .13, .12, .09, .08, .07, .07, .07, .07, .07, .06, .06, .06, .06, .06, .05, .05, .05, .05, .05, .04, .04, .04, .04, .04, .04, .04, .04, .04, .04, .04, .03];
     const sorted = [...keys].sort((a, b) => b.relevance - a.relevance);
     const tier = g => g == null ? 'g1' : g < 0 ? 'g0' : g < 100 ? 'g1' : g < 300 ? 'g2' : 'g3';
     const ctx = document.createElement('canvas').getContext('2d');
@@ -438,7 +440,9 @@
       const ff = getComputedStyle(el).fontFamily;
       const boxes = [], out = [];
       sorted.forEach((k, i) => {
-        const fs = Math.round((s < 0.8 ? 11 : 12) + 38 * Math.pow(k.relevance / maxR, 0.75) * s);   // 작은 화면에서도 최소 11px
+        // 글자 크기는 순위 기준(호 #4의 관련성 분포를 기준 곡선으로) → 호마다 클라우드 모양이 비슷해짐. 작은 화면에서도 최소 11px
+        const rel = i < REF.length ? REF[i] : REF[REF.length - 1];
+        const fs = Math.round((s < 0.8 ? 11 : 12) + 38 * Math.pow(rel, 0.75) * s);
         const wt = fs >= 22 ? 700 : 500;
         ctx.font = `${wt} ${fs}px ${ff}`;
         const w = Math.ceil(ctx.measureText(k.name).width) + 2, h = Math.round(fs * 1.12);
