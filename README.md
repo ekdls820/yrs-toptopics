@@ -31,6 +31,11 @@ tools/serve.ps1           로컬 미리보기 서버
      ```powershell
      powershell -ExecutionPolicy Bypass -File tools\extract-papers.ps1 -Csv "C:\...\Publications_in_..._TC.xxx_....csv" -Issue 5
      ```
+   - (선택) 연세대학교 논문 목록: SciVal에서 연세대학교 × 해당 Topic Cluster 논문을 CSV로 내려받아 실행 → `data/issue-05-yonsei-papers.json` (전체 논문, FWCI·인용·최신순 정렬, Scopus 링크). 국내 연구현황 > 연세대학교 Summary의 논문 수를 누르면 열립니다.
+
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File tools\extract-yonsei-papers.ps1 -Csv "C:\...\TC.xxx_연세대학교_....csv" -Issue 5
+     ```
    - Scopus Sources 저널 링크 중 Scopus 출처 페이지가 없는 것(예: ACM International Conference Proceeding Series)은 JSON의 `id`를 비워 링크를 뺍니다.
 4. GitHub 저장소에 `data/issue-05.json`, `data/issue-05-papers.json`, `data/issues.json`, 그리고 스크립트가 만든 `no.5/index.html`(저장소의 `no.5` 폴더)을 업로드하면 몇 분 뒤 `…/yrs-toptopics/no.5/` 주소로 열립니다.
 
