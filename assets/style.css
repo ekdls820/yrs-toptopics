@@ -148,10 +148,10 @@ td .bar { display: block; height: 4px; border-radius: 2px; background: var(--ser
 
 /* ---------- keyphrases ---------- */
 .cloud { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; padding: 12px 0; }
-.cloud span { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); line-height: 1.5; color: var(--text); }
-.cloud span small { font-size: 11px; font-weight: 600; }
-.cloud span small.up { color: var(--up); }
-.cloud span small.down { color: var(--down); }
+.cloud span, .cloud a { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); line-height: 1.5; color: var(--text); }
+.cloud span small, .cloud a small { font-size: 11px; font-weight: 600; }
+.cloud small.up { color: var(--up); }
+.cloud small.down { color: var(--down); }
 
 /* ---------- archive list ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
@@ -203,3 +203,12 @@ dialog.papers > .note { padding: 6px 22px 18px; }
 /* 국내/연세대 섹션 안의 소제목 (Summary, 상위 TOPIC 등) */
 section.box h3.sub-h { font-size: 17px; margin: 34px 0 12px; padding: 0 0 6px; border-bottom: 2px solid var(--hair); scroll-margin-top: 16px; }
 section.box h2 + h3.sub-h { margin-top: 4px; }
+
+/* 키워드 → Scopus 검색 링크 */
+.cloud a { text-decoration: none; transition: background .12s; }
+.cloud a:hover { background: #dbe9f8; color: var(--series-1); }
+
+/* Scopus Sources: OA 배지 */
+.oa { display: inline-block; font-size: 11px; font-weight: 700; color: #b45309; border: 1px solid #f0b46a; background: #fff6e8; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
+td, th { overflow-wrap: normal; }   /* 표 안에서는 단어 중간에서 줄바꿈하지 않음 */
+.oa { white-space: nowrap; }

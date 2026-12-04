@@ -344,9 +344,11 @@
         <p>${tcq}에 해당하는 저널들 중, 논문 수 기준으로 가장 많은 논문이 출판된 상위 ${w.sources.length}개 저널입니다.
         ${d.tc}의 논문이 가장 많이 포함된 저널은 "<b>${esc(w.sources[0].name)}</b>"이며 논문 수가 ${n0(w.sources[0].output)}건으로 가장 많고, 그 다음으로는 "${esc(w.sources[1].name)}", "${esc(w.sources[2].name)}" 순으로 확인되었습니다.</p>
         ${table([
-          { h: '순위', cls: 'c', v: r => r._i }, { h: '저널명', html: r => r.id ? `<a href="https://www.scopus.com/sourceid/${encodeURIComponent(r.id)}" target="_blank" rel="noopener" title="Scopus에서 저널 정보 보기">${esc(r.name)}</a>` : esc(r.name) }, { h: '유형', v: r => r.type },
+          { h: '순위', cls: 'c', v: r => r._i }, { h: '저널명', html: r => (r.id ? `<a href="https://www.scopus.com/sourceid/${encodeURIComponent(r.id)}" target="_blank" rel="noopener" title="Scopus에서 저널 정보 보기">${esc(r.name)}</a>` : esc(r.name)) + (r.oa ? ' <span class="oa" title="오픈액세스 저널 (Scopus 기준)">OA</span>' : '') }, { h: '유형', v: r => r.type },
+          { h: 'CiteScore', cls: 'r', v: r => r.citeScore == null ? '–' : Number(r.citeScore).toFixed(1) },
           { h: '논문 수', cls: 'r', v: r => n0(r.output) }, { h: '인용 수', cls: 'r', v: r => n0(r.citations) }, { h: 'FWCI', cls: 'r', v: r => n2(r.fwci) }
-        ], idx(w.sources))}`],
+        ], idx(w.sources))}
+        ${w.sources.some(s => s.citeScore != null) ? `<p class="note">CiteScore: Scopus CiteScore ${w.citeScoreYear || ''} 기준. OA = 오픈액세스 저널. 투고 전에는 Scopus 저널 페이지에서 최신 정보를 확인하세요.</p>` : ''}`],
       ['countries', '국가별 연구성과', `
         <p>${tcq} 관련하여 가장 활발한 연구가 진행되고 있는 국가는 <b>${ko(c[0].name)}</b>${pp(ko(c[0].name), '으로', '로')} 확인되었으며, 논문 수는 총 ${n0(c[0].output)}건으로 가장 많았고, 그다음으로는 ${c.slice(1, 4).map(x => ko(x.name)).join(', ')} 순으로 높게 나타난 것을 확인하였습니다.
         ${kr ? `한국의 경우 <strong class="hl">${kr.rank}번째</strong>로 논문 수가 많은 국가로 확인되었으며, 논문 수는 총 ${n0(kr.output)}건, FWCI는 ${n2(kr.fwci)}로 나타났습니다.` : ''}</p>
@@ -364,7 +366,7 @@
         글자 크기가 클수록 주제와 연관성(Relevance)이 높으며, <span style="color:var(--up);font-weight:700">▲</span>는 기간 중 출현 빈도가 늘고 있는 키워드, <span style="color:var(--down);font-weight:700">▼</span>는 줄고 있는 키워드입니다.</p>
         <p>가장 관련성이 높은 키워드는 ${keys4.map(esc).join(', ')} 순으로 확인되었습니다. 이러한 키프레이즈들을 통하여 전세계에서 발행한 관련 논문의 세부 연구 주제, 이슈가 되는 연구 대상이나 방법론 등에 대한 정보를 파악할 수 있습니다.</p>
         <div class="cloud" id="w-keys"></div>
-        <p class="note">수치: ${P} 기간 해당 키워드 논문 수 증가율(%)</p>`]
+        <p class="note">수치: ${P} 기간 해당 키워드 논문 수 증가율(%) · 키워드를 누르면 Scopus에서 ${P} 기간 관련 논문을 검색합니다(제목·초록·키워드 기준이라 토픽 밖 논문도 포함될 수 있음).</p>`]
     ];
   }
   // 학문분야 표의 논문 수 → 해당 분야 FWCI 상위 논문 목록(data/issue-NN-papers.json, tools/extract-papers.ps1로 생성)
@@ -413,7 +415,9 @@
       const size = 13 + Math.round(Math.sqrt(k.relevance / maxR) * 17);
       const g = k.growth, cls = g == null ? '' : g >= 0 ? 'up' : 'down';
       const mark = g == null ? '' : `<small class="${cls}">${g >= 0 ? '▲' : '▼'}${Math.abs(g).toFixed(0)}%</small>`;
-      return `<span style="font-size:${size}px;font-weight:${size > 20 ? 700 : 500}" title="Relevance ${k.relevance}">${esc(k.name)}${mark}</span>`;
+      // 키워드를 누르면 Scopus에서 분석 기간(제목·초록·키워드) 검색
+      const q = `TITLE-ABS-KEY("${k.name}") AND PUBYEAR > ${d.period.from - 1} AND PUBYEAR < ${d.period.to + 1}`;
+      return `<a href="https://www.scopus.com/results/results.uri?src=s&sot=a&sdt=a&s=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="font-size:${size}px;font-weight:${size > 20 ? 700 : 500}" title="Scopus에서 '${esc(k.name)}' 논문 검색 (${d.period.from}–${d.period.to})">${esc(k.name)}${mark}</a>`;
     }).join('');
   }
 
