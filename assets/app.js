@@ -366,7 +366,11 @@
         글자 크기가 클수록 주제와 연관성(Relevance)이 높으며, <span style="color:var(--up);font-weight:700">▲</span>는 기간 중 출현 빈도가 늘고 있는 키워드, <span style="color:var(--down);font-weight:700">▼</span>는 줄고 있는 키워드입니다.</p>
         <p>가장 관련성이 높은 키워드는 ${keys4.map(esc).join(', ')} 순으로 확인되었습니다. 이러한 키프레이즈들을 통하여 전세계에서 발행한 관련 논문의 세부 연구 주제, 이슈가 되는 연구 대상이나 방법론 등에 대한 정보를 파악할 수 있습니다.</p>
         <div class="cloud" id="w-keys"></div>
-        <p class="note">수치: ${P} 기간 해당 키워드 논문 수 증가율(%) · 키워드를 누르면 Scopus에서 ${P} 기간 관련 논문을 검색합니다(제목·초록·키워드 기준이라 토픽 밖 논문도 포함될 수 있음).</p>`]
+        <p class="note">수치: ${P} 기간 해당 키워드 논문 수 증가율(%) · 키워드를 누르면 Scopus에서 ${P} 기간 관련 논문을 검색합니다(제목·초록·키워드 기준이라 토픽 밖 논문도 포함될 수 있음).</p>
+        <h3 class="sub-h">키워드 클라우드</h3>
+        <p>같은 상위 ${w.keyphrases.length}개 키워드를 한눈에 볼 수 있도록 모았습니다. 글자가 클수록 관련성이 높고, <b style="color:var(--kw-g3)">초록색</b>은 ${d.period.from}년보다 ${d.period.to}년에 늘어난 키워드(진할수록 많이 증가), <b style="color:var(--kw-down)">파란색</b>은 줄어든 키워드입니다.</p>
+        <div class="kwc" id="w-kwc"></div>
+        <div class="kwc-legend" aria-hidden="true"><span><i style="font-size:11px">A</i><i style="font-size:15px">A</i><i style="font-size:20px">A</i> 관련성</span><span class="sep">|</span><span>감소 <i class="g0">A</i> <i class="g1">A</i><i class="g2">A</i><i class="g3">A</i> 증가 (${d.period.to} vs. ${d.period.from})</span></div>`]
     ];
   }
   // 학문분야 표의 논문 수 → 해당 분야 FWCI 상위 논문 목록(data/issue-NN-papers.json, tools/extract-papers.ps1로 생성)
@@ -419,6 +423,51 @@
       const q = `TITLE-ABS-KEY("${k.name}") AND PUBYEAR > ${d.period.from - 1} AND PUBYEAR < ${d.period.to + 1}`;
       return `<a href="https://www.scopus.com/results/results.uri?src=s&sot=a&sdt=a&s=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="font-size:${size}px;font-weight:${size > 20 ? 700 : 500}" title="Scopus에서 '${esc(k.name)}' 논문 검색 (${d.period.from}–${d.period.to})">${esc(k.name)}${mark}</a>`;
     }).join('');
+    keyCloud($('#w-kwc'), w.keyphrases, d);
+  }
+
+  // 키워드 클라우드(SciVal Keyphrase 스타일): 크기 = 관련성, 색 = 기간 중 증감. 나선형으로 겹치지 않게 배치
+  function keyCloud(el, keys, d) {
+    if (!el || !keys || !keys.length) return;
+    const maxR = Math.max(...keys.map(k => k.relevance));
+    const sorted = [...keys].sort((a, b) => b.relevance - a.relevance);
+    const tier = g => g == null ? 'g1' : g < 0 ? 'g0' : g < 100 ? 'g1' : g < 300 ? 'g2' : 'g3';
+    const ctx = document.createElement('canvas').getContext('2d');
+    let lastW = 0;
+    const draw = () => {
+      const W = el.clientWidth;
+      if (!W || W === lastW) return;
+      lastW = W;
+      const s = Math.min(1, Math.max(0.62, W / 700));
+      const ff = getComputedStyle(el).fontFamily;
+      const boxes = [], out = [];
+      sorted.forEach((k, i) => {
+        const fs = Math.round((s < 0.8 ? 11 : 12) + 38 * Math.pow(k.relevance / maxR, 0.75) * s);   // 작은 화면에서도 최소 11px
+        const wt = fs >= 22 ? 700 : 500;
+        ctx.font = `${wt} ${fs}px ${ff}`;
+        const w = Math.ceil(ctx.measureText(k.name).width) + 2, h = Math.round(fs * 1.12);
+        if (w > W) return;
+        const a0 = i * 2.4;   // 단어마다 출발 각도를 달리해 한쪽으로 쏠리지 않게
+        for (let t = 0; t < 6000; t++) {
+          const a = a0 + t * 0.07, r = 1.6 * t * 0.07 * 2.2;
+          const x = W / 2 + r * Math.cos(a) * 1.9 - w / 2, y = r * Math.sin(a) - h / 2;
+          if (x < 0 || x + w > W) continue;
+          if (boxes.some(b => x < b.x + b.w + 6 && x + w + 6 > b.x && y < b.y + b.h && y + h > b.y)) continue;
+          boxes.push({ x, y, w, h });
+          out.push({ k, x, y, fs, wt });
+          break;
+        }
+      });
+      const minY = Math.min(...boxes.map(b => b.y)), maxY = Math.max(...boxes.map(b => b.y + b.h));
+      el.style.height = `${Math.ceil(maxY - minY) + 4}px`;
+      el.innerHTML = out.map(({ k, x, y, fs, wt }) => {
+        const g = k.growth, q = `TITLE-ABS-KEY("${k.name}") AND PUBYEAR > ${d.period.from - 1} AND PUBYEAR < ${d.period.to + 1}`;
+        const tip = `${k.name} · 관련성 ${Number(k.relevance).toFixed(2)}${g == null ? '' : ` · ${d.period.from}→${d.period.to} ${g >= 0 ? '증가' : '감소'} ${Math.abs(g).toFixed(0)}%`}`;
+        return `<a class="${tier(g)}" href="https://www.scopus.com/results/results.uri?src=s&sot=a&sdt=a&s=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="left:${x.toFixed(1)}px;top:${(y - minY + 2).toFixed(1)}px;font-size:${fs}px;font-weight:${wt}" title="${esc(tip)}">${esc(k.name)}</a>`;
+      }).join('');
+    };
+    draw();
+    if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(keyCloud.t); keyCloud.t = setTimeout(draw, 120); }).observe(el);
   }
 
   function pageKorea(d) {

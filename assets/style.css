@@ -22,6 +22,10 @@
   --series-4: #f2a600;
   --up: #006c10;
   --down: #1757ac;
+  --kw-down: #1757ac;
+  --kw-g1: #3f7f22;
+  --kw-g2: #2a6a12;
+  --kw-g3: #1a4f0a;
   --radius: 10px;
   --font: "Pretendard", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
 }
@@ -46,6 +50,10 @@
     --series-4: #d28e05;
     --up: #53c556;
     --down: #6aabf1;
+    --kw-down: #6aabf1;
+    --kw-g1: #4fae35;
+    --kw-g2: #6cc04f;
+    --kw-g3: #8fd17a;
   }
 }
 
@@ -212,3 +220,15 @@ section.box h2 + h3.sub-h { margin-top: 4px; }
 .oa { display: inline-block; font-size: 11px; font-weight: 700; color: #b45309; border: 1px solid #f0b46a; background: #fff6e8; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
 td, th { overflow-wrap: normal; }   /* 표 안에서는 단어 중간에서 줄바꿈하지 않음 */
 .oa { white-space: nowrap; }
+
+/* 키워드 클라우드 */
+.kwc { position: relative; margin: 8px 0 4px; min-height: 200px; }
+.kwc a { position: absolute; white-space: nowrap; line-height: 1.12; text-decoration: none; letter-spacing: 0; border-radius: 4px; }
+.kwc a:hover, .kwc a:focus-visible { text-decoration: underline; }
+.kwc .g0, .kwc-legend .g0 { color: var(--kw-down); }
+.kwc .g1, .kwc-legend .g1 { color: var(--kw-g1); }
+.kwc .g2, .kwc-legend .g2 { color: var(--kw-g2); }
+.kwc .g3, .kwc-legend .g3 { color: var(--kw-g3); }
+.kwc-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 10px; font-size: 13px; color: var(--text-2); margin: 6px 0 4px; }
+.kwc-legend i { font-style: normal; font-weight: 700; font-size: 16px; margin: 0 1px; }
+.kwc-legend span:first-child i { color: var(--text); }
