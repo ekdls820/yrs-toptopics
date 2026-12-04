@@ -345,10 +345,9 @@
         ${d.tc}의 논문이 가장 많이 포함된 저널은 "<b>${esc(w.sources[0].name)}</b>"이며 논문 수가 ${n0(w.sources[0].output)}건으로 가장 많고, 그 다음으로는 "${esc(w.sources[1].name)}", "${esc(w.sources[2].name)}" 순으로 확인되었습니다.</p>
         ${table([
           { h: '순위', cls: 'c', v: r => r._i }, { h: '저널명', html: r => (r.id ? `<a href="https://www.scopus.com/sourceid/${encodeURIComponent(r.id)}" target="_blank" rel="noopener" title="Scopus에서 저널 정보 보기">${esc(r.name)}</a>` : esc(r.name)) + (r.oa ? ' <span class="oa" title="오픈액세스 저널 (Scopus 기준)">OA</span>' : '') }, { h: '유형', v: r => r.type },
-          { h: 'CiteScore', cls: 'r', v: r => r.citeScore == null ? '–' : Number(r.citeScore).toFixed(1) },
           { h: '논문 수', cls: 'r', v: r => n0(r.output) }, { h: '인용 수', cls: 'r', v: r => n0(r.citations) }, { h: 'FWCI', cls: 'r', v: r => n2(r.fwci) }
         ], idx(w.sources))}
-        ${w.sources.some(s => s.citeScore != null) ? `<p class="note">CiteScore: Scopus CiteScore ${w.citeScoreYear || ''} 기준. OA = 오픈액세스 저널. 투고 전에는 Scopus 저널 페이지에서 최신 정보를 확인하세요.</p>` : ''}`],
+        ${w.sources.some(s => s.oa) ? `<p class="note">OA = 오픈액세스 저널(Scopus 기준). 투고 전에는 Scopus 저널 페이지에서 최신 정보를 확인하세요.</p>` : ''}`],
       ['countries', '국가별 연구성과', `
         <p>${tcq} 관련하여 가장 활발한 연구가 진행되고 있는 국가는 <b>${ko(c[0].name)}</b>${pp(ko(c[0].name), '으로', '로')} 확인되었으며, 논문 수는 총 ${n0(c[0].output)}건으로 가장 많았고, 그다음으로는 ${c.slice(1, 4).map(x => ko(x.name)).join(', ')} 순으로 높게 나타난 것을 확인하였습니다.
         ${kr ? `한국의 경우 <strong class="hl">${kr.rank}번째</strong>로 논문 수가 많은 국가로 확인되었으며, 논문 수는 총 ${n0(kr.output)}건, FWCI는 ${n2(kr.fwci)}로 나타났습니다.` : ''}</p>
