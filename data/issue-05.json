@@ -991,7 +991,8 @@
                                    "fwci":  2.12,
                                    "citations":  150547
                                },
-                  "citeScoreYear":  2025
+                  "citeScoreYear":  2025,
+                  "donutTop":  9
               },
     "korea":  {
                   "output":  4101,
