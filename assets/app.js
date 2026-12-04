@@ -365,12 +365,10 @@
         <p>최근 5년간(${P}) ${tcq}에 포함되는 Scopus 등재문헌을 대상으로 제목, 초록, 저자키워드에 포함된 키프레이즈들을 추출하였습니다.
         글자 크기가 클수록 주제와 연관성(Relevance)이 높으며, <span style="color:var(--up);font-weight:700">▲</span>는 기간 중 출현 빈도가 늘고 있는 키워드, <span style="color:var(--down);font-weight:700">▼</span>는 줄고 있는 키워드입니다.</p>
         <p>가장 관련성이 높은 키워드는 ${keys4.map(esc).join(', ')} 순으로 확인되었습니다. 이러한 키프레이즈들을 통하여 전세계에서 발행한 관련 논문의 세부 연구 주제, 이슈가 되는 연구 대상이나 방법론 등에 대한 정보를 파악할 수 있습니다.</p>
-        <div class="cloud" id="w-keys"></div>
-        <p class="note">수치: ${P} 기간 해당 키워드 논문 수 증가율(%) · 키워드를 누르면 Scopus에서 ${P} 기간 관련 논문을 검색합니다(제목·초록·키워드 기준이라 토픽 밖 논문도 포함될 수 있음).</p>
-        <h3 class="sub-h">키워드 클라우드</h3>
-        <p>같은 상위 ${w.keyphrases.length}개 키워드를 한눈에 볼 수 있도록 모았습니다. 글자가 클수록 관련성이 높고, <b style="color:var(--kw-g3)">초록색</b>은 ${d.period.from}년보다 ${d.period.to}년에 늘어난 키워드(진할수록 많이 증가), <b style="color:var(--kw-down)">파란색</b>은 줄어든 키워드입니다.</p>
         <div class="kwc" id="w-kwc"></div>
-        <div class="kwc-legend" aria-hidden="true"><span><i style="font-size:11px">A</i><i style="font-size:15px">A</i><i style="font-size:20px">A</i> 관련성</span><span class="sep">|</span><span>감소 <i class="g0">A</i> <i class="g1">A</i><i class="g2">A</i><i class="g3">A</i> 증가 (${d.period.to} vs. ${d.period.from})</span></div>`]
+        <div class="kwc-legend" aria-hidden="true"><span><i style="font-size:11px">A</i><i style="font-size:15px">A</i><i style="font-size:20px">A</i> 관련성</span><span class="sep">|</span><span>감소 <i class="g0">A</i> <i class="g1">A</i><i class="g2">A</i><i class="g3">A</i> 증가 (${d.period.to} vs. ${d.period.from})</span></div>
+        <div class="cloud" id="w-keys"></div>
+        <p class="note">수치: ${P} 기간 해당 키워드 논문 수 증가율(%) · 키워드를 누르면 Scopus에서 ${P} 기간 관련 논문을 검색합니다(제목·초록·키워드 기준이라 토픽 밖 논문도 포함될 수 있음).</p>`]
     ];
   }
   // 학문분야 표의 논문 수 → 해당 분야 FWCI 상위 논문 목록(data/issue-NN-papers.json, tools/extract-papers.ps1로 생성)
