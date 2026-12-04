@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yonsei Research Snapshot: 최신 연구토픽서비스 | 연세대학교 도서관</title>
-<link rel="stylesheet" href="assets/style.css?v=20261204l">
+<link rel="stylesheet" href="assets/style.css?v=20261204m">
 </head>
 <body>
 <header>
@@ -45,8 +45,8 @@
         <div class="no">Top Topics #${i.issue} · ${esc(i.tc)}</div>
         <h3>${esc(i.title)}</h3>
         ${i.description ? `<p>${esc(i.description)}</p>` : ''}
-        <div class="meta"><span>논문 <b>${Number(i.output).toLocaleString('ko-KR')}</b></span><span>FWCI <b>${Number(i.fwci).toFixed(2)}</b></span><span>PP <b>${Number(i.pp).toFixed(3)}</b></span></div>
-        <div class="meta"><span>분석기간 ${esc(i.period)}</span><span>추출일 ${esc((i.extracted || '').replace(/-/g, '.'))}</span></div>
+        ${i.output ? `<div class="meta"><span>논문 <b>${Number(i.output).toLocaleString('ko-KR')}</b></span><span>FWCI <b>${Number(i.fwci).toFixed(2)}</b></span><span>PP <b>${Number(i.pp).toFixed(3)}</b></span></div>` : '<div class="meta"><span>데이터 준비 중</span></div>'}
+        <div class="meta"><span>분석기간 ${esc(i.period)}</span>${i.extracted ? `<span>추출일 ${esc(i.extracted.replace(/-/g, '.'))}</span>` : ''}</div>
       </a>`).join('');
   } catch (e) {
     el.innerHTML = '<p class="muted">목록을 불러오지 못했습니다.</p>';
