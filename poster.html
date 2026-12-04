@@ -21,30 +21,35 @@
   body { font-family: var(--gm); color: #111; word-break: keep-all; position: relative; }
   .abs { position: absolute; }
 
+  /* 상단 '연구지원 서비스' 바 (호 #4 원본 포스터와 같게) */
+  .topbar { position: absolute; top: 0; left: 0; right: 0; height: 60px; background: var(--navy); color: #fff; }
+  .topbar b { position: absolute; left: 22px; top: 0; height: 60px; display: flex; align-items: center; font-size: 18px; font-weight: 500; letter-spacing: -0.04em; }
+  .topbar .pill { position: absolute; top: 8px; height: 44px; width: 188px; border-radius: 22px; background: #deebf7; color: #111; font-family: var(--xl); font-size: 14.5px; line-height: 1.2; letter-spacing: -0.03em; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
   /* 배너 */
-  .banner { position: absolute; top: 0; left: 0; right: 0; height: 236px; background: var(--green); }
-  .banner .il { position: absolute; left: 34px; top: 14px; height: 212px; }
-  .banner .logo { position: absolute; right: 16px; top: 16px; width: 140px; }
-  .banner .txt { position: absolute; left: 236px; top: 56px; right: 14px; }
-  .banner .k { font-size: 21px; font-weight: 700; letter-spacing: -0.03em; }
-  .banner h1 { font-size: 34px; line-height: 1.16; font-weight: 700; letter-spacing: -0.035em; margin-top: 10px; }
-  .banner .tc { font-size: 21px; font-weight: 700; margin-top: 8px; letter-spacing: -0.02em; }
+  .banner { position: absolute; top: 60px; left: 0; right: 0; height: 196px; background: var(--green); }
+  .banner .il { position: absolute; left: 40px; top: 8px; height: 180px; }
+  .banner .logo { position: absolute; right: 16px; top: 8px; width: 120px; }
+  .banner .txt { position: absolute; left: 204px; top: 28px; right: 30px; }
+  .banner .k { font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
+  .banner h1 { font-size: 34px; line-height: 1.14; font-weight: 700; letter-spacing: -0.035em; margin-top: 8px; }
+  .banner .tc { font-size: 20px; font-weight: 700; margin-top: 6px; letter-spacing: -0.02em; }
 
   /* 소개 */
-  .intro { position: absolute; top: 258px; left: 36px; right: 40px; font-size: 16.3px; font-weight: 500; line-height: 1.6; letter-spacing: -0.035em; }
+  .intro { position: absolute; top: 276px; left: 36px; right: 40px; font-size: 16.3px; font-weight: 500; line-height: 1.6; letter-spacing: -0.035em; }
   .intro li { list-style: none; position: relative; padding-left: 18px; margin-bottom: 6px; }
   .intro li::before { content: "•"; position: absolute; left: 0; }
-  .hatch { position: absolute; top: 356px; left: 30px; right: 30px; height: 11px; background: repeating-linear-gradient(118deg, transparent 0 5px, var(--hatch) 5px 6.6px, transparent 6.6px 10px); }
+  .hatch { position: absolute; top: 368px; left: 30px; right: 30px; height: 11px; background: repeating-linear-gradient(118deg, transparent 0 5px, var(--hatch) 5px 6.6px, transparent 6.6px 10px); }
 
   /* 섹션 제목 */
   h2 { display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; }
   h2 svg { width: 27px; height: 27px; flex: none; }
   h2 small { font-size: 10.5px; font-weight: 300; color: #333; margin-left: 2px; letter-spacing: -0.02em; }
 
-  .topic { top: 380px; left: 36px; right: 30px; }
-  .topic .t { margin: 7px 0 0 32px; font-size: 18px; font-weight: 500; letter-spacing: -0.03em; }
-  .topic .t span { font-family: var(--xl); font-size: 15px; font-weight: 400; }
-  .topic .d { margin: 5px 0 0 36px; font-family: var(--xl); font-size: 13px; line-height: 1.45; letter-spacing: -0.04em; }
+  .topic { top: 390px; left: 36px; right: 30px; }
+  .topic .t { margin: 6px 0 0 32px; font-size: 18px; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; }
+  .topic .t span { font-family: var(--xl); font-size: 0.84em; font-weight: 400; }
+  .topic .d { margin: 4px 0 0 36px; font-family: var(--xl); font-size: 12.6px; line-height: 1.4; letter-spacing: -0.04em; }
 
   table { border-collapse: collapse; width: 100%; font-family: var(--xl); }
   th, td { border: 1px solid var(--bd); text-align: center; }
@@ -72,7 +77,7 @@
   .t5 table { margin-top: 10px; }
   .t5 th { font-size: 14.5px; height: 30px; }
   .t5 td { font-size: 16px; height: 27px; }
-  .t5 td.l { text-align: left; padding-left: 7px; }
+  .t5 td.l { text-align: left; padding-left: 7px; white-space: nowrap; }
 
   .more { top: 1386px; left: 40px; white-space: nowrap; font-size: 13.6px; font-weight: 700; letter-spacing: -0.03em; }
   .more span { font-weight: 500; margin-left: 6px; font-size: 12.6px; }
@@ -94,6 +99,11 @@
   </defs>
 </svg>
 
+<div class="topbar">
+  <b>연구자를 위한 도서관의 맞춤형 연구지원 서비스</b>
+  <div class="pill" style="left:392px"><span>연구동향분석서비스</span><span>(전임교원 대상)</span></div>
+  <div class="pill" style="left:594px"><span>Research 911</span><span>(박사과정생 대상)</span></div>
+</div>
 <div class="banner">
   <img class="il" src="assets/poster-illust.png" alt="">
   <img class="logo" src="assets/library-logo.png" alt="연세대학교 학술문화처 도서관">
@@ -185,7 +195,7 @@
   const sl = top.map((s, i) => ({ text: `${s.name} (${s.share.toFixed(1)}%)`, v: s.output, c: XL[i] }));
   if (other > 0) sl.push({ text: 'Other', v: other, c: '#698ed0', other: true });
   const tot = sl.reduce((a, s) => a + s.v, 0);
-  const g = $('donut'), cx = 240, cy = 136, R = 84, r = 65, BOTTOM = 264;
+  const g = $('donut'), cx = 240, cy = 128, R = 84, r = 65, BOTTOM = 238, TOP = 2;
   let a = -Math.PI / 2;
   sl.forEach(s => { s.a0 = a; a += 2 * Math.PI * s.v / tot; s.a1 = a; s.mid = (s.a0 + s.a1) / 2; });
   const pt = (rad, ang) => [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
@@ -196,17 +206,19 @@
   const FS = 11.2, LH = 14;
   const wrap = t => t.length > 34 ? (() => { const i = t.lastIndexOf(' ', 30); return [t.slice(0, i), t.slice(i + 1)]; })() : [t];
   sl.forEach(s => {
-    [s.ex, s.ey] = pt(R, s.mid); s.right = Math.cos(s.mid) >= 0; s.y = cy + (R + 18) * Math.sin(s.mid);
+    [s.ex, s.ey] = pt(R, s.mid); s.right = Math.cos(s.mid) >= 0; s.y = cy + (R + 18) * Math.sin(s.mid); s.bottom = Math.sin(s.mid) > 0.8;
     s.lines = s.right && s.text.length > 18 ? [s.text.replace(/ \([\d.]+%\)$/, ''), s.text.match(/\([\d.]+%\)$/)[0]] : wrap(s.text);
   });
   for (const side of [true, false]) {
-    const L = sl.filter(s => s.right === side && !s.other).sort((p, q) => p.y - q.y);
+    const L = sl.filter(s => s.right === side && !s.other && !s.bottom).sort((p, q) => p.y - q.y);
     for (let i = 1; i < L.length; i++) { const need = L[i - 1].y + LH * (L[i - 1].lines.length - 1) / 2 + LH * (L[i].lines.length + 1) / 2 + 1; if (L[i].y < need) L[i].y = need; }
     const over = L.length ? L[L.length - 1].y + LH * L[L.length - 1].lines.length / 2 - BOTTOM : 0;
     if (over > 0) L.forEach(s => s.y -= over);
+    if (L.length && L[0].y - LH * L[0].lines.length / 2 < TOP) { const d0 = TOP - (L[0].y - LH * L[0].lines.length / 2); L.forEach(s => s.y += d0); }
   }
   sl.forEach(s => {
     if (s.other) { const [ox, oy] = pt(R, s.mid); mk(g, 'text', { x: ox + 2, y: oy - 9, 'font-size': FS, 'text-anchor': 'middle', fill: '#404040' }, 'Other'); return; }
+    if (s.bottom) { const [bx, by] = pt(R + 6, s.mid); mk(g, 'text', { x: bx, y: by + 11, 'font-size': FS, 'text-anchor': 'middle', fill: '#404040' }, s.text); return; }
     const lx = s.right ? cx + R + 20 : cx - R - 20, tx = s.right ? lx + 3 : lx - 3;
     const moved = Math.abs(s.y - (cy + (R + 18) * Math.sin(s.mid))) > 5;
     if (moved || s.a1 - s.a0 < 0.25) {
@@ -253,6 +265,12 @@
   $('top5note').innerHTML = `<i>*</i> Topic Cluster ${d.tc}${eun} 총 ${w.topicCount}개의 토픽으로 구성되어 있으며, 위 토픽은 ${d.tc}에 포함된 상위 5개 토픽 리스트(논문 수 기준).`;
 
   await document.fonts.ready;
+  /* 긴 제목·토픽명은 칸에 맞게 글자 크기를 줄임 */
+  const h1 = $('title'), lh = () => parseFloat(getComputedStyle(h1).fontSize) * 1.14;
+  for (let fs = 34; fs > 24 && h1.offsetHeight > lh() * 2 + 2; fs -= 1) h1.style.fontSize = fs - 1 + 'px';
+  const fit = (el, max, min) => { for (let fs = max; fs > min && el.scrollWidth > el.clientWidth + 1; fs -= 0.5) el.style.fontSize = fs - 0.5 + 'px'; };
+  fit($('topicLine'), 18, 12);
+  document.querySelectorAll('.t5 td.l').forEach(td => fit(td, 16, 11));
   document.body.dataset.ready = '1';
 })();
 </script>
