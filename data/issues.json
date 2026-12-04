@@ -9,5 +9,14 @@
         "output":  63837,
         "fwci":  1.38,
         "pp":  99.084
+    },
+    {
+        "issue":  5,
+        "tc":  "TC.3",
+        "title":  "MIMO Antenna Systems and Channel Estimation",
+        "description":  "",
+        "period":  "2021-2025",
+        "extracted":  "",
+        "draft":  true
     }
 ]
