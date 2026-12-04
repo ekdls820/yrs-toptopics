@@ -368,7 +368,7 @@
         <div class="kwc" id="w-kwc"></div>
         <div class="kwc-legend" aria-hidden="true"><span><i style="font-size:11px">A</i><i style="font-size:15px">A</i><i style="font-size:20px">A</i> 관련성</span><span class="sep">|</span><span>감소 <i class="g0">A</i> <i class="g1">A</i><i class="g2">A</i><i class="g3">A</i> 증가 (${d.period.to} vs. ${d.period.from})</span></div>
         <div class="cloud" id="w-keys"></div>
-        <p class="note">수치: ${P} 기간 해당 키워드 논문 수 증가율(%) · 키워드를 누르면 Scopus에서 ${P} 기간 관련 논문을 검색합니다(제목·초록·키워드 기준이라 토픽 밖 논문도 포함될 수 있음).</p>`]
+        <p class="note">수치: ${P} 기간 해당 키워드 논문 수 증가율(%)</p>`]
     ];
   }
   // 학문분야 표의 논문 수 → 해당 분야 FWCI 상위 논문 목록(data/issue-NN-papers.json, tools/extract-papers.ps1로 생성)
@@ -414,12 +414,11 @@
     if (qs.length) lineChart($('#w-jq'), { labels: L, series: qs.map(q => ({ name: q, values: jq[q], color: qColors[q] })), fmt: n0, name: '학술지 등급별 논문 수', W: 640, H: 260, labelSeries: 'Q1' });
     const maxR = Math.max(...w.keyphrases.map(k => k.relevance));
     $('#w-keys').innerHTML = w.keyphrases.map(k => {
-      const size = 13 + Math.round(Math.sqrt(k.relevance / maxR) * 17);
+      const size = 12 + Math.round(Math.sqrt(k.relevance / maxR) * 2);   // 클라우드 아래 목록은 작게(클라우드가 먼저 보이도록)
       const g = k.growth, cls = g == null ? '' : g >= 0 ? 'up' : 'down';
       const mark = g == null ? '' : `<small class="${cls}">${g >= 0 ? '▲' : '▼'}${Math.abs(g).toFixed(0)}%</small>`;
-      // 키워드를 누르면 Scopus에서 분석 기간(제목·초록·키워드) 검색
-      const q = `TITLE-ABS-KEY("${k.name}") AND PUBYEAR > ${d.period.from - 1} AND PUBYEAR < ${d.period.to + 1}`;
-      return `<a href="https://www.scopus.com/results/results.uri?src=s&sot=a&sdt=a&s=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="font-size:${size}px;font-weight:${size > 20 ? 700 : 500}" title="Scopus에서 '${esc(k.name)}' 논문 검색 (${d.period.from}–${d.period.to})">${esc(k.name)}${mark}</a>`;
+      // 링크 없음: Scopus 검색은 토픽 밖 논문까지 섞여 나와서 뺌(사용자 요청)
+      return `<span style="font-size:${size}px;font-weight:500">${esc(k.name)}${mark}</span>`;
     }).join('');
     keyCloud($('#w-kwc'), w.keyphrases, d);
   }
@@ -459,9 +458,9 @@
       const minY = Math.min(...boxes.map(b => b.y)), maxY = Math.max(...boxes.map(b => b.y + b.h));
       el.style.height = `${Math.ceil(maxY - minY) + 4}px`;
       el.innerHTML = out.map(({ k, x, y, fs, wt }) => {
-        const g = k.growth, q = `TITLE-ABS-KEY("${k.name}") AND PUBYEAR > ${d.period.from - 1} AND PUBYEAR < ${d.period.to + 1}`;
+        const g = k.growth;
         const tip = `${k.name} · 관련성 ${Number(k.relevance).toFixed(2)}${g == null ? '' : ` · ${d.period.from}→${d.period.to} ${g >= 0 ? '증가' : '감소'} ${Math.abs(g).toFixed(0)}%`}`;
-        return `<a class="${tier(g)}" href="https://www.scopus.com/results/results.uri?src=s&sot=a&sdt=a&s=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="left:${x.toFixed(1)}px;top:${(y - minY + 2).toFixed(1)}px;font-size:${fs}px;font-weight:${wt}" title="${esc(tip)}">${esc(k.name)}</a>`;
+        return `<span class="${tier(g)}" style="left:${x.toFixed(1)}px;top:${(y - minY + 2).toFixed(1)}px;font-size:${fs}px;font-weight:${wt}" title="${esc(tip)}">${esc(k.name)}</span>`;
       }).join('');
     };
     draw();
