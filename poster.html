@@ -195,7 +195,7 @@
   const sl = top.map((s, i) => ({ text: `${s.name} (${s.share.toFixed(1)}%)`, v: s.output, c: XL[i] }));
   if (other > 0) sl.push({ text: 'Other', v: other, c: '#698ed0', other: true });
   const tot = sl.reduce((a, s) => a + s.v, 0);
-  const g = $('donut'), cx = 240, cy = 128, R = 84, r = 65, BOTTOM = 238, TOP = 2;
+  const g = $('donut'), cx = 250, cy = 128, R = 84, r = 65, BOTTOM = 238, TOP = 2;
   let a = -Math.PI / 2;
   sl.forEach(s => { s.a0 = a; a += 2 * Math.PI * s.v / tot; s.a1 = a; s.mid = (s.a0 + s.a1) / 2; });
   const pt = (rad, ang) => [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
@@ -203,32 +203,43 @@
     const big = s.a1 - s.a0 > Math.PI ? 1 : 0, [x0, y0] = pt(R, s.a0), [x1, y1] = pt(R, s.a1), [x2, y2] = pt(r, s.a1), [x3, y3] = pt(r, s.a0);
     mk(g, 'path', { d: `M${x0},${y0}A${R},${R} 0 ${big} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${big} 0 ${x3},${y3}Z`, fill: s.c, stroke: '#fff', 'stroke-width': 1.8 });
   });
-  const FS = 11.2, LH = 14;
-  const wrap = t => t.length > 34 ? (() => { const i = t.lastIndexOf(' ', 30); return [t.slice(0, i), t.slice(i + 1)]; })() : [t];
+  const FS = 11.6, LH = 14.2;
+  // 실제 글자 폭으로 판단해 칸을 넘을 때만 두 줄로 (퍼센트는 앞 단어와 붙여서)
+  const mctx = document.createElement('canvas').getContext('2d');
+  mctx.font = `${FS}px "Malgun Gothic", "맑은 고딕", sans-serif`;
+  const wrap = (t, right) => {
+    const AV = right ? 440 - cx - R - 26 + 30 : cx - R - 26 + 30;
+    if (mctx.measureText(t).width <= AV) return [t];
+    const w = t.split(' ');
+    for (let k = w.length - 2; k > 0; k--) { const p = w.slice(0, k).join(' '), q = w.slice(k).join(' '); if (mctx.measureText(p).width <= AV && mctx.measureText(q).width <= AV) return [p, q]; }
+    const i = t.lastIndexOf(' ', 30); return [t.slice(0, i), t.slice(i + 1)];
+  };
+  const RL = R + 20;
   sl.forEach(s => {
-    [s.ex, s.ey] = pt(R, s.mid); s.right = Math.cos(s.mid) >= 0; s.y = cy + (R + 18) * Math.sin(s.mid); s.bottom = Math.sin(s.mid) > 0.8;
-    s.lines = s.right && s.text.length > 18 ? [s.text.replace(/ \([\d.]+%\)$/, ''), s.text.match(/\([\d.]+%\)$/)[0]] : wrap(s.text);
+    [s.ex, s.ey] = pt(R, s.mid); s.right = Math.cos(s.mid) >= 0; s.y = cy + RL * Math.sin(s.mid);
+    s.lines = wrap(s.text, s.right);
   });
   for (const side of [true, false]) {
-    const L = sl.filter(s => s.right === side && !s.other && !s.bottom).sort((p, q) => p.y - q.y);
-    for (let i = 1; i < L.length; i++) { const need = L[i - 1].y + LH * (L[i - 1].lines.length - 1) / 2 + LH * (L[i].lines.length + 1) / 2 + 1; if (L[i].y < need) L[i].y = need; }
+    const L = sl.filter(s => s.right === side && !s.other).sort((p, q) => p.y - q.y);
+    for (let i = 1; i < L.length; i++) { const need = L[i - 1].y + LH * (L[i - 1].lines.length + L[i].lines.length) / 2 + 1; if (L[i].y < need) L[i].y = need; }
     const over = L.length ? L[L.length - 1].y + LH * L[L.length - 1].lines.length / 2 - BOTTOM : 0;
     if (over > 0) L.forEach(s => s.y -= over);
     if (L.length && L[0].y - LH * L[0].lines.length / 2 < TOP) { const d0 = TOP - (L[0].y - LH * L[0].lines.length / 2); L.forEach(s => s.y += d0); }
   }
+  // #4 포스터처럼: 라벨은 원을 따라 조각 가까이, 모든 라벨을 조각과 선으로 잇는다
   sl.forEach(s => {
-    if (s.other) { const [ox, oy] = pt(R, s.mid); mk(g, 'text', { x: ox + 2, y: oy - 9, 'font-size': FS, 'text-anchor': 'middle', fill: '#404040' }, 'Other'); return; }
-    if (s.bottom) { const [bx, by] = pt(R + 6, s.mid); mk(g, 'text', { x: bx, y: by + 11, 'font-size': FS, 'text-anchor': 'middle', fill: '#404040' }, s.text); return; }
-    const lx = s.right ? cx + R + 20 : cx - R - 20, tx = s.right ? lx + 3 : lx - 3;
-    const moved = Math.abs(s.y - (cy + (R + 18) * Math.sin(s.mid))) > 5;
-    if (moved || s.a1 - s.a0 < 0.25) {
-      const [kx, ky] = pt(R + 7, s.mid);
-      mk(g, 'polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: '#a6a6a6', 'stroke-width': 0.9 });
+    const [kx, ky] = pt(R + 7, s.mid);
+    if (s.other) {
+      const [ox, oy] = pt(R + 16, s.mid);
+      mk(g, 'polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${ox},${oy}`, fill: 'none', stroke: '#a6a6a6', 'stroke-width': 0.9 });
+      mk(g, 'text', { x: ox, y: oy - 4, 'font-size': FS, 'text-anchor': 'middle', fill: '#404040' }, 'Other'); return;
     }
+    const dy = s.y - cy, dx = Math.max(40, Math.sqrt(Math.max(0, RL * RL - dy * dy)));
+    const lx = s.right ? cx + dx : cx - dx, tx = s.right ? lx + 3 : lx - 3;
+    mk(g, 'polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: '#a6a6a6', 'stroke-width': 0.9 });
     const t = mk(g, 'text', { x: tx, y: s.y - LH * (s.lines.length - 1) / 2 + 4, 'font-size': FS, 'text-anchor': s.right ? 'start' : 'end', fill: '#404040' });
     s.lines.forEach((ln, i) => mk(t, 'tspan', { x: tx, dy: i ? LH : 0 }, ln));
   });
-
   /* ---- 학술지 등급 선그래프 (엑셀 스타일) ---- */
   const jq = w.journalQuartiles, Ls = d.years, qs = ['Q1', 'Q2', 'Q3', 'Q4'];
   const qc = { Q1: '#4472c4', Q2: '#ed7d31', Q3: '#a5a5a5', Q4: '#ffc000' };
