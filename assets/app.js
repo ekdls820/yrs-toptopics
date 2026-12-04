@@ -197,7 +197,7 @@
     const other = rest.reduce((a, s) => a + s.output, 0);
     if (other > 0) sl.push({ text: 'Other', v: other, c: '#698ed0', other: true, n: rest.length });
     const tot = sl.reduce((a, s) => a + s.v, 0);
-    const W = 760, H = 400, cx = 380, cy = 200, R = 136, r = 100, FS = 15.5, LH = 18.5, TOP = 14, BOTTOM = H - 8;
+    const W = 760, H = 420, cx = 404, cy = 204, R = 122, r = 89, FS = 17.5, LH = 21, TOP = 8, BOTTOM = H - 6;
     const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': name, class: 'donut' });
     const pt = (rad, ang) => [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
     let a = -Math.PI / 2;
@@ -211,10 +211,19 @@
       path.addEventListener('mousemove', e => showTip(e, tipHtml));
       path.addEventListener('mouseleave', hideTip);
     });
-    const wrap = t => { if (t.length <= 30) return [t]; const i = t.lastIndexOf(' ', 28); return [t.slice(0, i), t.slice(i + 1)]; };
+    // 실제 글자 폭으로 판단해 칸을 넘을 때만 두 줄로 (퍼센트만 따로 떨어지지 않게 앞 단어와 붙임)
+    const mctx = document.createElement('canvas').getContext('2d');
+    mctx.font = `${FS}px ${getComputedStyle(document.body).fontFamily}`;
+    const wrap = (t, right) => {
+      const AV = right ? W - cx - R - 38 : cx - R - 38;
+      if (mctx.measureText(t).width <= AV) return [t];
+      const words = t.split(' ');
+      for (let k = words.length - 2; k > 0; k--) { const a = words.slice(0, k).join(' '), b = words.slice(k).join(' '); if (mctx.measureText(a).width <= AV && mctx.measureText(b).width <= AV) return [a, b]; }
+      const i = t.lastIndexOf(' ', 25); return [t.slice(0, i), t.slice(i + 1)];
+    };
     sl.forEach(s => {
-      [s.ex, s.ey] = pt(R + 2, s.mid); s.right = Math.cos(s.mid) >= 0; s.y0 = s.y = cy + (R + 16) * Math.sin(s.mid);
-      s.lines = wrap(s.text);
+      [s.ex, s.ey] = pt(R, s.mid); s.right = Math.cos(s.mid) >= 0; s.y0 = s.y = cy + (R + 30) * Math.sin(s.mid);
+      s.lines = wrap(s.text, s.right);
     });
     for (const side of [true, false]) {
       const L = sl.filter(s => s.right === side && !s.other).sort((p, q) => p.y - q.y);
@@ -224,14 +233,16 @@
       if (L.length && L[0].y - LH * L[0].lines.length / 2 < TOP) { const d = TOP - (L[0].y - LH * L[0].lines.length / 2); L.forEach(s => s.y += d); }
     }
     sl.forEach(s => {
-      if (s.other) { const [ox, oy] = pt(R + 14, s.mid); const t = svgEl('text', { x: ox, y: oy - 4, 'text-anchor': 'middle' }, svg); t.textContent = 'Other'; return; }
-      // 라벨은 조각 바로 바깥(원을 따라)에 둔다; 겹침 때문에 밀려난 라벨만 짧은 선으로 잇는다
-      const RL = R + 16, dy = s.y - cy, dx = Math.max(34, Math.sqrt(Math.max(0, RL * RL - dy * dy)));
-      const lx = s.right ? cx + dx : cx - dx, tx = s.right ? lx + 3 : lx - 3;
-      const [nx, ny] = pt(RL, s.mid);
-      if (Math.hypot(lx - nx, s.y - ny) > 12) {
-        svgEl('polyline', { points: `${s.ex},${s.ey} ${lx},${s.y}`, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1 }, svg);
+      if (s.other) {
+        const [ox, oy] = pt(R + 26, s.mid), [kx, ky] = pt(R + 10, s.mid);
+        svgEl('polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${ox},${oy - 2}`, fill: 'none', stroke: 'var(--text-2)', 'stroke-opacity': .55, 'stroke-width': 1 }, svg);
+        const t = svgEl('text', { x: ox, y: oy - 6, 'text-anchor': 'middle', 'font-size': FS }, svg); t.textContent = 'Other'; return;
       }
+      // #4 포스터처럼: 라벨은 원을 따라 조각 가까이 두고, 모든 라벨을 조각과 선(바깥쪽 꺾임)으로 잇는다
+      const RL = R + 30, dy = s.y - cy, dx = Math.max(60, Math.sqrt(Math.max(0, RL * RL - dy * dy)));
+      const lx = s.right ? cx + dx : cx - dx, tx = s.right ? lx + 4 : lx - 4;
+      const [kx, ky] = pt(R + 12, s.mid);
+      svgEl('polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: 'var(--text-2)', 'stroke-opacity': .55, 'stroke-width': 1 }, svg);
       const t = svgEl('text', { x: tx, y: s.y - LH * (s.lines.length - 1) / 2 + 4, 'text-anchor': s.right ? 'start' : 'end', 'font-size': FS }, svg);
       s.lines.forEach((ln, i) => { const sp = svgEl('tspan', { x: tx, dy: i ? LH : 0 }, t); sp.textContent = ln; });
     });
@@ -276,7 +287,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261203b" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261203b" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261204o" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261204o" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
