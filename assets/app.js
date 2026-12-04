@@ -269,7 +269,7 @@
           <li><b>분석대상:</b> ${esc(name)} 토픽 클러스터 분석${d.description ? `<br><span class="muted">${esc(d.description)}</span>` : ''}</li>
           <li><b>분석방법</b>
             <ul class="plain">
-              <li>최근 5년간(${d.period.from}-${d.period.to}) Scopus에 등재된 논문을 대상으로 SciVal DB를 활용하여 분석 진행 (SciVal 자료 추출일: ${dot(d.extracted)}.)</li>
+              <li>최근 5년간(${d.period.from}-${d.period.to}) Scopus에 등재된 논문을 대상으로 SciVal DB를 활용하여 분석 진행 (SciVal 자료 추출일: ${d.extracted ? dot(d.extracted) + '.' : '추후 게시'})</li>
               <li>'Top 1% of world wide Topic Clusters by Prominence'에 해당하는 최상위 유망 토픽클러스터를 선정하여 심층분석 수행</li>
             </ul></li>
         </ol>
@@ -627,11 +627,15 @@
     document.querySelectorAll('.tabs a').forEach(a => {
       if (a.dataset.tab === tab.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    const secs = tab.build(d);
+    const pending = [['pending', '데이터 준비 중', `<p>${esc(tab.label)} 자료는 SciVal 데이터를 정리하는 대로 이곳에 게시됩니다.</p><p class="muted">먼저 <a href="#intro">최신 연구토픽서비스</a> 탭에서 서비스 소개와 분석 방법을 확인하실 수 있습니다.</p>`]];
+    let secs;
+    if (d.draft && tab.mount) secs = pending;
+    else { try { secs = tab.build(d); } catch (e) { secs = pending; } }
+    const live = secs !== pending;
     $('#content').innerHTML = `<div class="layout">
       <aside class="toc"><p>${esc(tab.label)}</p>${secs.map(s => `<a href="#${tab.id}/${s[0]}">${esc(s[1])}</a>`).join('')}</aside>
       <div>${secs.map(s => box(s[0], s[1], s[2])).join('')}</div></div>`;
-    if (tab.mount) tab.mount(d);
+    if (tab.mount && live) { try { tab.mount(d); } catch (e) { console.error(e); } }
     const sub = (location.hash.split('/')[1]) || '';
     if (sub && document.getElementById(sub)) document.getElementById(sub).scrollIntoView();
     else if (render.done) window.scrollTo({ top: $('.tabs').offsetTop, behavior: 'instant' });
