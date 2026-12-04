@@ -423,7 +423,9 @@
     const out = [];
     if (k) {
       const t = k.topics || [];
-      out.push(['k-summary', '국내 연구현황 (Summary)', `
+      // 국내 = Summary + 국내 상위 TOPIC 을 한 섹션으로
+      out.push(['k-summary', '국내 연구현황', `
+        <h3 class="sub-h">Summary</h3>
         ${tiles([
           { k: '논문 수', v: n0(k.output), s: k.rank ? `전세계 ${k.rank}위` : '' },
           { k: 'FWCI', v: n2(k.fwci), s: '전세계 평균 = 1' },
@@ -436,8 +438,8 @@
           <figure class="chart" id="k-out"><figcaption>연도별 논문 수</figcaption><div class="sub">대한민국, ${P}</div></figure>
           <figure class="chart" id="k-fwci"><figcaption>연도별 FWCI</figcaption><div class="sub">점선 = 전세계 평균(1)</div></figure>
         </div>
-        <p>${tcq}${pp(d.tc, '과', '와')} 관련한 대한민국의 총 논문 수는 ${n0(k.output)}편이며, 연도별 논문 수는 ${trendText(k.outputByYear)}, FWCI는 ${n2(k.fwci)}${pp(n2(k.fwci), '으로', '로')} ${vsWorld(k.fwci)} 나타나고 있습니다.</p>`]);
-      out.push(['k-topics', '국내 상위 TOPIC', `
+        <p>${tcq}${pp(d.tc, '과', '와')} 관련한 대한민국의 총 논문 수는 ${n0(k.output)}편이며, 연도별 논문 수는 ${trendText(k.outputByYear)}, FWCI는 ${n2(k.fwci)}${pp(n2(k.fwci), '으로', '로')} ${vsWorld(k.fwci)} 나타나고 있습니다.</p>
+        <h3 class="sub-h" id="k-topics">국내 상위 TOPIC</h3>
         <p>${tcq} 관련하여 국내에서 활발하게 연구가 진행된 상위 ${t.length}개의 토픽 리스트입니다.
         ${t.length > 1 ? `${d.tc}에 포함되는 여러 토픽 중에서, "<b>${esc(t[0].name)}</b>" 토픽에 해당하는 논문 수가 ${n0(t[0].output)}건으로 가장 많았으며, 그 다음으로는 "${esc(t[1].name)}" 토픽이 논문 수 ${n0(t[1].output)}건으로 높게 나타났습니다.` : ''}</p>
         ${table(topicCols, idx(t))}
@@ -448,7 +450,9 @@
       const dt = y.docTypes ? Object.entries(y.docTypes) : [];
       // group ties at 3rd place for the sentence
       const lead = t.slice(0, 4);
+      // 연세대 = 연구현황 + Topics at Home Institution 을 한 섹션으로
       out.push(['y-summary', '연세대학교 연구현황', `
+        <h3 class="sub-h">Summary</h3>
         ${tiles([
           { k: '논문 수', v: n0(y.output) },
           { k: 'FWCI', v: n2(y.fwci), s: '전세계 평균 = 1' },
@@ -462,8 +466,8 @@
           <figure class="chart" id="y-fwci"><figcaption>연도별 FWCI</figcaption><div class="sub">점선 = 전세계 평균(1)</div></figure>
         </div>
         <p>연세대학교의 총 논문 수는 ${n0(y.output)}편이며, 연도별 논문 수는 ${trendText(y.outputByYear)}${dt.length ? `, ${n0(y.output)}편의 논문은 ${dt.map(([a, b]) => `${esc(a)} ${n0(b)}건`).join(', ')}으로 이루어져 있습니다` : ''}.
-        연세대학교의 FWCI는 ${n2(y.fwci)}${pp(n2(y.fwci), '으로', '로')} ${vsWorld(y.fwci)} 나타나고 있습니다.</p>`]);
-      out.push(['y-topics', 'Topics at Home Institution', `
+        연세대학교의 FWCI는 ${n2(y.fwci)}${pp(n2(y.fwci), '으로', '로')} ${vsWorld(y.fwci)} 나타나고 있습니다.</p>
+        <h3 class="sub-h" id="y-topics">Topics at Home Institution</h3>
         <p>최근 5년간(${P}) 연세대학교의 논문을 분석한 결과, ${tcq}에 속한 토픽 중 "<b>${esc(t[0].name)}(${esc(t[0].id)})</b>" 관련 연구가 총 ${n0(t[0].output)}건으로 가장 많았으며, 이어서 ${lead.slice(1).map(x => `"${esc(x.name)}(${esc(x.id)})"`).join(', ')} 순으로 활발한 연구가 이루어지고 있음을 확인하였습니다.</p>
         ${table(topicCols, idx(t))}
         <p class="note">논문 수 4건 이상인 토픽만 표시했습니다.</p>`]);
