@@ -266,7 +266,9 @@
                                       "type":  "Book Series",
                                       "output":  1532,
                                       "fwci":  0.69,
-                                      "citations":  3425
+                                      "citations":  3425,
+                                      "citeScore":  1.2,
+                                      "oa":  false
                                   },
                                   {
                                       "id":  "25674",
@@ -274,7 +276,9 @@
                                       "type":  "Conference Proceedings",
                                       "output":  1385,
                                       "fwci":  0.83,
-                                      "citations":  5906
+                                      "citations":  5906,
+                                      "citeScore":  3.1,
+                                      "oa":  false
                                   },
                                   {
                                       "id":  "21100374601",
@@ -282,7 +286,9 @@
                                       "type":  "Journal",
                                       "output":  1092,
                                       "fwci":  1.96,
-                                      "citations":  35750
+                                      "citations":  35750,
+                                      "citeScore":  9.3,
+                                      "oa":  true
                                   },
                                   {
                                       "id":  "17700155007",
@@ -290,7 +296,9 @@
                                       "type":  "Book Series",
                                       "output":  717,
                                       "fwci":  0.86,
-                                      "citations":  1637
+                                      "citations":  1637,
+                                      "citeScore":  1.1,
+                                      "oa":  false
                                   },
                                   {
                                       "id":  "21100338350",
@@ -298,7 +306,9 @@
                                       "type":  "Journal",
                                       "output":  474,
                                       "fwci":  2.32,
-                                      "citations":  18512
+                                      "citations":  18512,
+                                      "citeScore":  14.7,
+                                      "oa":  false
                                   },
                                   {
                                       "id":  "19700186822",
@@ -306,7 +316,9 @@
                                       "type":  "Book Series",
                                       "output":  464,
                                       "fwci":  1.39,
-                                      "citations":  917
+                                      "citations":  917,
+                                      "citeScore":  0.7,
+                                      "oa":  false
                                   },
                                   {
                                       "id":  "",
@@ -322,7 +334,9 @@
                                       "type":  "Journal",
                                       "output":  406,
                                       "fwci":  2.4,
-                                      "citations":  14774
+                                      "citations":  14774,
+                                      "citeScore":  10.1,
+                                      "oa":  false
                                   },
                                   {
                                       "id":  "26916",
@@ -330,7 +344,9 @@
                                       "type":  "Conference Proceedings",
                                       "output":  399,
                                       "fwci":  1.35,
-                                      "citations":  482
+                                      "citations":  482,
+                                      "citeScore":  0.7,
+                                      "oa":  false
                                   },
                                   {
                                       "id":  "21100829268",
@@ -338,7 +354,9 @@
                                       "type":  "Journal",
                                       "output":  378,
                                       "fwci":  1.35,
-                                      "citations":  8934
+                                      "citations":  8934,
+                                      "citeScore":  6.1,
+                                      "oa":  true
                                   },
                                   {
                                       "id":  "21100829272",
@@ -346,7 +364,9 @@
                                       "type":  "Journal",
                                       "output":  374,
                                       "fwci":  1.24,
-                                      "citations":  7634
+                                      "citations":  7634,
+                                      "citeScore":  7,
+                                      "oa":  true
                                   },
                                   {
                                       "id":  "21100240100",
@@ -354,7 +374,9 @@
                                       "type":  "Journal",
                                       "output":  369,
                                       "fwci":  1.93,
-                                      "citations":  13540
+                                      "citations":  13540,
+                                      "citeScore":  8.9,
+                                      "oa":  true
                                   },
                                   {
                                       "id":  "130124",
@@ -362,7 +384,9 @@
                                       "type":  "Journal",
                                       "output":  361,
                                       "fwci":  1.81,
-                                      "citations":  11208
+                                      "citations":  11208,
+                                      "citeScore":  9.4,
+                                      "oa":  true
                                   },
                                   {
                                       "id":  "21100218356",
@@ -370,7 +394,9 @@
                                       "type":  "Conference Proceedings",
                                       "output":  289,
                                       "fwci":  0.31,
-                                      "citations":  359
+                                      "citations":  359,
+                                      "citeScore":  1,
+                                      "oa":  true
                                   },
                                   {
                                       "id":  "40067",
@@ -378,7 +404,9 @@
                                       "type":  "Conference Proceedings",
                                       "output":  283,
                                       "fwci":  0.39,
-                                      "citations":  175
+                                      "citations":  175,
+                                      "citeScore":  0.5,
+                                      "oa":  true
                                   },
                                   {
                                       "id":  "19700182801",
@@ -386,7 +414,9 @@
                                       "type":  "Conference Proceedings",
                                       "output":  261,
                                       "fwci":  2.67,
-                                      "citations":  2957
+                                      "citations":  2957,
+                                      "citeScore":  3.9,
+                                      "oa":  false
                                   },
                                   {
                                       "id":  "28801",
@@ -394,7 +424,9 @@
                                       "type":  "Journal",
                                       "output":  255,
                                       "fwci":  2.86,
-                                      "citations":  12102
+                                      "citations":  12102,
+                                      "citeScore":  22.1,
+                                      "oa":  false
                                   },
                                   {
                                       "id":  "62932",
@@ -402,7 +434,9 @@
                                       "type":  "Journal",
                                       "output":  254,
                                       "fwci":  1.03,
-                                      "citations":  4806
+                                      "citations":  4806,
+                                      "citeScore":  8.3,
+                                      "oa":  true
                                   },
                                   {
                                       "id":  "21100975545",
@@ -410,7 +444,9 @@
                                       "type":  "Book Series",
                                       "output":  251,
                                       "fwci":  1.05,
-                                      "citations":  652
+                                      "citations":  652,
+                                      "citeScore":  1.3,
+                                      "oa":  false
                                   },
                                   {
                                       "id":  "14300154706",
@@ -418,7 +454,9 @@
                                       "type":  "Journal",
                                       "output":  210,
                                       "fwci":  1.09,
-                                      "citations":  3818
+                                      "citations":  3818,
+                                      "citeScore":  6.3,
+                                      "oa":  false
                                   }
                               ],
                   "countries":  [
@@ -964,7 +1002,8 @@
                                    "output":  1557,
                                    "fwci":  1.55,
                                    "citations":  31256
-                               }
+                               },
+                  "citeScoreYear":  2025
               },
     "korea":  {
                   "output":  1557,
