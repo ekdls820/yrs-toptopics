@@ -1,5 +1,16 @@
 [
     {
+        "issue":  5,
+        "tc":  "TC.242",
+        "title":  "Innovative Electrocatalysts for Energy Conversion Applications",
+        "description":  "에너지 저장·변환을 위한 고성능 전기촉매 개발을 중심으로, 산소·수소 발생 및 산소 환원 반응, 전극 소재와 촉매 구조 재구성, 아연이온전지까지 포괄하는 주제",
+        "period":  "2021-2025",
+        "extracted":  "2026-12-04",
+        "output":  61730,
+        "fwci":  2.18,
+        "pp":  99.935
+    },
+    {
         "issue":  4,
         "tc":  "TC.431",
         "title":  "Blockchain Applications in Energy and Security Systems",
@@ -9,14 +20,5 @@
         "output":  63837,
         "fwci":  1.38,
         "pp":  99.084
-    },
-    {
-        "issue":  5,
-        "tc":  "TC.242",
-        "title":  "Innovative Electrocatalysts for Energy Conversion Applications",
-        "description":  "",
-        "period":  "2021-2025",
-        "extracted":  "",
-        "draft":  true
     }
 ]

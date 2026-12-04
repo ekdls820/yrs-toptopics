@@ -2,11 +2,1254 @@
     "issue":  5,
     "tc":  "TC.242",
     "title":  "Innovative Electrocatalysts for Energy Conversion Applications",
-    "description":  "",
+    "description":  "에너지 저장·변환을 위한 고성능 전기촉매 개발을 중심으로, 산소·수소 발생 및 산소 환원 반응, 전극 소재와 촉매 구조 재구성, 아연이온전지까지 포괄하는 주제",
     "period":  {
-        "from":  2021,
-        "to":  2025
-    },
-    "extracted":  "",
-    "draft":  true
+                   "from":  2021,
+                   "to":  2025
+               },
+    "extracted":  "2026-12-04",
+    "years":  [
+                  2021,
+                  2022,
+                  2023,
+                  2024,
+                  2025
+              ],
+    "world":  {
+                  "output":  61730,
+                  "fwci":  2.18,
+                  "citations":  2318928,
+                  "top10Pct":  44.1,
+                  "topJournal25Pct":  87,
+                  "intlCollabPct":  25,
+                  "intlCollab":  15438,
+                  "pp":  99.935,
+                  "outputByYear":  [
+                                       8592,
+                                       10731,
+                                       11910,
+                                       14402,
+                                       16095
+                                   ],
+                  "fwciByYear":  [
+                                     2.33,
+                                     2.22,
+                                     2.17,
+                                     2.09,
+                                     2.16
+                                 ],
+                  "subjects":  [
+                                   {
+                                       "name":  "Chemistry",
+                                       "output":  33203,
+                                       "share":  53.8,
+                                       "citations":  1244128,
+                                       "fwci":  2.15
+                                   },
+                                   {
+                                       "name":  "Materials Science",
+                                       "output":  31939,
+                                       "share":  51.7,
+                                       "citations":  1208558,
+                                       "fwci":  2.25
+                                   },
+                                   {
+                                       "name":  "Chemical Engineering",
+                                       "output":  21521,
+                                       "share":  34.9,
+                                       "citations":  780638,
+                                       "fwci":  2.07
+                                   },
+                                   {
+                                       "name":  "Energy",
+                                       "output":  17331,
+                                       "share":  28.1,
+                                       "citations":  645623,
+                                       "fwci":  1.99
+                                   },
+                                   {
+                                       "name":  "Engineering",
+                                       "output":  15983,
+                                       "share":  25.9,
+                                       "citations":  608691,
+                                       "fwci":  2.4
+                                   },
+                                   {
+                                       "name":  "Physics and Astronomy",
+                                       "output":  12924,
+                                       "share":  20.9,
+                                       "citations":  480676,
+                                       "fwci":  2.49
+                                   },
+                                   {
+                                       "name":  "Environmental Science",
+                                       "output":  7250,
+                                       "share":  11.7,
+                                       "citations":  330998,
+                                       "fwci":  2.6
+                                   },
+                                   {
+                                       "name":  "Biochemistry, Genetics and Molecular Biology",
+                                       "output":  4431,
+                                       "share":  7.2,
+                                       "citations":  291454,
+                                       "fwci":  4.06
+                                   },
+                                   {
+                                       "name":  "Multidisciplinary",
+                                       "output":  1157,
+                                       "share":  1.9,
+                                       "citations":  133268,
+                                       "fwci":  6.71
+                                   },
+                                   {
+                                       "name":  "Medicine",
+                                       "output":  590,
+                                       "share":  1,
+                                       "citations":  34961,
+                                       "fwci":  4.19
+                                   },
+                                   {
+                                       "name":  "Pharmacology, Toxicology and Pharmaceutics",
+                                       "output":  295,
+                                       "share":  0.5,
+                                       "citations":  3873,
+                                       "fwci":  1.08
+                                   },
+                                   {
+                                       "name":  "Computer Science",
+                                       "output":  290,
+                                       "share":  0.5,
+                                       "citations":  2922,
+                                       "fwci":  0.68
+                                   },
+                                   {
+                                       "name":  "Mathematics",
+                                       "output":  286,
+                                       "share":  0.5,
+                                       "citations":  4123,
+                                       "fwci":  0.91
+                                   },
+                                   {
+                                       "name":  "Agricultural and Biological Sciences",
+                                       "output":  178,
+                                       "share":  0.3,
+                                       "citations":  6628,
+                                       "fwci":  4.02
+                                   },
+                                   {
+                                       "name":  "Earth and Planetary Sciences",
+                                       "output":  167,
+                                       "share":  0.3,
+                                       "citations":  2273,
+                                       "fwci":  1.47
+                                   },
+                                   {
+                                       "name":  "Social Sciences",
+                                       "output":  73,
+                                       "share":  0.1,
+                                       "citations":  4628,
+                                       "fwci":  6.88
+                                   },
+                                   {
+                                       "name":  "Business, Management and Accounting",
+                                       "output":  47,
+                                       "share":  0.1,
+                                       "citations":  831,
+                                       "fwci":  1.48
+                                   },
+                                   {
+                                       "name":  "Economics, Econometrics and Finance",
+                                       "output":  39,
+                                       "share":  0.1,
+                                       "citations":  1669,
+                                       "fwci":  2.18
+                                   },
+                                   {
+                                       "name":  "Immunology and Microbiology",
+                                       "output":  10,
+                                       "share":  0,
+                                       "citations":  157,
+                                       "fwci":  1.43
+                                   },
+                                   {
+                                       "name":  "Decision Sciences",
+                                       "output":  10,
+                                       "share":  0,
+                                       "citations":  27,
+                                       "fwci":  0.53
+                                   },
+                                   {
+                                       "name":  "Health Professions",
+                                       "output":  8,
+                                       "share":  0,
+                                       "citations":  22,
+                                       "fwci":  1.02
+                                   },
+                                   {
+                                       "name":  "Arts and Humanities",
+                                       "output":  6,
+                                       "share":  0,
+                                       "citations":  11,
+                                       "fwci":  1.03
+                                   },
+                                   {
+                                       "name":  "Neuroscience",
+                                       "output":  5,
+                                       "share":  0,
+                                       "citations":  15,
+                                       "fwci":  0.24
+                                   },
+                                   {
+                                       "name":  "Dentistry",
+                                       "output":  1,
+                                       "share":  0,
+                                       "citations":  0,
+                                       "fwci":  0
+                                   },
+                                   {
+                                       "name":  "Nursing",
+                                       "output":  1,
+                                       "share":  0,
+                                       "citations":  0,
+                                       "fwci":  0
+                                   }
+                               ],
+                  "journalQuartiles":  {
+                                           "Q1":  [
+                                                      7434,
+                                                      9009,
+                                                      10130,
+                                                      12227,
+                                                      13867
+                                                  ],
+                                           "Q2":  [
+                                                      500,
+                                                      954,
+                                                      1005,
+                                                      1277,
+                                                      1383
+                                                  ],
+                                           "Q3":  [
+                                                      251,
+                                                      245,
+                                                      317,
+                                                      327,
+                                                      370
+                                                  ],
+                                           "Q4":  [
+                                                      171,
+                                                      238,
+                                                      241,
+                                                      298,
+                                                      282
+                                                  ]
+                                       },
+                  "sources":  [
+                                  {
+                                      "id":  "26991",
+                                      "name":  "International Journal of Hydrogen Energy",
+                                      "type":  "Journal",
+                                      "output":  2834,
+                                      "fwci":  1.3,
+                                      "citations":  59029,
+                                      "citeScore":  14.3,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "16398",
+                                      "name":  "Chemical Engineering Journal",
+                                      "type":  "Journal",
+                                      "output":  2794,
+                                      "fwci":  2.46,
+                                      "citations":  121692,
+                                      "citeScore":  19.6,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "21100232403",
+                                      "name":  "Journal of Materials Chemistry A",
+                                      "type":  "Journal",
+                                      "output":  1920,
+                                      "fwci":  1.49,
+                                      "citations":  68442,
+                                      "citeScore":  14.5,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "3200147828",
+                                      "name":  "Small",
+                                      "type":  "Journal",
+                                      "output":  1863,
+                                      "fwci":  2.54,
+                                      "citations":  75841,
+                                      "citeScore":  16.8,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "26950",
+                                      "name":  "Journal of Colloid and Interface Science",
+                                      "type":  "Journal",
+                                      "output":  1855,
+                                      "fwci":  2.01,
+                                      "citations":  54449,
+                                      "citeScore":  18.3,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "12325",
+                                      "name":  "Journal of Alloys and Compounds",
+                                      "type":  "Journal",
+                                      "output":  1622,
+                                      "fwci":  1.48,
+                                      "citations":  31180,
+                                      "citeScore":  10.7,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "25143",
+                                      "name":  "Advanced Functional Materials",
+                                      "type":  "Journal",
+                                      "output":  1455,
+                                      "fwci":  5.56,
+                                      "citations":  122457,
+                                      "citeScore":  28.7,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "19700171101",
+                                      "name":  "ACS Applied Materials and Interfaces",
+                                      "type":  "Journal",
+                                      "output":  1362,
+                                      "fwci":  1.58,
+                                      "citations":  40587,
+                                      "citeScore":  13.3,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "22687",
+                                      "name":  "Angewandte Chemie - International Edition",
+                                      "type":  "Journal",
+                                      "output":  1340,
+                                      "fwci":  5.39,
+                                      "citations":  146204,
+                                      "citeScore":  25.7,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "25181",
+                                      "name":  "Electrochimica Acta",
+                                      "type":  "Journal",
+                                      "output":  1154,
+                                      "fwci":  1.21,
+                                      "citations":  21437,
+                                      "citeScore":  9.5,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "28983",
+                                      "name":  "Applied Surface Science",
+                                      "type":  "Journal",
+                                      "output":  974,
+                                      "fwci":  1.66,
+                                      "citations":  22469,
+                                      "citeScore":  13.3,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "21100904205",
+                                      "name":  "ACS Applied Energy Materials",
+                                      "type":  "Journal",
+                                      "output":  972,
+                                      "fwci":  1.31,
+                                      "citations":  18872,
+                                      "citeScore":  9.2,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "19881",
+                                      "name":  "Advanced Materials",
+                                      "type":  "Journal",
+                                      "output":  927,
+                                      "fwci":  8.52,
+                                      "citations":  130032,
+                                      "citeScore":  42,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "16343",
+                                      "name":  "Applied Catalysis B: Environmental",
+                                      "type":  "Journal",
+                                      "output":  915,
+                                      "fwci":  4.56,
+                                      "citations":  74499,
+                                      "citeScore":  38.6,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "18063",
+                                      "name":  "Journal of Power Sources",
+                                      "type":  "Journal",
+                                      "output":  914,
+                                      "fwci":  1.56,
+                                      "citations":  20576,
+                                      "citeScore":  12.2,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "21100199127",
+                                      "name":  "Advanced Energy Materials",
+                                      "type":  "Journal",
+                                      "output":  838,
+                                      "fwci":  4.74,
+                                      "citations":  84472,
+                                      "citeScore":  39.9,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "22781",
+                                      "name":  "Chemical Communications",
+                                      "type":  "Journal",
+                                      "output":  771,
+                                      "fwci":  1.02,
+                                      "citations":  11424,
+                                      "citeScore":  7.2,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "21100244836",
+                                      "name":  "Journal of Energy Chemistry",
+                                      "type":  "Journal",
+                                      "output":  751,
+                                      "fwci":  3.1,
+                                      "citations":  41379,
+                                      "citeScore":  26.1,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "21100420314",
+                                      "name":  "Energy Storage Materials",
+                                      "type":  "Journal",
+                                      "output":  704,
+                                      "fwci":  3.44,
+                                      "citations":  48891,
+                                      "citeScore":  30.6,
+                                      "oa":  false
+                                  },
+                                  {
+                                      "id":  "9500154039",
+                                      "name":  "Journal of Electroanalytical Chemistry",
+                                      "type":  "Journal",
+                                      "output":  637,
+                                      "fwci":  0.84,
+                                      "citations":  8527,
+                                      "citeScore":  8.4,
+                                      "oa":  false
+                                  }
+                              ],
+                  "countries":  [
+                                    {
+                                        "rank":  1,
+                                        "name":  "China",
+                                        "output":  45085,
+                                        "fwci":  2.41,
+                                        "citations":  1851759
+                                    },
+                                    {
+                                        "rank":  2,
+                                        "name":  "India",
+                                        "output":  4121,
+                                        "fwci":  1.39,
+                                        "citations":  90129
+                                    },
+                                    {
+                                        "rank":  3,
+                                        "name":  "South Korea",
+                                        "output":  4101,
+                                        "fwci":  2.12,
+                                        "citations":  150547
+                                    },
+                                    {
+                                        "rank":  4,
+                                        "name":  "United States",
+                                        "output":  3664,
+                                        "fwci":  2.92,
+                                        "citations":  214420
+                                    },
+                                    {
+                                        "rank":  5,
+                                        "name":  "Australia",
+                                        "output":  2213,
+                                        "fwci":  3.63,
+                                        "citations":  158406
+                                    },
+                                    {
+                                        "rank":  6,
+                                        "name":  "Germany",
+                                        "output":  1867,
+                                        "fwci":  2.8,
+                                        "citations":  96949
+                                    },
+                                    {
+                                        "rank":  7,
+                                        "name":  "Japan",
+                                        "output":  1679,
+                                        "fwci":  2.07,
+                                        "citations":  61388
+                                    },
+                                    {
+                                        "rank":  8,
+                                        "name":  "Saudi Arabia",
+                                        "output":  1641,
+                                        "fwci":  2.19,
+                                        "citations":  55568
+                                    },
+                                    {
+                                        "rank":  9,
+                                        "name":  "Hong Kong",
+                                        "output":  1599,
+                                        "fwci":  3.92,
+                                        "citations":  112427
+                                    },
+                                    {
+                                        "rank":  10,
+                                        "name":  "United Kingdom",
+                                        "output":  1386,
+                                        "fwci":  3.09,
+                                        "citations":  81280
+                                    },
+                                    {
+                                        "rank":  11,
+                                        "name":  "Singapore",
+                                        "output":  1181,
+                                        "fwci":  3.95,
+                                        "citations":  92922
+                                    },
+                                    {
+                                        "rank":  12,
+                                        "name":  "Taiwan",
+                                        "output":  1108,
+                                        "fwci":  3.16,
+                                        "citations":  57080
+                                    },
+                                    {
+                                        "rank":  13,
+                                        "name":  "Canada",
+                                        "output":  1072,
+                                        "fwci":  3.06,
+                                        "citations":  61674
+                                    },
+                                    {
+                                        "rank":  14,
+                                        "name":  "Pakistan",
+                                        "output":  999,
+                                        "fwci":  1.82,
+                                        "citations":  27683
+                                    },
+                                    {
+                                        "rank":  15,
+                                        "name":  "Spain",
+                                        "output":  743,
+                                        "fwci":  1.89,
+                                        "citations":  26159
+                                    },
+                                    {
+                                        "rank":  16,
+                                        "name":  "France",
+                                        "output":  722,
+                                        "fwci":  1.89,
+                                        "citations":  25859
+                                    },
+                                    {
+                                        "rank":  17,
+                                        "name":  "Iran",
+                                        "output":  677,
+                                        "fwci":  1.57,
+                                        "citations":  17267
+                                    },
+                                    {
+                                        "rank":  18,
+                                        "name":  "Russian Federation",
+                                        "output":  575,
+                                        "fwci":  1.62,
+                                        "citations":  13881
+                                    },
+                                    {
+                                        "rank":  19,
+                                        "name":  "Italy",
+                                        "output":  529,
+                                        "fwci":  1.63,
+                                        "citations":  15064
+                                    },
+                                    {
+                                        "rank":  20,
+                                        "name":  "Egypt",
+                                        "output":  448,
+                                        "fwci":  1.97,
+                                        "citations":  13550
+                                    }
+                                ],
+                  "topicCount":  33,
+                  "topics":  [
+                                 {
+                                     "name":  "Innovative Electrocatalysts for Hydrogen and Oxygen Production",
+                                     "id":  "T.1",
+                                     "output":  21929,
+                                     "fwci":  2.08,
+                                     "pp":  99.997
+                                 },
+                                 {
+                                     "name":  "Aqueous Zinc Ion Battery Technology",
+                                     "id":  "T.2295",
+                                     "output":  12449,
+                                     "fwci":  2.93,
+                                     "pp":  99.998
+                                 },
+                                 {
+                                     "name":  "Carbon-Based Electrocatalysts for Oxygen Reduction Applications",
+                                     "id":  "T.16",
+                                     "output":  9035,
+                                     "fwci":  1.88,
+                                     "pp":  99.962
+                                 },
+                                 {
+                                     "name":  "High-Performance Electrocatalysts for Oxygen Evolution",
+                                     "id":  "T.10446",
+                                     "output":  3419,
+                                     "fwci":  2.87,
+                                     "pp":  99.921
+                                 },
+                                 {
+                                     "name":  "Innovative Electrocatalysts for Hydrogen Production",
+                                     "id":  "T.11249",
+                                     "output":  3281,
+                                     "fwci":  2.73,
+                                     "pp":  99.873
+                                 },
+                                 {
+                                     "name":  "Catalyst Innovations for Enhanced Hydrogen Evolution",
+                                     "id":  "T.4104",
+                                     "output":  2442,
+                                     "fwci":  1.44,
+                                     "pp":  99.265
+                                 },
+                                 {
+                                     "name":  "Catalyst Innovations in Lithium Air Battery Systems",
+                                     "id":  "T.1988",
+                                     "output":  2325,
+                                     "fwci":  1.28,
+                                     "pp":  99.564
+                                 },
+                                 {
+                                     "name":  "Catalytic Pathways for Hydrogen Peroxide Synthesis",
+                                     "id":  "T.14492",
+                                     "output":  1639,
+                                     "fwci":  1.94,
+                                     "pp":  99.57
+                                 },
+                                 {
+                                     "name":  "Hybrid Systems for Hydrogen and Alcohol Oxidation",
+                                     "id":  "T.75592",
+                                     "output":  890,
+                                     "fwci":  3.11,
+                                     "pp":  99.457
+                                 },
+                                 {
+                                     "name":  "Catalytic Mechanisms in Water Oxidation Processes",
+                                     "id":  "T.7069",
+                                     "output":  749,
+                                     "fwci":  0.75,
+                                     "pp":  94.646
+                                 },
+                                 {
+                                     "name":  "Bifunctional Catalysts for Oxygen Reduction Applications",
+                                     "id":  "T.13050",
+                                     "output":  617,
+                                     "fwci":  1.01,
+                                     "pp":  94.498
+                                 },
+                                 {
+                                     "name":  "Electrocatalytic Advances in Hydrogen Production",
+                                     "id":  "T.9796",
+                                     "output":  350,
+                                     "fwci":  0.85,
+                                     "pp":  89.617
+                                 },
+                                 {
+                                     "name":  "Catalytic Innovations in Urea Electrooxidation Processes",
+                                     "id":  "T.60343",
+                                     "output":  334,
+                                     "fwci":  1.31,
+                                     "pp":  93.095
+                                 },
+                                 {
+                                     "name":  "Electrode Innovations for Enhanced Electrocatalytic Activity",
+                                     "id":  "T.11936",
+                                     "output":  311,
+                                     "fwci":  1.21,
+                                     "pp":  94.447
+                                 },
+                                 {
+                                     "name":  "Zinc-Based Batteries and Electrochemical Innovations",
+                                     "id":  "T.18631",
+                                     "output":  311,
+                                     "fwci":  0.83,
+                                     "pp":  91.762
+                                 },
+                                 {
+                                     "name":  "Electrochemical Grafting of Diazonium Salts on Surfaces",
+                                     "id":  "T.11244",
+                                     "output":  245,
+                                     "fwci":  0.52,
+                                     "pp":  81.265
+                                 },
+                                 {
+                                     "name":  "Flexible Zinc-Air Batteries with Hydrogel Electrolytes",
+                                     "id":  "T.93297",
+                                     "output":  233,
+                                     "fwci":  1.82,
+                                     "pp":  94.112
+                                 },
+                                 {
+                                     "name":  "Iridium and Ruthenium Oxide in pH Sensing",
+                                     "id":  "T.25131",
+                                     "output":  226,
+                                     "fwci":  0.77,
+                                     "pp":  85.317
+                                 },
+                                 {
+                                     "name":  "Catalyst Activity in Oxygen Reduction Reactions",
+                                     "id":  "T.86081",
+                                     "output":  211,
+                                     "fwci":  1.7,
+                                     "pp":  89.059
+                                 },
+                                 {
+                                     "name":  "Manganese Oxide Catalysts for Water Oxidation",
+                                     "id":  "T.52456",
+                                     "output":  166,
+                                     "fwci":  1.08,
+                                     "pp":  79.454
+                                 }
+                             ],
+                  "keyphrases":  [
+                                     {
+                                         "name":  "Oxygen Evolution",
+                                         "relevance":  1,
+                                         "growth":  82
+                                     },
+                                     {
+                                         "name":  "Electrocatalyst",
+                                         "relevance":  0.7,
+                                         "growth":  50
+                                     },
+                                     {
+                                         "name":  "Hydrogen Evolution Reaction",
+                                         "relevance":  0.67,
+                                         "growth":  119.1
+                                     },
+                                     {
+                                         "name":  "Hydrogen Evolution",
+                                         "relevance":  0.56,
+                                         "growth":  103.7
+                                     },
+                                     {
+                                         "name":  "Oxygen Reduction Reaction",
+                                         "relevance":  0.47,
+                                         "growth":  23.6
+                                     },
+                                     {
+                                         "name":  "Electrocatalysis",
+                                         "relevance":  0.47,
+                                         "growth":  57.8
+                                     },
+                                     {
+                                         "name":  "Aqueous Zinc-Ion Battery",
+                                         "relevance":  0.46,
+                                         "growth":  319.4
+                                     },
+                                     {
+                                         "name":  "Water Splitting",
+                                         "relevance":  0.45,
+                                         "growth":  59.1
+                                     },
+                                     {
+                                         "name":  "Zinc air batteries",
+                                         "relevance":  0.41,
+                                         "growth":  96.7
+                                     },
+                                     {
+                                         "name":  "Oxygen Evolution Reaction",
+                                         "relevance":  0.36,
+                                         "growth":  158.1
+                                     },
+                                     {
+                                         "name":  "Potassium Hydroxide",
+                                         "relevance":  0.33,
+                                         "growth":  -49.9
+                                     },
+                                     {
+                                         "name":  "Zinc Ion Battery",
+                                         "relevance":  0.3,
+                                         "growth":  172
+                                     },
+                                     {
+                                         "name":  "Zinc Anode",
+                                         "relevance":  0.29,
+                                         "growth":  454.5
+                                     },
+                                     {
+                                         "name":  "Bifunctional Electrocatalysts",
+                                         "relevance":  0.26,
+                                         "growth":  50.7
+                                     },
+                                     {
+                                         "name":  "Zinc Ion",
+                                         "relevance":  0.25,
+                                         "growth":  159.2
+                                     },
+                                     {
+                                         "name":  "Secondary Battery",
+                                         "relevance":  0.24,
+                                         "growth":  62.2
+                                     },
+                                     {
+                                         "name":  "Ruthenium Compound",
+                                         "relevance":  0.23,
+                                         "growth":  171.1
+                                     },
+                                     {
+                                         "name":  "Cathode",
+                                         "relevance":  0.21,
+                                         "growth":  82.8
+                                     },
+                                     {
+                                         "name":  "Oxygen Enhancement Ratio",
+                                         "relevance":  0.21,
+                                         "growth":  82.5
+                                     },
+                                     {
+                                         "name":  "Electrolytic Reduction",
+                                         "relevance":  0.21,
+                                         "growth":  11.6
+                                     },
+                                     {
+                                         "name":  "Nickel Compounds",
+                                         "relevance":  0.2,
+                                         "growth":  94
+                                     },
+                                     {
+                                         "name":  "Precious Metal",
+                                         "relevance":  0.19,
+                                         "growth":  40.1
+                                     },
+                                     {
+                                         "name":  "Open Educational Resources",
+                                         "relevance":  0.18,
+                                         "growth":  81.8
+                                     },
+                                     {
+                                         "name":  "Electrolysis",
+                                         "relevance":  0.17,
+                                         "growth":  197.9
+                                     },
+                                     {
+                                         "name":  "Layered Double Hydroxides",
+                                         "relevance":  0.17,
+                                         "growth":  109.8
+                                     },
+                                     {
+                                         "name":  "Cobalt Compounds",
+                                         "relevance":  0.16,
+                                         "growth":  84.9
+                                     },
+                                     {
+                                         "name":  "Manganese Oxide",
+                                         "relevance":  0.16,
+                                         "growth":  59.1
+                                     },
+                                     {
+                                         "name":  "Aqueous Zinc Ion Batteries",
+                                         "relevance":  0.15,
+                                         "growth":  644.8
+                                     },
+                                     {
+                                         "name":  "Cathode Material",
+                                         "relevance":  0.15,
+                                         "growth":  125.8
+                                     },
+                                     {
+                                         "name":  "Catalyst",
+                                         "relevance":  0.15,
+                                         "growth":  75.5
+                                     },
+                                     {
+                                         "name":  "Zinc",
+                                         "relevance":  0.14,
+                                         "growth":  301.3
+                                     },
+                                     {
+                                         "name":  "Single-Atom Catalyst",
+                                         "relevance":  0.14,
+                                         "growth":  168.6
+                                     },
+                                     {
+                                         "name":  "Porous Carbon",
+                                         "relevance":  0.14,
+                                         "growth":  31.7
+                                     },
+                                     {
+                                         "name":  "Nitrogen-Doped Carbon Material",
+                                         "relevance":  0.13,
+                                         "growth":  -10.9
+                                     },
+                                     {
+                                         "name":  "Vanadium",
+                                         "relevance":  0.13,
+                                         "growth":  121.4
+                                     },
+                                     {
+                                         "name":  "Cobalt Alloy",
+                                         "relevance":  0.13,
+                                         "growth":  248.9
+                                     },
+                                     {
+                                         "name":  "Molybdenum Compounds",
+                                         "relevance":  0.13,
+                                         "growth":  43.6
+                                     },
+                                     {
+                                         "name":  "Platinum Compounds",
+                                         "relevance":  0.12,
+                                         "growth":  256.4
+                                     },
+                                     {
+                                         "name":  "Water Oxidation",
+                                         "relevance":  0.12,
+                                         "growth":  -17.6
+                                     },
+                                     {
+                                         "name":  "Anode",
+                                         "relevance":  0.12,
+                                         "growth":  176
+                                     },
+                                     {
+                                         "name":  "Nanosheet",
+                                         "relevance":  0.12,
+                                         "growth":  26.2
+                                     },
+                                     {
+                                         "name":  "Ruthenium",
+                                         "relevance":  0.11,
+                                         "growth":  106.3
+                                     },
+                                     {
+                                         "name":  "Iridium",
+                                         "relevance":  0.11,
+                                         "growth":  123.4
+                                     },
+                                     {
+                                         "name":  "Zinc Compounds",
+                                         "relevance":  0.11,
+                                         "growth":  554.6
+                                     },
+                                     {
+                                         "name":  "Iridium Compound",
+                                         "relevance":  0.11,
+                                         "growth":  179.7
+                                     },
+                                     {
+                                         "name":  "Zn Anode",
+                                         "relevance":  0.11,
+                                         "growth":  589.7
+                                     },
+                                     {
+                                         "name":  "Layered Semiconductor",
+                                         "relevance":  0.11,
+                                         "growth":  76.9
+                                     },
+                                     {
+                                         "name":  "Phosphorus Compounds",
+                                         "relevance":  0.11,
+                                         "growth":  75.5
+                                     },
+                                     {
+                                         "name":  "Water Electrolysis",
+                                         "relevance":  0.1,
+                                         "growth":  326.6
+                                     },
+                                     {
+                                         "name":  "Metal-Organic Framework",
+                                         "relevance":  0.1,
+                                         "growth":  61.6
+                                     }
+                                 ],
+                  "koreaRow":  {
+                                   "rank":  3,
+                                   "name":  "South Korea",
+                                   "output":  4101,
+                                   "fwci":  2.12,
+                                   "citations":  150547
+                               },
+                  "citeScoreYear":  2025
+              },
+    "korea":  {
+                  "output":  4101,
+                  "fwci":  2.12,
+                  "citations":  150547,
+                  "top10Pct":  47.1,
+                  "topJournal25Pct":  90.1,
+                  "intlCollabPct":  48.8,
+                  "rank":  3,
+                  "outputByYear":  [
+                                       616,
+                                       693,
+                                       786,
+                                       974,
+                                       1032
+                                   ],
+                  "fwciByYear":  [
+                                     2.35,
+                                     2.09,
+                                     2.06,
+                                     2.1,
+                                     2.08
+                                 ],
+                  "topics":  [
+                                 {
+                                     "name":  "Innovative Electrocatalysts for Hydrogen and Oxygen Production",
+                                     "id":  "T.1",
+                                     "output":  1916,
+                                     "fwci":  2.11,
+                                     "pp":  99.997
+                                 },
+                                 {
+                                     "name":  "Aqueous Zinc Ion Battery Technology",
+                                     "id":  "T.2295",
+                                     "output":  516,
+                                     "fwci":  2.54,
+                                     "pp":  99.998
+                                 },
+                                 {
+                                     "name":  "Carbon-Based Electrocatalysts for Oxygen Reduction Applications",
+                                     "id":  "T.16",
+                                     "output":  471,
+                                     "fwci":  1.95,
+                                     "pp":  99.962
+                                 },
+                                 {
+                                     "name":  "High-Performance Electrocatalysts for Oxygen Evolution",
+                                     "id":  "T.10446",
+                                     "output":  293,
+                                     "fwci":  2.78,
+                                     "pp":  99.921
+                                 },
+                                 {
+                                     "name":  "Catalyst Innovations for Enhanced Hydrogen Evolution",
+                                     "id":  "T.4104",
+                                     "output":  219,
+                                     "fwci":  1.78,
+                                     "pp":  99.265
+                                 },
+                                 {
+                                     "name":  "Innovative Electrocatalysts for Hydrogen Production",
+                                     "id":  "T.11249",
+                                     "output":  200,
+                                     "fwci":  2.88,
+                                     "pp":  99.873
+                                 },
+                                 {
+                                     "name":  "Catalyst Innovations in Lithium Air Battery Systems",
+                                     "id":  "T.1988",
+                                     "output":  152,
+                                     "fwci":  0.88,
+                                     "pp":  99.564
+                                 },
+                                 {
+                                     "name":  "Catalytic Pathways for Hydrogen Peroxide Synthesis",
+                                     "id":  "T.14492",
+                                     "output":  86,
+                                     "fwci":  2.36,
+                                     "pp":  99.57
+                                 },
+                                 {
+                                     "name":  "Bifunctional Catalysts for Oxygen Reduction Applications",
+                                     "id":  "T.13050",
+                                     "output":  44,
+                                     "fwci":  1.06,
+                                     "pp":  94.498
+                                 },
+                                 {
+                                     "name":  "Catalytic Innovations in Urea Electrooxidation Processes",
+                                     "id":  "T.60343",
+                                     "output":  40,
+                                     "fwci":  1.1,
+                                     "pp":  93.095
+                                 },
+                                 {
+                                     "name":  "Electrode Innovations for Enhanced Electrocatalytic Activity",
+                                     "id":  "T.11936",
+                                     "output":  32,
+                                     "fwci":  1.4,
+                                     "pp":  94.447
+                                 },
+                                 {
+                                     "name":  "Catalytic Mechanisms in Water Oxidation Processes",
+                                     "id":  "T.7069",
+                                     "output":  26,
+                                     "fwci":  1.03,
+                                     "pp":  94.646
+                                 },
+                                 {
+                                     "name":  "Hybrid Systems for Hydrogen and Alcohol Oxidation",
+                                     "id":  "T.75592",
+                                     "output":  20,
+                                     "fwci":  3.01,
+                                     "pp":  99.457
+                                 },
+                                 {
+                                     "name":  "Manganese Oxide Catalysts for Water Oxidation",
+                                     "id":  "T.52456",
+                                     "output":  13,
+                                     "fwci":  1.07,
+                                     "pp":  79.454
+                                 },
+                                 {
+                                     "name":  "Electrocatalytic Advances in Hydrogen Production",
+                                     "id":  "T.9796",
+                                     "output":  12,
+                                     "fwci":  1.61,
+                                     "pp":  89.617
+                                 },
+                                 {
+                                     "name":  "Electrocatalytic Properties of Spinel Oxide Films",
+                                     "id":  "T.29961",
+                                     "output":  12,
+                                     "fwci":  0.76,
+                                     "pp":  72.091
+                                 },
+                                 {
+                                     "name":  "Zinc-Based Batteries and Electrochemical Innovations",
+                                     "id":  "T.18631",
+                                     "output":  9,
+                                     "fwci":  0.94,
+                                     "pp":  91.762
+                                 },
+                                 {
+                                     "name":  "Flexible Zinc-Air Batteries with Hydrogel Electrolytes",
+                                     "id":  "T.93297",
+                                     "output":  9,
+                                     "fwci":  2.73,
+                                     "pp":  94.112
+                                 },
+                                 {
+                                     "name":  "Iridium and Ruthenium Oxide in pH Sensing",
+                                     "id":  "T.25131",
+                                     "output":  7,
+                                     "fwci":  0.49,
+                                     "pp":  85.317
+                                 },
+                                 {
+                                     "name":  "Electrochemical Grafting of Diazonium Salts on Surfaces",
+                                     "id":  "T.11244",
+                                     "output":  6,
+                                     "fwci":  0.67,
+                                     "pp":  81.265
+                                 }
+                             ]
+              },
+    "yonsei":  {
+                   "output":  239,
+                   "fwci":  2.91,
+                   "citations":  12181,
+                   "top10Pct":  59,
+                   "topJournal25Pct":  93.7,
+                   "intlCollabPct":  60.3,
+                   "outputByYear":  [
+                                        25,
+                                        44,
+                                        52,
+                                        58,
+                                        60
+                                    ],
+                   "fwciByYear":  [
+                                      2.89,
+                                      2.52,
+                                      3.8,
+                                      3.03,
+                                      2.32
+                                  ],
+                   "topics":  [
+                                  {
+                                      "name":  "Innovative Electrocatalysts for Hydrogen and Oxygen Production",
+                                      "id":  "T.1",
+                                      "output":  88,
+                                      "fwci":  2.23,
+                                      "pp":  99.997
+                                  },
+                                  {
+                                      "name":  "Aqueous Zinc Ion Battery Technology",
+                                      "id":  "T.2295",
+                                      "output":  42,
+                                      "fwci":  4.68,
+                                      "pp":  99.998
+                                  },
+                                  {
+                                      "name":  "Carbon-Based Electrocatalysts for Oxygen Reduction Applications",
+                                      "id":  "T.16",
+                                      "output":  35,
+                                      "fwci":  3.79,
+                                      "pp":  99.962
+                                  },
+                                  {
+                                      "name":  "High-Performance Electrocatalysts for Oxygen Evolution",
+                                      "id":  "T.10446",
+                                      "output":  20,
+                                      "fwci":  2.86,
+                                      "pp":  99.921
+                                  },
+                                  {
+                                      "name":  "Innovative Electrocatalysts for Hydrogen Production",
+                                      "id":  "T.11249",
+                                      "output":  13,
+                                      "fwci":  2.96,
+                                      "pp":  99.873
+                                  },
+                                  {
+                                      "name":  "Catalyst Innovations for Enhanced Hydrogen Evolution",
+                                      "id":  "T.4104",
+                                      "output":  12,
+                                      "fwci":  2.46,
+                                      "pp":  99.265
+                                  },
+                                  {
+                                      "name":  "Catalyst Innovations in Lithium Air Battery Systems",
+                                      "id":  "T.1988",
+                                      "output":  11,
+                                      "fwci":  0.9,
+                                      "pp":  99.564
+                                  },
+                                  {
+                                      "name":  "Catalytic Pathways for Hydrogen Peroxide Synthesis",
+                                      "id":  "T.14492",
+                                      "output":  11,
+                                      "fwci":  2.09,
+                                      "pp":  99.57
+                                  },
+                                  {
+                                      "name":  "Electrode Innovations for Enhanced Electrocatalytic Activity",
+                                      "id":  "T.11936",
+                                      "output":  3,
+                                      "fwci":  1.07,
+                                      "pp":  94.447
+                                  },
+                                  {
+                                      "name":  "Electrocatalytic Advances in Hydrogen Production",
+                                      "id":  "T.9796",
+                                      "output":  1,
+                                      "fwci":  2.41,
+                                      "pp":  89.617
+                                  }
+                              ]
+               }
 }
