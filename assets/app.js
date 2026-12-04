@@ -199,9 +199,41 @@
     const tot = sl.reduce((a, s) => a + s.v, 0);
     const W = 760, H = 420, cx = 404, cy = 204, R = 122, r = 89, FS = 17.5, LH = 21, TOP = 8, BOTTOM = H - 6;
     const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': name, class: 'donut' });
+    const mctx = document.createElement('canvas').getContext('2d');
+    mctx.font = `${FS}px ${getComputedStyle(document.body).fontFamily}`;
+    // 실제 글자 폭으로 판단해 칸을 넘을 때만 두 줄로 (퍼센트만 따로 떨어지지 않게 앞 단어와 붙임)
+    const wrap = (t, right) => {
+      const AV = right ? W - cx - R - 38 : cx - R - 38;
+      if (mctx.measureText(t).width <= AV) return [t];
+      const words = t.split(' ');
+      for (let k = words.length - 2; k > 0; k--) { const a = words.slice(0, k).join(' '), b = words.slice(k).join(' '); if (mctx.measureText(a).width <= AV && mctx.measureText(b).width <= AV) return [a, b]; }
+      const i = t.lastIndexOf(' ', 25); return [t.slice(0, i), t.slice(i + 1)];
+    };
+    const RL = R + 30;
+    // 시작 각도를 주면 라벨 위치를 계산하고, 라벨이 제 조각에서 밀려난 최대 거리를 돌려준다
+    const layout = start => {
+      let a = start;
+      sl.forEach(s => { s.a0 = a; a += 2 * Math.PI * s.v / tot; s.a1 = a; s.mid = (s.a0 + s.a1) / 2; });
+      sl.forEach(s => { s.right = Math.cos(s.mid) >= 0; s.y0 = s.y = cy + RL * Math.sin(s.mid); s.lines = wrap(s.text, s.right); });
+      // 라벨끼리 겹치면 묶어서, 묶음 전체를 각 라벨의 원래 자리(조각 옆) 평균에 맞춰 위아래로 고르게 벌림 → 조각에서 멀어지지 않음
+      for (const side of [true, false]) {
+        const L = sl.filter(s => s.right === side).sort((p, q) => p.y0 - q.y0);
+        const hh = s => LH * s.lines.length + 2;
+        const place = b => {
+          let off = 0, sum = 0; b.items.forEach(s => { sum += s.y0 - off - hh(s) / 2; off += hh(s); });
+          b.h = off; b.top = Math.min(Math.max(sum / b.items.length, TOP), BOTTOM - b.h);
+        };
+        const B = L.map(s => ({ items: [s] })); B.forEach(place);
+        for (let i = 1; i < B.length; i++) {
+          if (B[i].top < B[i - 1].top + B[i - 1].h) { B[i - 1].items.push(...B[i].items); B.splice(i, 1); place(B[i - 1]); i = 0; }
+        }
+        B.forEach(b => { let off = b.top; b.items.forEach(s => { s.y = off + hh(s) / 2; off += hh(s); }); });
+      }
+      return Math.max(...sl.map(s => Math.abs(s.y - s.y0)));
+    };
+    // #4처럼 12시 방향에서 시작해 값이 큰 분야부터 시계 방향(오른쪽 → 아래)으로
+    layout(-Math.PI / 2);
     const pt = (rad, ang) => [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
-    let a = -Math.PI / 2;
-    sl.forEach(s => { s.a0 = a; a += 2 * Math.PI * s.v / tot; s.a1 = a; s.mid = (s.a0 + s.a1) / 2; });
     sl.forEach(s => {
       const big = s.a1 - s.a0 > Math.PI ? 1 : 0, [x0, y0] = pt(R, s.a0), [x1, y1] = pt(R, s.a1), [x2, y2] = pt(r, s.a1), [x3, y3] = pt(r, s.a0);
       const path = svgEl('path', { class: 'mark', d: `M${x0},${y0}A${R},${R} 0 ${big} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${big} 0 ${x3},${y3}Z`, fill: s.c, stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
@@ -211,38 +243,12 @@
       path.addEventListener('mousemove', e => showTip(e, tipHtml));
       path.addEventListener('mouseleave', hideTip);
     });
-    // 실제 글자 폭으로 판단해 칸을 넘을 때만 두 줄로 (퍼센트만 따로 떨어지지 않게 앞 단어와 붙임)
-    const mctx = document.createElement('canvas').getContext('2d');
-    mctx.font = `${FS}px ${getComputedStyle(document.body).fontFamily}`;
-    const wrap = (t, right) => {
-      const AV = right ? W - cx - R - 38 : cx - R - 38;
-      if (mctx.measureText(t).width <= AV) return [t];
-      const words = t.split(' ');
-      for (let k = words.length - 2; k > 0; k--) { const a = words.slice(0, k).join(' '), b = words.slice(k).join(' '); if (mctx.measureText(a).width <= AV && mctx.measureText(b).width <= AV) return [a, b]; }
-      const i = t.lastIndexOf(' ', 25); return [t.slice(0, i), t.slice(i + 1)];
-    };
+    // #4처럼: 라벨은 원을 따라 조각 가까이 두고, 모든 라벨을 조각과 선으로 잇는다
     sl.forEach(s => {
-      [s.ex, s.ey] = pt(R, s.mid); s.right = Math.cos(s.mid) >= 0; s.y0 = s.y = cy + (R + 30) * Math.sin(s.mid);
-      s.lines = wrap(s.text, s.right);
-    });
-    for (const side of [true, false]) {
-      const L = sl.filter(s => s.right === side && !s.other).sort((p, q) => p.y - q.y);
-      for (let i = 1; i < L.length; i++) { const need = L[i - 1].y + LH * (L[i - 1].lines.length + L[i].lines.length) / 2 + 2; if (L[i].y < need) L[i].y = need; }
-      const over = L.length ? L[L.length - 1].y + LH * L[L.length - 1].lines.length / 2 - BOTTOM : 0;
-      if (over > 0) L.forEach(s => s.y -= over);
-      if (L.length && L[0].y - LH * L[0].lines.length / 2 < TOP) { const d = TOP - (L[0].y - LH * L[0].lines.length / 2); L.forEach(s => s.y += d); }
-    }
-    sl.forEach(s => {
-      if (s.other) {
-        const [ox, oy] = pt(R + 26, s.mid), [kx, ky] = pt(R + 10, s.mid);
-        svgEl('polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${ox},${oy - 2}`, fill: 'none', stroke: 'var(--text-2)', 'stroke-opacity': .55, 'stroke-width': 1 }, svg);
-        const t = svgEl('text', { x: ox, y: oy - 6, 'text-anchor': 'middle', 'font-size': FS }, svg); t.textContent = 'Other'; return;
-      }
-      // #4 포스터처럼: 라벨은 원을 따라 조각 가까이 두고, 모든 라벨을 조각과 선(바깥쪽 꺾임)으로 잇는다
-      const RL = R + 30, dy = s.y - cy, dx = Math.max(60, Math.sqrt(Math.max(0, RL * RL - dy * dy)));
+      const [ex, ey] = pt(R, s.mid), [kx, ky] = pt(R + 12, s.mid);
+      const dy = s.y - cy, dx = Math.max(60, Math.sqrt(Math.max(0, RL * RL - dy * dy)));
       const lx = s.right ? cx + dx : cx - dx, tx = s.right ? lx + 4 : lx - 4;
-      const [kx, ky] = pt(R + 12, s.mid);
-      svgEl('polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: 'var(--text-2)', 'stroke-opacity': .55, 'stroke-width': 1 }, svg);
+      svgEl('polyline', { points: `${ex},${ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: 'var(--text-2)', 'stroke-opacity': .55, 'stroke-width': 1 }, svg);
       const t = svgEl('text', { x: tx, y: s.y - LH * (s.lines.length - 1) / 2 + 4, 'text-anchor': s.right ? 'start' : 'end', 'font-size': FS }, svg);
       s.lines.forEach((ln, i) => { const sp = svgEl('tspan', { x: tx, dy: i ? LH : 0 }, t); sp.textContent = ln; });
     });
@@ -287,7 +293,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261204o" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261204o" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261204q" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261204q" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -341,7 +347,7 @@
       ['subjects', '학문분야별 발행현황', `
         <p>Topic Cluster "${esc(d.title)}"(${d.tc}) 관련 논문의 주요 주제 분야는 <b>${esc(top.name)}</b> 분야가 전체 논문의 ${n1(top.share)}%를 차지하여 가장 높은 것으로 나타났으며, 논문 수는 ${n0(top.output)}편이고, 인용 수는 ${n0(top.citations)}건, FWCI는 ${n2(top.fwci)}${pp(n2(top.fwci), '으로', '로')} ${vsWorld(top.fwci)} 나타났습니다.
         그다음으로 높게 나타난 주제 분야는 ${next.map(s => `${esc(s.name)}(${n1(s.share)}%)`).join(', ')} 등의 순으로 확인되었으며, 자세한 사항은 아래 표를 참고해주시기 바랍니다.</p>
-        <figure class="chart" id="w-subj"><figcaption>학문분야별 논문 비율 (상위 12개 분야)</figcaption><div class="sub">괄호 안 = 전체 논문 수 대비 비율 (한 논문이 여러 분야에 속할 수 있어 합계는 100%를 넘음) · 조각에 마우스를 올리면 상세 수치</div></figure>
+        <figure class="chart" id="w-subj"><figcaption>학문분야별 논문 비율 (상위 ${w.donutTop || 12}개 분야)</figcaption><div class="sub">괄호 안 = 전체 논문 수 대비 비율 (한 논문이 여러 분야에 속할 수 있어 합계는 100%를 넘음) · 조각에 마우스를 올리면 상세 수치</div></figure>
         <h3>주제분야별 논문 수, 인용 수, FWCI</h3>
         ${table([
           { h: '순위', cls: 'c', v: r => r._i }, { h: '주제분야', v: r => r.name },
@@ -418,7 +424,7 @@
     const w = d.world, L = d.years.map(String);
     columnChart($('#w-out'), { labels: L, values: w.outputByYear, name: '논문 수', W: 640, H: 280 });
     lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280 });
-    donutChart($('#w-subj'), { subjects: w.subjects, name: '학문분야별 논문 비율' });
+    donutChart($('#w-subj'), { subjects: w.subjects, name: '학문분야별 논문 비율', N: w.donutTop || 12 });   // 호마다 도넛에 따로 보일 분야 수(나머지는 Other)
     setupPaperList(d);
     const jq = w.journalQuartiles || {};
     const qs = ['Q1', 'Q2', 'Q3', 'Q4'].filter(q => jq[q]);
