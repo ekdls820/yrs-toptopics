@@ -189,54 +189,62 @@
 
   /* ---- 학문분야 도넛 (엑셀 기본 색, 바깥 라벨 + 지시선) ---- */
   const XL = ['#4472c4', '#ed7d31', '#a5a5a5', '#ffc000', '#5b9bd5', '#70ad47', '#264478', '#9e480e', '#636363', '#997300', '#255e91', '#43682b'];
-  const N = 12;
+  const N = w.donutTop || 12;   // 호마다 따로 보일 분야 수(나머지는 Other)
   const top = w.subjects.slice(0, N);
   const other = w.subjects.slice(N).reduce((a, s) => a + s.output, 0);
   const sl = top.map((s, i) => ({ text: `${s.name} (${s.share.toFixed(1)}%)`, v: s.output, c: XL[i] }));
   if (other > 0) sl.push({ text: 'Other', v: other, c: '#698ed0', other: true });
   const tot = sl.reduce((a, s) => a + s.v, 0);
   const g = $('donut'), cx = 250, cy = 128, R = 84, r = 65, BOTTOM = 238, TOP = 2;
-  let a = -Math.PI / 2;
-  sl.forEach(s => { s.a0 = a; a += 2 * Math.PI * s.v / tot; s.a1 = a; s.mid = (s.a0 + s.a1) / 2; });
   const pt = (rad, ang) => [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
-  sl.forEach(s => {
-    const big = s.a1 - s.a0 > Math.PI ? 1 : 0, [x0, y0] = pt(R, s.a0), [x1, y1] = pt(R, s.a1), [x2, y2] = pt(r, s.a1), [x3, y3] = pt(r, s.a0);
-    mk(g, 'path', { d: `M${x0},${y0}A${R},${R} 0 ${big} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${big} 0 ${x3},${y3}Z`, fill: s.c, stroke: '#fff', 'stroke-width': 1.8 });
-  });
+  const RL = R + 20;
   const FS = 11.6, LH = 14.2;
   // 실제 글자 폭으로 판단해 칸을 넘을 때만 두 줄로 (퍼센트는 앞 단어와 붙여서)
   const mctx = document.createElement('canvas').getContext('2d');
   mctx.font = `${FS}px "Malgun Gothic", "맑은 고딕", sans-serif`;
   const wrap = (t, right) => {
-    const AV = right ? 440 - cx - R - 26 + 30 : cx - R - 26 + 30;
+    const AV = right ? 440 - cx - RL - 8 : cx - R - 26 + 30;
     if (mctx.measureText(t).width <= AV) return [t];
     const w = t.split(' ');
     for (let k = w.length - 2; k > 0; k--) { const p = w.slice(0, k).join(' '), q = w.slice(k).join(' '); if (mctx.measureText(p).width <= AV && mctx.measureText(q).width <= AV) return [p, q]; }
-    const i = t.lastIndexOf(' ', 30); return [t.slice(0, i), t.slice(i + 1)];
+    const out = [];   // 두 줄로 안 되면 단어 단위로 채워 세 줄까지
+    w.forEach(x => { const c = out.length ? out[out.length - 1] + ' ' + x : x; if (out.length && mctx.measureText(c).width <= AV) out[out.length - 1] = c; else out.push(x); });
+    return out;
   };
-  const RL = R + 20;
+  const layout = start => {
+    let a = start;
+    sl.forEach(s => { s.a0 = a; a += 2 * Math.PI * s.v / tot; s.a1 = a; s.mid = (s.a0 + s.a1) / 2; });
+    sl.forEach(s => { s.right = Math.cos(s.mid) >= 0; s.y0 = s.y = cy + RL * Math.sin(s.mid); s.lines = wrap(s.text, s.right); });
+    // 겹치는 라벨은 묶어서, 묶음을 원래 자리(조각 옆) 평균에 맞춰 위아래로 고르게 벌림
+    for (const side of [true, false]) {
+      const L = sl.filter(s => s.right === side).sort((p, q) => p.y0 - q.y0);
+      const hh = s => LH * s.lines.length + 1;
+      const place = b => {
+        let off = 0, sum = 0; b.items.forEach(s => { sum += s.y0 - off - hh(s) / 2; off += hh(s); });
+        b.h = off; b.top = Math.min(Math.max(sum / b.items.length, TOP), BOTTOM - b.h);
+      };
+      const B = L.map(s => ({ items: [s] })); B.forEach(place);
+      for (let i = 1; i < B.length; i++) {
+        if (B[i].top < B[i - 1].top + B[i - 1].h) { B[i - 1].items.push(...B[i].items); B.splice(i, 1); place(B[i - 1]); i = 0; }
+      }
+      B.forEach(b => { let off = b.top; b.items.forEach(s => { s.y = off + hh(s) / 2; off += hh(s); }); });
+    }
+    let bad = 0;
+    for (const side of [true, false]) { const L = sl.filter(s => s.right === side).sort((p, q) => p.y - q.y); if (L.length && L[L.length - 1].y + LH * L[L.length - 1].lines.length / 2 > BOTTOM + 1) bad = 999; }
+    return bad || Math.max(...sl.map(s => Math.abs(s.y - s.y0)));
+  };
+  // #4처럼 12시 방향에서 시작해 값이 큰 분야부터 시계 방향으로
+  layout(-Math.PI / 2);
   sl.forEach(s => {
-    [s.ex, s.ey] = pt(R, s.mid); s.right = Math.cos(s.mid) >= 0; s.y = cy + RL * Math.sin(s.mid);
-    s.lines = wrap(s.text, s.right);
+    const big = s.a1 - s.a0 > Math.PI ? 1 : 0, [x0, y0] = pt(R, s.a0), [x1, y1] = pt(R, s.a1), [x2, y2] = pt(r, s.a1), [x3, y3] = pt(r, s.a0);
+    mk(g, 'path', { d: `M${x0},${y0}A${R},${R} 0 ${big} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${big} 0 ${x3},${y3}Z`, fill: s.c, stroke: '#fff', 'stroke-width': 1.8 });
   });
-  for (const side of [true, false]) {
-    const L = sl.filter(s => s.right === side && !s.other).sort((p, q) => p.y - q.y);
-    for (let i = 1; i < L.length; i++) { const need = L[i - 1].y + LH * (L[i - 1].lines.length + L[i].lines.length) / 2 + 1; if (L[i].y < need) L[i].y = need; }
-    const over = L.length ? L[L.length - 1].y + LH * L[L.length - 1].lines.length / 2 - BOTTOM : 0;
-    if (over > 0) L.forEach(s => s.y -= over);
-    if (L.length && L[0].y - LH * L[0].lines.length / 2 < TOP) { const d0 = TOP - (L[0].y - LH * L[0].lines.length / 2); L.forEach(s => s.y += d0); }
-  }
   // #4 포스터처럼: 라벨은 원을 따라 조각 가까이, 모든 라벨을 조각과 선으로 잇는다
   sl.forEach(s => {
-    const [kx, ky] = pt(R + 7, s.mid);
-    if (s.other) {
-      const [ox, oy] = pt(R + 16, s.mid);
-      mk(g, 'polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${ox},${oy}`, fill: 'none', stroke: '#a6a6a6', 'stroke-width': 0.9 });
-      mk(g, 'text', { x: ox, y: oy - 4, 'font-size': FS, 'text-anchor': 'middle', fill: '#404040' }, 'Other'); return;
-    }
+    const [ex, ey] = pt(R, s.mid), [kx, ky] = pt(R + 7, s.mid);
     const dy = s.y - cy, dx = Math.max(40, Math.sqrt(Math.max(0, RL * RL - dy * dy)));
     const lx = s.right ? cx + dx : cx - dx, tx = s.right ? lx + 3 : lx - 3;
-    mk(g, 'polyline', { points: `${s.ex},${s.ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: '#a6a6a6', 'stroke-width': 0.9 });
+    mk(g, 'polyline', { points: `${ex},${ey} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: '#a6a6a6', 'stroke-width': 0.9 });
     const t = mk(g, 'text', { x: tx, y: s.y - LH * (s.lines.length - 1) / 2 + 4, 'font-size': FS, 'text-anchor': s.right ? 'start' : 'end', fill: '#404040' });
     s.lines.forEach((ln, i) => mk(t, 'tspan', { x: tx, dy: i ? LH : 0 }, ln));
   });
