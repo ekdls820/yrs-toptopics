@@ -237,3 +237,6 @@ td, th { overflow-wrap: normal; }   /* 표 안에서는 단어 중간에서 줄�
 #w-keys { gap: 4px 6px; padding: 10px 0 4px; }
 #w-keys span { padding: 1px 8px; color: var(--text-2); line-height: 1.6; }
 #w-keys span small { font-size: 10px; }
+
+/* 모든 표 값 가운데 정렬(사용자 요청) */
+tbody td, tbody td.r, tbody td.c, tbody th { text-align: center; vertical-align: middle; }
